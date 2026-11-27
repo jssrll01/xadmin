@@ -86,7 +86,7 @@ export const XMARKET_GROUPS = [
     ['/products', 'Products', Package], ['/bulk-products', 'Bulk Product Manager', PackagePlus], ['/orders', 'Orders', ShoppingBag],
     ['/returns', 'Returns', Undo2], ['/quotations', 'Quotations', FileText], ['/reviews', 'Reviews', Star],
     ['/bundles', 'Bundles', Layers], ['/pricing', 'Pricing', Tag], ['/cashback', 'Cashback & Costs', HandCoins],
-    ['/supplier', 'Supplier', Warehouse], ['/logistics', 'Logistics', Truck], ['/stores', 'Stores', Store],
+    ['/supplier', 'Supplier', Warehouse], ['/stores', 'Stores', Store],
     ['/shops', 'Shops', Building2], ['/product-views', 'Product Views', Eye]] },
   { id: 'money', label: 'Money', items: [
     ['/xcoin', 'XCOIN', Coins], ['/buy-load', 'Buy Load', Smartphone], ['/topups', 'Top-ups', PlusCircle],
