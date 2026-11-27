@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Plus, Edit2, Trash2 } from 'lucide-react';
+import { Plus, Edit2, Trash2, Image as ImageIcon } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { xmSupabase } from '../supabase.js';
 import { adm } from './db.js';
 import { SkRows, EmptyState, ConfirmDialog, useXaToast, Badge } from './Kit.jsx';
@@ -80,6 +81,13 @@ export default function DigitalFiles() {
     abortRef.current = null; setBusy(false);
   };
 
+  const setPreview = async (r) => {
+    const u = window.prompt('Preview image link (https). Leave empty to remove.', r.preview_url || '');
+    if (u === null) return;
+    try { await adm('admin_digital_preview', { p_id: r.id, p_url: u.trim() }); push('Preview saved', 'success'); load(); }
+    catch (er) { push(er.message, 'error', 6000); }
+  };
+
   const doDelete = async () => {
     setBusy(true);
     try {
@@ -100,7 +108,8 @@ export default function DigitalFiles() {
     <div style={{ padding: 4 }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', marginBottom: 12 }}>
         <h2 style={{ fontSize: 22, fontWeight: 900, margin: 0 }}>Digital Products</h2>
-        <Btn variant="primary" style={{ marginLeft: 'auto' }} onClick={openNew}><Plus size={15} /> New</Btn>
+        <Link to="/xf-sales" className="neu-btn" style={{ marginLeft: 'auto' }}>Purchases</Link>
+        <Btn variant="primary" onClick={openNew}><Plus size={15} /> New</Btn>
       </div>
       <div className="neu-card" style={{ padding: 8 }}>
         {rows === null && <SkRows rows={4} cols={3} />}
@@ -112,6 +121,7 @@ export default function DigitalFiles() {
               <div style={{ fontSize: 12, color: 'var(--text-dim)' }}>₱{Number(r.price).toLocaleString()} · {r.file_name || 'file'} {size(r.file_size)} · {r.sales} sold</div>
             </div>
             {!r.active && <Badge>hidden</Badge>}
+            <button type="button" className="ui-ic" aria-label="Preview image" data-tip="Preview image" onClick={() => setPreview(r)}><ImageIcon size={14} /></button>
             <button type="button" className="ui-ic" aria-label="Edit" data-tip="Edit" onClick={() => openEdit(r)}><Edit2 size={14} /></button>
             <button type="button" className="ui-ic danger" aria-label="Delete" data-tip="Delete" onClick={() => setDel(r)}><Trash2 size={14} /></button>
           </div>

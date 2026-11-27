@@ -108,6 +108,7 @@ import NfcStudio from './pages/NfcStudio.jsx';
 import QrPortal from './pages/QrPortal.jsx';
 import Logistics from './pages/Logistics.jsx';
 import ContentSettings from './xa/ContentSettings.jsx';
+import DigitalSales from './xa/DigitalSales.jsx';
 import AccessApp from './xaccess/App.jsx';
 import { StockAlerts, VipMembers, PerkReminders, PerkDashboard, GiftLog } from './sv/pages.jsx';
 import { Restrictions, BulkActions, Duplicates, Segments, LastSeen, Watchlist } from './ua/pages.jsx';
@@ -270,6 +271,7 @@ export default function App() {
           <Route path="/play-time" element={<PlayTime />} />
           <Route path="/xf-price-drops" element={<PriceDropsAdmin />} />
           <Route path="/xf-digital" element={<DigitalFiles />} />
+          <Route path="/xf-sales" element={<DigitalSales />} />
           <Route path="/digital-files" element={<DigitalFiles />} />
           <Route path="/xf-polls" element={<DemandPollsAdmin />} />
           <Route path="/xf-sponsor" element={<SponsorshipsAdmin />} />

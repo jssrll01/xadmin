@@ -124,7 +124,7 @@ export default function Pricing() {
   const shipMatch = ship.find((r) => r.is_active && Number(calcSub) >= Number(r.min_subtotal) && Number(calcSub) <= Number(r.max_subtotal ?? 1e12));
   const noCost = d.products_total - d.products_with_cost;
 
-  const tabs = [['overview', 'Overview'], ['shipping', 'Shipping'], ['discounts', 'Discounts'], ['settings', 'Settings']];
+  const tabs = [['overview', 'Overview'], ['discounts', 'Discounts'], ['settings', 'Settings']];
 
   return (
     <>
