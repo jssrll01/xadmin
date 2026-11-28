@@ -13,10 +13,8 @@ export const PALETTE_ITEMS = [
   ['/booster/queue', 'Booster Queue', null, 'Social Booster'],
   ['/booster/services', 'Booster Services', null, 'Social Booster'],
   
-  ['/sv/vip', 'VIP Members', null, 'Shop, VIP and perks'],
-  ['/sv/reminders', 'Perk Reminders', null, 'Shop, VIP and perks'],
-  ['/sv/perks', 'Active Perks', null, 'Shop, VIP and perks'],
   ['/sv/gifts', 'Gift Purchases', null, 'Shop, VIP and perks'],
+  ['/retention', 'Data retention', null, 'Data and System'],
   ['/ua/ban', 'Ban and Suspend', null, 'Users and accounts'],
   ['/ua/bulk', 'Bulk Actions', null, 'Users and accounts'],
   
@@ -31,7 +29,7 @@ export const PALETTE_ITEMS = [
   ['/pa/hours', 'Activity by Hour', null, 'Play Time and Airdrop'],
   ['/pa/economy', 'Points Economy', null, 'Play Time and Airdrop'],
   ['/assets', 'Asset Library', null, 'Assets'],
-  ['/tw/withdrawals', 'Withdrawal Queue', null, 'Transactions and wallet'], ['/tw/receipts', 'Receipt Viewer', null, 'Transactions and wallet'], ['/tw/duplicates', 'Duplicate Receipts', null, 'Transactions and wallet'],
+  ['/tw/withdrawals', 'Withdrawal Queue', null, 'Transactions and wallet'], ['/tw/duplicates', 'Duplicate Receipts', null, 'Transactions and wallet'],
   ['/tw/freeze', 'Wallet Freeze', null, 'Transactions and wallet'], ['/tw/liability', 'Xwallet Liability', null, 'Transactions and wallet'], ['/tw/fees', 'Fee Income', null, 'Transactions and wallet'],
   ['/tw/pending', 'Pending Money', null, 'Transactions and wallet'], ['/tw/top-balances', 'Top 50 Balances', null, 'Transactions and wallet'], 
   ['/tw/q/buy-load', 'Buy Load Queue', null, 'Transactions and wallet'], ['/tw/q/topups', 'Top-up Queue', null, 'Transactions and wallet'], ['/tw/q/orders', 'Orders Queue', null, 'Transactions and wallet'], 

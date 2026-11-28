@@ -100,11 +100,12 @@ import Logistics from './pages/Logistics.jsx';
 import ContentSettings from './xa/ContentSettings.jsx';
 import DigitalSales from './xa/DigitalSales.jsx';
 import AccessApp from './xaccess/App.jsx';
-import { VipMembers, PerkReminders, PerkDashboard, GiftLog } from './sv/pages.jsx';
+import { GiftLog } from './sv/pages.jsx';
+import Retention from './pages/Retention.jsx';
 import { Restrictions, BulkActions, Segments, LastSeen, Watchlist } from './ua/pages.jsx';
 import { TierEditor, HouseEdge, DailyFlow, CronHealth, SuspiciousBets, HourlyActivity, PointsEconomy } from './pa/pages.jsx';
 import AssetLibrary from './pages/AssetLibrary.jsx';
-import { WithdrawalQueue, ReceiptViewer, DuplicateReceipts, WalletFreeze, Liability, FeeIncome, PendingMoney, TopBalances } from './tw/pages.jsx';
+import { WithdrawalQueue, DuplicateReceipts, WalletFreeze, Liability, FeeIncome, PendingMoney, TopBalances } from './tw/pages.jsx';
 import { BuyLoadQueue, TopupQueue, OrdersQueue, CreatorQueue } from './tw/queues.jsx';
 import BoosterAdmin from './xa/BoosterAdmin.jsx';
 import { BoosterOrdersPage, BoosterServicesPage, BoosterQueuePage } from './xa/BoosterPages.jsx';
@@ -197,9 +198,6 @@ export default function App() {
           <Route path="/fx/live" element={<FxLive />} />
           <Route path="/fx/controls" element={<FeatureControls />} />
           <Route path="/fx/telegram" element={<TelegramBot />} />
-          <Route path="/sv/vip" element={<VipMembers />} />
-          <Route path="/sv/reminders" element={<PerkReminders />} />
-          <Route path="/sv/perks" element={<PerkDashboard />} />
           <Route path="/sv/gifts" element={<GiftLog />} />
           <Route path="/ua/ban" element={<Restrictions />} />
           <Route path="/ua/bulk" element={<BulkActions />} />
@@ -210,12 +208,12 @@ export default function App() {
           <Route path="/pa/rtp" element={<HouseEdge />} />
           <Route path="/pa/daily" element={<DailyFlow />} />
           <Route path="/pa/cron" element={<CronHealth />} />
+          <Route path="/retention" element={<Retention />} />
           <Route path="/pa/suspicious" element={<SuspiciousBets />} />
           <Route path="/pa/hours" element={<HourlyActivity />} />
           <Route path="/pa/economy" element={<PointsEconomy />} />
           <Route path="/assets" element={<AssetLibrary />} />
           <Route path="/tw/withdrawals" element={<WithdrawalQueue />} />
-          <Route path="/tw/receipts" element={<ReceiptViewer />} />
           <Route path="/tw/duplicates" element={<DuplicateReceipts />} />
           <Route path="/tw/freeze" element={<WalletFreeze />} />
           <Route path="/tw/liability" element={<Liability />} />

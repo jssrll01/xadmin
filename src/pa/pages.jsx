@@ -5,6 +5,7 @@ import { useToast } from '../components/Toast.jsx';
 import { card, muted, inp, call, rpcDb, num, useLoad, Shell, Stat, Grid, Tbl } from '../tw/pages.jsx';
 import { xmSupabase } from '../supabase.js';
 import { getAdminPin } from '../lib/pin.js';
+import { adm } from '../xa/db.js';
 const callCode = async (fn, args) => {
   const { data, error } = await xmSupabase.rpc(fn, { code: getAdminPin(), ...args });
   if (error) throw error;
@@ -128,21 +129,22 @@ export function DailyFlow() {
 }
 
 /* 4 Cron health */
+const HC = { ok: '#10B981', new: '#3B82F6', paused: '#8a93a3', stale: '#F59E0B', failing: '#DC2626' };
 export function CronHealth() {
-  const [f, setF] = useState('draw|airdrop|play');
-  const { rows, err, loading, reload } = useLoad(async () => [await call('admin_cron_health')]);
+  const [f, setF] = useState('');
+  const { rows, err, loading, reload } = useLoad(async () => [await adm('admin_cron_health')]);
   const d = (rows || [])[0] || {};
   let rx = null; try { rx = f ? new RegExp(f, 'i') : null; } catch (e) { rx = null; }
   const jobs = (d.jobs || []).filter((j) => !rx || rx.test((j.jobname || '') + ' ' + (j.command || '')));
-  const rowsOut = jobs.map((j) => { const r = (d.runs || []).filter((x) => x.jobid === j.jobid); const last = r[0]; const fails = r.filter((x) => x.status === 'failed').length; const age = last ? (Date.now() - new Date(last.start_time).getTime()) / 3600000 : null; return { id: j.jobid, j, last, fails, age, bad: j.active && (!last || last.status === 'failed' || age > 24) }; });
+  const bad = jobs.filter((j) => j.health === 'failing' || j.health === 'stale');
   return (
-    <Shell title="Draw job cron health" sub="pg_cron jobs matching the filter, with their recent runs (last 3 days)." onRefresh={reload} loading={loading} err={err}>
+    <Shell title="Cron health" sub="All pg_cron jobs with run counts from the last 3 days." onRefresh={reload} loading={loading} err={err}>
       {d.available === false && <div style={{ ...card, color: '#DC2626', fontSize: 13 }}>Cron data unavailable: {d.error}</div>}
-      <div style={{ ...card, fontSize: 13 }}>Job filter (regex on name or command): <input style={inp} value={f} onChange={(e) => setF(e.target.value)} /></div>
+      <div style={{ ...card, fontSize: 13 }}>Filter (regex on name or command, empty shows all): <input style={inp} value={f} onChange={(e) => setF(e.target.value)} /></div>
       {d.available && <>
-        <Grid><Stat label="Matching jobs" value={jobs.length} /><Stat label="Needing attention" value={rowsOut.filter((r) => r.bad).length} /><Stat label="Failed runs (3d)" value={rowsOut.reduce((s, r) => s + r.fails, 0)} /></Grid>
-        <div style={muted}>“Needs attention” means active and (never ran in 3 days, last run failed, or last run over 24h ago). A weekly job will show this wrongly.</div>
-        <Tbl cols={[['Job', (r) => r.j.jobname || 'job ' + r.id], ['Schedule', (r) => <code>{r.j.schedule}</code>], ['Active', (r) => (r.j.active ? 'yes' : 'no')], ['Last run', (r) => (r.last ? dateTime(r.last.start_time) + ' · ' + r.last.status : 'none in 3 days')], ['Age (h)', (r) => (r.age == null ? '—' : r.age.toFixed(1))], ['Failures', (r) => r.fails], ['Last message', (r) => (r.last && r.last.return_message) || ''], ['', (r) => (r.bad ? <b style={{ color: '#DC2626' }}>CHECK</b> : <span style={{ color: '#10B981' }}>ok</span>)]]} rows={rowsOut} empty="No jobs match the filter." />
+        <Grid><Stat label="Jobs shown" value={jobs.length} /><Stat label="Need attention" value={bad.length} /><Stat label="Failed runs (3d)" value={jobs.reduce((s, j) => s + (j.fails_3d || 0), 0)} /></Grid>
+        <div style={muted}>Failing = the last run failed. Stale = no run inside the job's own window (hourly or faster: a couple of hours, daily: 26h, weekly: 8 days, monthly: 33 days). Paused and new jobs are not flagged.</div>
+        <Tbl cols={[['Job', (r) => r.jobname || 'job ' + r.jobid], ['Schedule', (r) => <code>{r.schedule}</code>], ['Status', (r) => <b style={{ color: HC[r.health] || 'inherit' }}>{r.health}</b>], ['Last run', (r) => (r.last_start ? dateTime(r.last_start) + ' · ' + (r.last_status || '') : 'never')], ['Runs 3d', (r) => r.runs_3d], ['Failed 3d', (r) => r.fails_3d], ['Last message', (r) => r.last_msg || '']]} rows={jobs} empty="No jobs match the filter." />
       </>}
     </Shell>
   );
@@ -184,23 +186,26 @@ export function HourlyActivity() {
 /* 7 Points economy */
 const EX = /exchang|redeem|convert|cash|withdraw/i;
 export function PointsEconomy() {
-  const sc = useSchema();
-  const src = useSrc('pts', sc.rows, (c) => c.some((x) => ['points', 'pts', 'delta', 'amount'].includes(x)) && c.some((x) => ['type', 'kind', 'reason'].includes(x)), /(loyalty|play|^pt|point)/i);
-  const val = useCol('pval', src.cols, ['points', 'pts', 'delta', 'amount']), typ = useCol('ptype', src.cols, ['type', 'kind', 'reason']), time = useCol('ptime', src.cols, T_CANDS);
-  const d = useMemo(() => src.rows.map((r) => ({ v: num(r[val.v]), ty: String(r[typ.v] ?? '—'), t: time.v ? new Date(r[time.v]).getTime() : NaN })), [src.rows, val.v, typ.v, time.v]);
-  const earned = d.filter((x) => !EX.test(x.ty) && x.v > 0).reduce((s, x) => s + x.v, 0);
-  const exch = d.filter((x) => EX.test(x.ty)).reduce((s, x) => s + Math.abs(x.v), 0);
-  const days = group(d.filter((x) => Number.isFinite(x.t)).map((x) => ({ ...x, a: EX.test(x.ty) ? 0 : Math.max(0, x.v), p: EX.test(x.ty) ? Math.abs(x.v) : 0 })), (x) => dayOf(x.t)).sort((a, b) => (a.k < b.k ? -1 : 1)).slice(-30);
-  const types = {}; d.forEach((x) => { const g = (types[x.ty] = types[x.ty] || { k: x.ty, n: 0, s: 0 }); g.n++; g.s += x.v; });
+  const [days, setDays] = useState(30);
+  const { rows, err, loading, reload } = useLoad(async () => [await adm('admin_points_economy', { p_days: days })], [days]);
+  const d = (rows || [])[0] || {}; const t = d.totals || {}; const dl = d.daily || [];
+  const k = (x) => String(x.day).slice(5);
   return (
-    <Shell title="Points economy health" sub="Points earned versus points exchanged." onRefresh={() => { sc.reload(); src.reload(); }} loading={sc.loading || src.loading} err={sc.err || src.err}>
-      {!sc.loading && !sc.err && !src.t && <NoTable what="a points ledger" />}
-      {src.t && <Bar0 src={src}><Pick p={val} label="Points" /><Pick p={typ} label="Type" /><Pick p={time} label="Time" /></Bar0>}
-      {src.t && val.v && typ.v && <>
-        <div style={muted}>Rows whose type matches exchange, redeem, convert, cash or withdraw count as exchanged. Any other positive row counts as earned. Check the breakdown below to confirm the split is right.</div>
-        <Grid><Stat label="Earned" value={n2(earned)} /><Stat label="Exchanged" value={n2(exch)} /><Stat label="Exchanged ÷ earned" value={pct(earned ? exch / earned : NaN)} sub={exch > earned ? 'More exchanged than earned in this data' : ''} /><Stat label="Net outstanding" value={n2(earned - exch)} /></Grid>
-        {days.length > 0 && chart(days.map((x) => ({ k: x.k.slice(5), Earned: x.a, Exchanged: x.p })), ['Earned', 'Exchanged'], ['#10B981', '#F59E0B'])}
-        <Tbl cols={[['Type', (r) => r.k], ['Rows', (r) => r.n], ['Sum', (r) => n2(r.s)], ['Counted as', (r) => (EX.test(r.k) ? 'exchanged' : 'earned/other')]]} rows={Object.values(types).sort((a, b) => b.n - a.n)} />
+    <Shell title="Points economy health" sub="Play Time points, loyalty points and Airdrop bets per day (Manila time)." onRefresh={reload} loading={loading} err={err}>
+      <div style={{ ...card, fontSize: 13 }}>Range: <select style={inp} value={days} onChange={(e) => setDays(Number(e.target.value))}>{[7, 30, 90].map((n) => <option key={n} value={n}>{n} days</option>)}</select></div>
+      {d.daily && <>
+        <Grid>
+          <Stat label="Play Time earned" value={n2(t.pt_earned)} />
+          <Stat label="Play Time spent" value={n2(t.pt_spent)} sub={pct(Number(t.pt_earned) ? t.pt_spent / t.pt_earned : NaN) + ' of earned'} />
+          <Stat label="Loyalty in" value={n2(t.loyalty_in)} />
+          <Stat label="Loyalty out" value={n2(t.loyalty_out)} sub={pct(Number(t.loyalty_in) ? t.loyalty_out / t.loyalty_in : NaN) + ' of in'} />
+          <Stat label="Airdrop staked" value={n2(t.staked)} sub={n2(t.bets) + ' bets'} />
+          <Stat label="Airdrop paid" value={n2(t.paid)} sub={'RTP ' + pct(Number(t.staked) ? t.paid / t.staked : NaN)} />
+        </Grid>
+        {chart(dl.map((x) => ({ k: k(x), Earned: x.pt_earned, Spent: x.pt_spent })), ['Earned', 'Spent'], ['#10B981', '#F59E0B'])}
+        {chart(dl.map((x) => ({ k: k(x), In: x.loyalty_in, Out: x.loyalty_out })), ['In', 'Out'], ['#3B82F6', '#EF4444'])}
+        {chart(dl.map((x) => ({ k: k(x), Staked: x.staked, Paid: x.paid })), ['Staked', 'Paid'], ['#3B82F6', '#EF4444'])}
+        <Tbl cols={[['Day', (r) => r.day], ['PT earned', (r) => n2(r.pt_earned)], ['PT spent', (r) => n2(r.pt_spent)], ['Loyalty in', (r) => n2(r.loyalty_in)], ['Loyalty out', (r) => n2(r.loyalty_out)], ['Bets', (r) => r.bets], ['Staked', (r) => n2(r.staked)], ['Paid', (r) => n2(r.paid)]]} rows={[...dl].reverse()} />
       </>}
     </Shell>
   );
