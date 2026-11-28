@@ -40,9 +40,6 @@ export default function Orders() { // XMARKET_RECEIPT_VIEW_COLUMN
           const s = (r.status || 'pending').toLowerCase();
           return <span className={`neu-badge badge-${s}`}>{s}</span>;
         } },
-        { key: 'province', label: 'Province', hidden: true, render: (r) => r.province || '—' },
-        { key: 'city', label: 'City', hidden: true, render: (r) => r.city || '—' },
-        { key: 'barangay', label: 'Barangay', hidden: true, render: (r) => r.barangay || '—' },
         { key: 'receipt_url', label: 'Receipt', render: (r) => r.receipt_url ? <a href={r.receipt_url} target="_blank" rel="noreferrer"><img src={r.receipt_url} alt="receipt" style={{ width: 56, height: 56, objectFit: 'cover', borderRadius: 8 }} /></a> : '—' },
         { key: 'created_at', label: 'Date', render: (r) => dateTime(r.created_at) },
       ]}
@@ -51,11 +48,6 @@ export default function Orders() { // XMARKET_RECEIPT_VIEW_COLUMN
         { key: 'name', label: 'Buyer name' },
         { key: 'email', label: 'Email' },
         { key: 'mobile', label: 'Mobile' },
-        { key: 'address', label: 'Address', type: 'textarea' },
-        { key: 'landmark', label: 'Landmark' },
-        { key: 'province', label: 'Province' },
-        { key: 'city', label: 'City' },
-        { key: 'barangay', label: 'Barangay' },
         { key: 'instructions', label: 'Instructions', type: 'textarea' },
         { key: 'subtotal', label: 'Subtotal', type: 'number', default: 0 },
         { key: 'discount', label: 'Discount', type: 'number', default: 0 },
