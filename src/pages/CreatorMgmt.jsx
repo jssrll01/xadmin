@@ -13,15 +13,15 @@ const call = async (fn, args = {}) => {
 const EMPTY = { id: null, title: '', description: '', requirements: '', notes: '', deadline: '', reward: '', active: true, max_entries: 5 };
 const toLocal = (d) => { const x = new Date(d); x.setMinutes(x.getMinutes() - x.getTimezoneOffset()); return x.toISOString().slice(0, 16); };
 const COLORS = { pending: '#F59E0B', approved: '#10B981', rejected: '#DC2626', suspended: '#6B7280', successful: '#10B981', earned: '#10B981', reversed: '#DC2626' };
-const card = { background: 'var(--bg, #e0e5ec)', borderRadius: 16, padding: 14, boxShadow: '6px 6px 12px rgba(163,177,198,.5), -6px -6px 12px rgba(255,255,255,.7)' };
-const th = { textAlign: 'left', padding: '8px 10px', fontSize: 11, textTransform: 'uppercase', color: '#8a93a3', whiteSpace: 'nowrap' };
+const card = { background: 'var(--surface)', borderRadius: 16, padding: 14, boxShadow: 'none', border: '1px solid var(--border)' };
+const th = { textAlign: 'left', padding: '8px 10px', fontSize: 11, textTransform: 'uppercase', color: 'var(--text-dim)', whiteSpace: 'nowrap' };
 const td = { padding: '8px 10px', fontSize: 13, borderTop: '1px solid rgba(0,0,0,.06)', verticalAlign: 'top' };
 const Pill = ({ s }) => <span style={{ color: '#fff', background: COLORS[s] || '#64748b', borderRadius: 20, padding: '2px 10px', fontSize: 11, fontWeight: 800, textTransform: 'uppercase' }}>{s}</span>;
 const Stat = ({ label, value, sub }) => (
   <div style={card}>
-    <div style={{ fontSize: 11, fontWeight: 700, color: '#8a93a3', textTransform: 'uppercase' }}>{label}</div>
+    <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-dim)', textTransform: 'uppercase' }}>{label}</div>
     <div style={{ fontSize: 22, fontWeight: 800, marginTop: 4 }}>{value}</div>
-    {sub && <div style={{ fontSize: 11, color: '#8a93a3', marginTop: 2 }}>{sub}</div>}
+    {sub && <div style={{ fontSize: 11, color: 'var(--text-dim)', marginTop: 2 }}>{sub}</div>}
   </div>
 );
 
@@ -114,7 +114,7 @@ export default function CreatorMgmt() {
         <thead><tr>{cols.map(c => <th key={c[0]} style={th}>{c[0]}</th>)}{extra && <th style={th}>Actions</th>}</tr></thead>
         <tbody>
           {loading && [0, 1, 2, 3, 4].map(i => <tr key={'sk'+i}><td style={td} colSpan={9}><div style={{ height: 16, borderRadius: 8, background: 'rgba(148,163,184,.3)', animation: 'xsk 1.2s ease-in-out infinite' }} /></td></tr>)}
-          {!loading && data.length === 0 && <tr><td style={{ ...td, textAlign: 'center', color: '#8a93a3' }} colSpan={cols.length + 1}>No records.</td></tr>}
+          {!loading && data.length === 0 && <tr><td style={{ ...td, textAlign: 'center', color: 'var(--text-dim)' }} colSpan={cols.length + 1}>No records.</td></tr>}
           {!loading && data.map((r, i) => <tr key={r.id || r.user_id || i}>{cols.map(c => <td key={c[0]} style={td}>{c[1](r)}</td>)}{extra && <td style={td}>{extra(r)}</td>}</tr>)}
         </tbody>
       </table>
@@ -123,7 +123,7 @@ export default function CreatorMgmt() {
 
   const subCols = [['Submitted', r => dateTime(r.submitted_at)], ['Creator', r => r.creator], ['Task', r => <><b>{r.title}</b><br />{peso(r.task_reward)}</>],
     ['Content', r => <div style={{ maxWidth: 260, wordBreak: 'break-word' }}>{r.content}{r.link && <><br /><a href={r.link} target="_blank" rel="noreferrer">{r.link}</a></>}</div>],
-    ['Status', r => <><Pill s={r.status} />{r.feedback && <div style={{ fontSize: 11, color: '#8a93a3' }}>{r.feedback}</div>}</>], ['Awarded', r => peso(r.reward)]];
+    ['Status', r => <><Pill s={r.status} />{r.feedback && <div style={{ fontSize: 11, color: 'var(--text-dim)' }}>{r.feedback}</div>}</>], ['Awarded', r => peso(r.reward)]];
   const taskCols = [['Title', r => <b>{r.title}</b>], ['Description', r => r.description], ['Type', r => r.kind], ['Reward', r => r.kind === 'referral' ? 'Commission' : peso(r.reward)], ['Active', r => r.active ? 'Yes' : 'No']];
 
   return (

@@ -1,0 +1,112 @@
+/* XMARKET look for XADMIN. Visual only. Rules use an "html" prefix so they win whatever the CSS load order. */
+
+:root:not([data-theme="dark"]) {
+  --bg: #F4F6FA; --surface: #FFFFFF; --surface-2: #F8FAFC;
+  --text: #0F172A; --text-dim: #64748B;
+  --primary: #2563EB; --primary-soft: #EFF6FF;
+  --success: #10B981; --success-soft: #D1FAE5;
+  --warn: #F59E0B; --warn-soft: #FEF3C7;
+  --danger: #DC2626; --danger-soft: #FEE2E2;
+  --border: #E6EAF0; --border-strong: #CBD5E1;
+  --radius: 12px; --radius-lg: 16px;
+  --shadow: 0 1px 2px rgba(15,23,42,.04);
+  --shadow-lg: 0 12px 32px rgba(15,23,42,.14);
+  --shadow-dark: rgba(163,177,198,.45); --shadow-light: #FFFFFF;
+}
+:root[data-theme="dark"] {
+  --bg: #0B1220; --surface: #131C2E; --surface-2: #1A2540;
+  --text: #E6EAF2; --text-dim: #97A3B8;
+  --primary: #4B8BF5; --primary-soft: rgba(75,139,245,.18);
+  --success: #10B981; --warn: #F59E0B; --danger: #EF4444;
+  --border: #24304A; --border-strong: #33415F;
+  --radius: 12px; --radius-lg: 16px;
+  --shadow: 0 1px 2px rgba(0,0,0,.4);
+  --shadow-lg: 0 12px 32px rgba(0,0,0,.55);
+  --shadow-dark: rgba(0,0,0,.55); --shadow-light: rgba(255,255,255,.04);
+}
+:root {
+  --raised: 6px 6px 14px var(--shadow-dark), -6px -6px 14px var(--shadow-light);
+  --raised-sm: 3px 3px 8px var(--shadow-dark), -3px -3px 8px var(--shadow-light);
+  --inset: inset 3px 3px 7px var(--shadow-dark), inset -3px -3px 7px var(--shadow-light);
+}
+
+/* typography and page */
+html body { background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+html button, html input, html select, html textarea { font-family: inherit; }
+html h1, html h2, html h3, html h4 { color: var(--text); }
+html .xs-main { min-width: 0; }
+html .xs-content img, html .xs-content video, html .xs-content iframe, html .xs-content canvas { max-width: 100%; }
+html .page-head h1 { font-size: 22px; font-weight: 800; letter-spacing: -.3px; }
+
+/* cards: flat, thin border, 16px radius */
+html .neu-card, html .stat, html .ui-stat, html .an-card, html .an-kpi {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px; box-shadow: none;
+}
+html .table-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; box-shadow: none; }
+
+/* buttons: 12px radius, bold, flat */
+html .neu-btn { min-height: 40px; border-radius: 12px; font-weight: 700; background: var(--surface); color: var(--text); border: 1px solid var(--border-strong); box-shadow: none; }
+html .neu-btn:hover:not(:disabled) { background: var(--surface-2); }
+html .neu-btn.neu-btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+html .neu-btn.neu-btn-primary:hover:not(:disabled) { background: #1d4ed8; }
+html .neu-btn.neu-btn-success { background: var(--success); border-color: var(--success); color: #fff; }
+html .neu-btn.neu-btn-danger { background: var(--danger); border-color: var(--danger); color: #fff; }
+html .neu-btn.neu-btn-success:hover:not(:disabled), html .neu-btn.neu-btn-danger:hover:not(:disabled) { filter: brightness(1.06); }
+html .ui-ic { border-radius: 12px; background: var(--surface); border: 1px solid var(--border); }
+
+/* inputs: surface background, 12px radius, thin border, primary on focus */
+html .neu-input, html .neu-input-sm, html .xa-input, html .ve-input,
+html input:where(:not([type=checkbox],[type=radio],[type=range],[type=file],[type=color])), html select, html textarea {
+  background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 12px; box-shadow: none; font-size: 14px;
+}
+html .neu-input:focus, html .xa-input:focus, html .ve-input:focus,
+html input:where(:not([type=checkbox],[type=radio],[type=range],[type=file],[type=color])):focus, html select:focus, html textarea:focus {
+  border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft);
+}
+html input::placeholder, html textarea::placeholder { color: var(--text-dim); }
+html input[type=checkbox], html input[type=radio] { accent-color: var(--primary); }
+
+/* badges and chips: pills */
+html .neu-badge, html .xa-badge { border-radius: 999px; }
+html .ui-tabs { border-radius: 999px; background: var(--surface-2); }
+html .ui-tabs button { border-radius: 999px; font-weight: 700; }
+html .ui-tabs button.on { background: var(--surface); }
+html .an-seg, html .an-seg button, html .an-tab, html .an-toggle { border-radius: 999px; }
+
+/* tables */
+html .neu-table th { background: var(--surface-2); color: var(--text-dim); }
+html .neu-table td { border-bottom-color: var(--border); }
+
+/* modals, menus, toasts, palette */
+html .ui-modal, html .xa-dialog, html .xa-pal, html .ui-menu { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 16px; box-shadow: var(--shadow-lg); }
+html .xa-toast { border-radius: 12px; background: var(--surface); }
+html .xa-empty { color: var(--text-dim); }
+html .xa-sk { border-radius: 8px; }
+@media (max-width: 600px) { html .ui-modal:not(.ui-float) { border-radius: 18px 18px 0 0; } }
+
+/* shell: white header and rail, raised icon buttons (same as xmarket icon-btn) */
+html .xs-side { background: var(--surface); border-right: 1px solid var(--border); }
+html .xs-top { background: var(--surface); -webkit-backdrop-filter: none; backdrop-filter: none; border-bottom: 1px solid var(--border); }
+html .xs-logo { border-radius: 12px; }
+html .xs-ico, html .xs-menu { width: 40px; height: 40px; border-radius: 12px; background: var(--surface); box-shadow: var(--raised-sm); color: var(--text); }
+html .xs-ico:hover { background: var(--surface-2); color: var(--text); }
+html .xs-collapse { border-radius: 10px; border: 1px solid var(--border); background: var(--surface); }
+html .xs-search { height: 40px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); }
+html .xs-find { border-radius: 12px; background: var(--surface-2); }
+html .xs-sys { border-radius: 12px; }
+html .xs-item { border-radius: 12px; font-weight: 700; }
+html .xs-item.on { background: var(--primary-soft); color: var(--primary); }
+
+/* PIN lock */
+html .pin-lock { background: var(--bg); color: var(--text); }
+html .pin-box { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; box-shadow: var(--shadow); }
+html .pin-key { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; box-shadow: var(--raised-sm); color: var(--text); font-weight: 700; }
+html .pin-key.action { background: var(--surface-2); box-shadow: none; }
+html .pin-dot { background: var(--surface-2); border: 1px solid var(--border-strong); box-shadow: none; }
+
+/* touch targets on phones */
+@media (pointer: coarse) {
+  html .neu-btn, html .neu-input, html .xa-input, html .neu-input-sm, html select { min-height: 44px; }
+  html .ui-ic { width: 40px; height: 40px; }
+  html .xs-item { min-height: 44px; }
+}

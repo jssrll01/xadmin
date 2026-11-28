@@ -8,7 +8,7 @@ const call = async (fn, args = {}) => {
   if (error) throw error;
   return data;
 };
-const card = { background: 'var(--bg, #e0e5ec)', borderRadius: 16, padding: 12, marginBottom: 10, boxShadow: '6px 6px 12px rgba(163,177,198,.5), -6px -6px 12px rgba(255,255,255,.7)' };
+const card = { background: 'var(--surface)', borderRadius: 16, padding: 12, marginBottom: 10, boxShadow: 'none', border: '1px solid var(--border)' };
 const sm = { padding: '4px 10px', fontSize: 11 };
 const dt = (d) => new Date(d).toLocaleString();
 

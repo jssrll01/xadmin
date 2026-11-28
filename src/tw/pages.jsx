@@ -5,10 +5,10 @@ import { getAdminPin } from '../lib/pin.js';
 import { peso, dateTime } from '../lib/format.js';
 import { useToast } from '../components/Toast.jsx';
 
-const card = { background: 'var(--bg, #e0e5ec)', borderRadius: 16, padding: 14, marginBottom: 12, boxShadow: '6px 6px 12px rgba(163,177,198,.5), -6px -6px 12px rgba(255,255,255,.7)' };
-const th = { textAlign: 'left', padding: '8px 10px', fontSize: 11, textTransform: 'uppercase', letterSpacing: .5, color: '#8a93a3', whiteSpace: 'nowrap' };
+const card = { background: 'var(--surface)', borderRadius: 16, padding: 14, marginBottom: 12, boxShadow: 'none', border: '1px solid var(--border)' };
+const th = { textAlign: 'left', padding: '8px 10px', fontSize: 11, textTransform: 'uppercase', letterSpacing: .5, color: 'var(--text-dim)', whiteSpace: 'nowrap' };
 const td = { padding: '8px 10px', fontSize: 13, borderTop: '1px solid rgba(0,0,0,.06)', verticalAlign: 'top' };
-const muted = { color: '#8a93a3', fontSize: 12 };
+const muted = { color: 'var(--text-dim)', fontSize: 12 };
 const inp = { padding: '8px 10px', borderRadius: 10, border: '1px solid rgba(0,0,0,.15)', background: 'transparent', fontSize: 13, minWidth: 0 };
 
 const rpcDb = async (action, tbl, extra = {}) => {
@@ -57,7 +57,7 @@ function Shell({ title, sub, onRefresh, loading, err, children }) {
 function Stat({ label, value, sub }) {
   return (
     <div style={{ ...card, marginBottom: 0 }}>
-      <div style={{ fontSize: 11, fontWeight: 700, color: '#8a93a3', textTransform: 'uppercase', letterSpacing: .5 }}>{label}</div>
+      <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-dim)', textTransform: 'uppercase', letterSpacing: .5 }}>{label}</div>
       <div style={{ fontSize: 22, fontWeight: 800, marginTop: 4, wordBreak: 'break-word' }}>{value}</div>
       {sub && <div style={{ ...muted, marginTop: 2 }}>{sub}</div>}
     </div>

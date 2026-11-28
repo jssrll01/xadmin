@@ -46,16 +46,16 @@ export default function LogTab() {
       </div>
       {err && <p style={{ color: '#DC2626' }}>{err}</p>}
       {!rows && <div style={card}>Loading...</div>}
-      {rows && rows.length === 0 && <div style={{ ...card, textAlign: 'center', color: '#8a93a3' }}>No events yet.</div>}
+      {rows && rows.length === 0 && <div style={{ ...card, textAlign: 'center', color: 'var(--text-dim)' }}>No events yet.</div>}
       {rows && rows.map((r) => (
         <div key={r.id} style={{ ...card, marginBottom: 10 }}>
           <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
             <span style={{ fontSize: 11, fontWeight: 800, padding: '2px 8px', borderRadius: 99, color: '#fff', background: COLOR[r.kind] || '#64748B' }}>{r.kind}</span>
             <b>{r.username ? '@' + r.username : r.actor}</b>
-            <span style={{ fontSize: 12, color: '#8a93a3' }}>{SRC[r.source] || r.source} · {dateTime(r.created_at)}</span>
+            <span style={{ fontSize: 12, color: 'var(--text-dim)' }}>{SRC[r.source] || r.source} · {dateTime(r.created_at)}</span>
           </div>
           {r.content && <p style={{ margin: '8px 0 4px', wordBreak: 'break-word' }}>{r.content}</p>}
-          {r.reason && <div style={{ fontSize: 12, color: '#8a93a3' }}>{r.reason}</div>}
+          {r.reason && <div style={{ fontSize: 12, color: 'var(--text-dim)' }}>{r.reason}</div>}
           {r.kind === 'flag' && (
             <div style={{ display: 'flex', gap: 8, marginTop: 8 }}>
               {DEL[r.source] && <Btn onClick={() => remove(r)} style={{ padding: '4px 10px', fontSize: 11 }}>Delete content</Btn>}

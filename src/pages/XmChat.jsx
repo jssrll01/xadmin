@@ -6,7 +6,7 @@ import Modal from '../components/Modal.jsx';
 import { useToast } from '../components/Toast.jsx';
 import { xrpc } from '../lib/xrpc.js';
 
-const inp = { width: '100%', border: 'none', outline: 'none', borderRadius: 12, padding: '10px 12px', fontSize: 13, background: 'var(--bg, #e0e5ec)', color: 'inherit', boxShadow: 'inset 4px 4px 8px rgba(163,177,198,0.6), inset -4px -4px 8px rgba(255,255,255,0.7)' };
+const inp = { width: '100%', border: 'none', outline: 'none', borderRadius: 12, padding: '10px 12px', fontSize: 13, background: 'var(--surface)', color: 'inherit', boxShadow: 'none', border: '1px solid var(--border)' };
 const lbl = { fontSize: 11, fontWeight: 800, opacity: 0.65, margin: '10px 0 4px', display: 'block' };
 const fdt = (d) => new Date(d).toLocaleString('en-PH', { dateStyle: 'medium', timeStyle: 'short' });
 

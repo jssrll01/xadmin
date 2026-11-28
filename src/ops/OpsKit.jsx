@@ -1,5 +1,5 @@
 import React from 'react';
-export const box = { background: '#fff', border: '1px solid #E2E8F0', borderRadius: 14, padding: 14, marginBottom: 12 };
+export const box = { background: 'var(--surface)', border: '1px solid #E2E8F0', borderRadius: 14, padding: 14, marginBottom: 12 };
 export const th = { textAlign: 'left', fontSize: 11, textTransform: 'uppercase', letterSpacing: '.06em', color: '#64748B', padding: '8px 10px', borderBottom: '1px solid #E2E8F0' };
 export const td = { padding: '8px 10px', borderBottom: '1px solid #F1F5F9', fontSize: 13 };
 export const btn = { border: 0, borderRadius: 10, padding: '9px 16px', background: '#2563EB', color: '#fff', fontWeight: 600, cursor: 'pointer' };

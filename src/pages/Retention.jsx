@@ -59,7 +59,7 @@ export default function Retention() {
       <h2 style={{ margin: '0 0 4px' }}>Data retention</h2>
       <div style={{ ...muted, marginBottom: 12 }}>Hourly cleanup of old wallet, notification and session data. Daily totals are kept so charts survive.</div>
       <div style={{ ...card, fontSize: 14 }}>
-        <b style={{ color: !on ? '#8a93a3' : dry ? '#F59E0B' : '#DC2626' }}>{mode}</b>
+        <b style={{ color: !on ? 'var(--text-dim)' : dry ? '#F59E0B' : '#DC2626' }}>{mode}</b>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 10 }}>
           <button style={btn} disabled={busy} onClick={() => save('retention_enabled', on ? 'false' : 'true')}>{on ? 'Switch OFF (kill switch)' : 'Switch ON'}</button>
           {on && dry && <button style={btn} disabled={busy} onClick={() => { setAsk('live'); setTyped(''); }}>Allow real deletes</button>}

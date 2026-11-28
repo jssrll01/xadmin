@@ -27,7 +27,7 @@ export default function MuteTab() {
     <div>
       <div style={{ ...card, marginBottom: 12 }}>
         <b>Mute or timeout a user</b>
-        <p style={{ fontSize: 12, color: '#8a93a3', margin: '4px 0 8px' }}>Blocks Global Chat and public comments. Find the user by email, @username or user ID.</p>
+        <p style={{ fontSize: 12, color: 'var(--text-dim)', margin: '4px 0 8px' }}>Blocks Global Chat and public comments. Find the user by email, @username or user ID.</p>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
           <input value={user} onChange={(e) => setUser(e.target.value)} placeholder="email, @username or ID" style={{ ...inp, flex: 1 }} />
           <select value={mins} onChange={(e) => setMins(e.target.value)} style={inp}>{DUR.map(([v, l]) => <option key={l} value={v}>{l}</option>)}</select>
@@ -39,12 +39,12 @@ export default function MuteTab() {
       </div>
       <b>Active mutes</b>
       {!rows && <div style={{ ...card, marginTop: 8 }}>Loading...</div>}
-      {rows && rows.length === 0 && <div style={{ ...card, marginTop: 8, textAlign: 'center', color: '#8a93a3' }}>Nobody is muted.</div>}
+      {rows && rows.length === 0 && <div style={{ ...card, marginTop: 8, textAlign: 'center', color: 'var(--text-dim)' }}>Nobody is muted.</div>}
       {rows && rows.map((r) => (
         <div key={r.id} style={{ ...card, marginTop: 8, display: 'flex', gap: 10, alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap' }}>
           <div style={{ minWidth: 0 }}>
-            <b>@{r.username || 'user'}</b> <span style={{ color: '#8a93a3', fontSize: 12 }}>{r.email}</span>
-            <div style={{ fontSize: 12, color: '#8a93a3' }}>{r.until ? 'Until ' + dateTime(r.until) : 'Permanent'}{r.reason ? ' · ' + r.reason : ''}</div>
+            <b>@{r.username || 'user'}</b> <span style={{ color: 'var(--text-dim)', fontSize: 12 }}>{r.email}</span>
+            <div style={{ fontSize: 12, color: 'var(--text-dim)' }}>{r.until ? 'Until ' + dateTime(r.until) : 'Permanent'}{r.reason ? ' · ' + r.reason : ''}</div>
           </div>
           <Btn onClick={() => unmute(r.id)} style={{ padding: '4px 10px', fontSize: 11 }}>Unmute</Btn>
         </div>

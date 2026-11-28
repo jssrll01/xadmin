@@ -7,7 +7,7 @@ import { dateTime } from '../lib/format.js';
 import PageHeader from '../xa/ui/PageHeader.jsx';
 
 const dim = { fontSize: 12, color: 'var(--text-dim)', lineHeight: 1.5 };
-const th = { textAlign: 'left', padding: '8px 10px', fontSize: 11, textTransform: 'uppercase', letterSpacing: 0.5, color: '#8a93a3', whiteSpace: 'nowrap' };
+const th = { textAlign: 'left', padding: '8px 10px', fontSize: 11, textTransform: 'uppercase', letterSpacing: 0.5, color: 'var(--text-dim)', whiteSpace: 'nowrap' };
 const td = { padding: '8px 10px', fontSize: 13, borderTop: '1px solid rgba(0,0,0,.06)', verticalAlign: 'top' };
 const arr = (d) => (Array.isArray(d) ? d : []);
 
@@ -100,7 +100,7 @@ export default function PushCenter() {
         </label>
         {(f.title || f.body) && (
           <div style={{ padding: 12, borderRadius: 14, border: '1px solid rgba(0,0,0,.08)', marginBottom: 12 }}>
-            <div style={{ fontSize: 11, color: '#8a93a3', marginBottom: 4 }}>Preview</div>
+            <div style={{ fontSize: 11, color: 'var(--text-dim)', marginBottom: 4 }}>Preview</div>
             <div style={{ fontSize: 14, fontWeight: 800 }}>{f.title || 'Title'}</div>
             <div style={{ fontSize: 13, color: 'var(--text-dim)' }}>{f.body || 'Message'}</div>
           </div>

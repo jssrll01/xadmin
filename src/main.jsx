@@ -10,6 +10,7 @@ import { ToastProvider } from './components/Toast.jsx';
 import './styles/neu.css';
 import './styles/futuristic.css';
 import './xa/xa.css';
+import './styles/xmarket-theme.css';
 import { startAutoIcons } from './xa/autoIcons.js';
 import { XaToasts } from './xa/Kit.jsx';
 

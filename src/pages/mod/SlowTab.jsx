@@ -18,7 +18,7 @@ export default function SlowTab() {
   return (
     <div style={card}>
       <b>Global Chat slow mode</b>
-      <p style={{ fontSize: 12, color: '#8a93a3', margin: '4px 0 12px' }}>Each user can send one message per interval. It is enforced in the database. Your existing anti-spam limits still apply on top.</p>
+      <p style={{ fontSize: 12, color: 'var(--text-dim)', margin: '4px 0 12px' }}>Each user can send one message per interval. It is enforced in the database. Your existing anti-spam limits still apply on top.</p>
       {!ready && !err && <p>Loading...</p>}
       {ready && (
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>

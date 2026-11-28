@@ -82,7 +82,7 @@ export default function Reports() {
       <p className="muted" style={{ fontSize: 13, marginBottom: 16 }}>User reports &amp; tickets · search &amp; filter</p>
 
       <div style={{ position: 'relative', marginBottom: 12 }}>
-        <Search size={16} style={{ position: 'absolute', left: 14, top: 15, color: '#97A0B5' }} />
+        <Search size={16} style={{ position: 'absolute', left: 14, top: 15, color: 'var(--text-dim)' }} />
         <input value={q} onChange={(e) => setQ(e.target.value)} className="neu-input"
           placeholder="Search concern, category, gmail, phone, related ID…"
           style={{ paddingLeft: 40, paddingRight: q ? 40 : 14 }} />
@@ -133,7 +133,7 @@ export default function Reports() {
 
       {!loading && !filtered.length && (
         <div className="neu-card" style={{ padding: 30, textAlign: 'center' }}>
-          <FileWarning size={30} style={{ color: '#97A0B5', marginBottom: 8 }} />
+          <FileWarning size={30} style={{ color: 'var(--text-dim)', marginBottom: 8 }} />
           <div className="muted" style={{ fontSize: 13 }}>No matching tickets</div>
         </div>
       )}
@@ -165,7 +165,7 @@ export default function Reports() {
                 <div style={{ fontSize: 13.5, whiteSpace: 'pre-wrap', wordBreak: 'break-word', lineHeight: 1.5 }}>{r.concern || '—'}</div>
               </div>
 
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px 14px', fontSize: 11.5, color: '#7A8499', marginBottom: 12 }}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px 14px', fontSize: 11.5, color: 'var(--text-dim)', marginBottom: 12 }}>
                 {r.gmail && <span style={row2}><Mail size={12} /> {r.gmail}</span>}
                 {r.phone && <span style={row2}><Phone size={12} /> {r.phone}</span>}
                 {r.user_id && <span style={row2}><User size={12} /> {String(r.user_id).slice(0, 12)}…</span>}

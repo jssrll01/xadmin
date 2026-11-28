@@ -38,7 +38,7 @@ function CfgForm({ name, title, cfg, fields, onSaved, warn }) {
       <div style={{ marginTop: 10 }}>
         {fields.map((f) => (
           <label key={f.k} style={lab}>
-            <b>{f.l}</b>{f.h && <span style={{ color: '#8a93a3' }}> · {f.h}</span>}
+            <b>{f.l}</b>{f.h && <span style={{ color: 'var(--text-dim)' }}> · {f.h}</span>}
             {f.t === 'bool'
               ? <div style={{ marginTop: 4 }}><input type="checkbox" checked={!!v[f.k]} onChange={(e) => setV({ ...v, [f.k]: e.target.checked })} /> {v[f.k] ? 'On' : 'Off'}</div>
               : <input style={{ ...inp, width: '100%', marginTop: 4 }} value={v[f.k] ?? ''} onChange={(e) => setV({ ...v, [f.k]: e.target.value })} />}
@@ -116,7 +116,7 @@ function ProductPick({ label, list, value, onPick }) {
   const cur = list.find((p) => p.id === value);
   return (
     <div style={{ marginBottom: 10 }}>
-      <b style={{ fontSize: 12 }}>{label}</b>: <span style={{ fontSize: 13 }}>{cur ? cur.name : <i style={{ color: '#8a93a3' }}>none chosen</i>}</span>
+      <b style={{ fontSize: 12 }}>{label}</b>: <span style={{ fontSize: 13 }}>{cur ? cur.name : <i style={{ color: 'var(--text-dim)' }}>none chosen</i>}</span>
       <input style={{ ...inp, width: '100%', marginTop: 4 }} placeholder="Search product name" value={q} onChange={(e) => setQ(e.target.value)} />
       {hits.map((p) => <div key={p.id} onClick={() => { onPick(p.id); setQ(''); }} style={{ padding: '6px 8px', cursor: 'pointer', fontSize: 13, borderBottom: '1px solid rgba(0,0,0,.06)' }}>{p.name}</div>)}
     </div>

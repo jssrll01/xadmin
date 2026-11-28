@@ -7,7 +7,7 @@ const call = async (fn, args = {}) => {
   if (error) throw error;
   return data;
 };
-const card = { background: 'var(--bg, #e0e5ec)', borderRadius: 16, padding: 12, marginBottom: 10, boxShadow: '6px 6px 12px rgba(163,177,198,.5), -6px -6px 12px rgba(255,255,255,.7)' };
+const card = { background: 'var(--surface)', borderRadius: 16, padding: 12, marginBottom: 10, boxShadow: 'none', border: '1px solid var(--border)' };
 const sm = { padding: '4px 10px', fontSize: 11 };
 const BLANK = { name: '', description: '', image_url: '', price: '', stock: '', sort: 0, vip_days: '', active: true };
 
@@ -101,7 +101,7 @@ export default function MarketQA() {
 
       {form && (
         <div onClick={() => setForm(null)} style={{ position: 'fixed', inset: 0, zIndex: 9000, background: 'rgba(0,0,0,.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16 }}>
-          <div onClick={(e) => e.stopPropagation()} style={{ ...card, background: '#fff', width: '100%', maxWidth: 420 }}>
+          <div onClick={(e) => e.stopPropagation()} style={{ ...card, background: 'var(--surface)', width: '100%', maxWidth: 420 }}>
             <b>{form.id ? 'Edit item' : 'New item'}</b>
             {[['name', 'Name'], ['description', 'Description'], ['image_url', 'Image URL'], ['price', 'Price (₱)'], ['stock', 'Stock (empty = unlimited)'], ['sort', 'Sort order'], ['vip_days', 'VIP days (empty = normal item)']].map(([k, l]) => (
               <input key={k} className="neu-input" placeholder={l} value={form[k] ?? ''} onChange={(e) => setForm({ ...form, [k]: e.target.value })} style={{ width: '100%', margin: '8px 0 0' }} />

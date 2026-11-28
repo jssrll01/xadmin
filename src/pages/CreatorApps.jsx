@@ -9,7 +9,7 @@ const call = async (fn, args = {}) => {
   return data;
 };
 const COLORS = { pending: '#F59E0B', approved: '#10B981', rejected: '#DC2626', suspended: '#6B7280' };
-const th = { textAlign: 'left', padding: '8px 10px', fontSize: 11, textTransform: 'uppercase', color: '#8a93a3', whiteSpace: 'nowrap' };
+const th = { textAlign: 'left', padding: '8px 10px', fontSize: 11, textTransform: 'uppercase', color: 'var(--text-dim)', whiteSpace: 'nowrap' };
 const td = { padding: '8px 10px', fontSize: 13, borderTop: '1px solid rgba(0,0,0,.06)', verticalAlign: 'top' };
 
 export default function CreatorApps() {
@@ -59,7 +59,7 @@ export default function CreatorApps() {
                 <td style={td}><b>{r.username}</b><br />{r.first_name} {r.last_name}</td>
                 <td style={td}>{r.email}<br />{r.phone}</td>
                 <td style={td}>{r.referral_code || '—'}</td>
-                <td style={td}><span style={{ color: '#fff', background: COLORS[r.status], borderRadius: 20, padding: '2px 10px', fontSize: 11, fontWeight: 800, textTransform: 'uppercase' }}>{r.status}</span>{r.admin_note && <div style={{ fontSize: 11, color: '#8a93a3' }}>{r.admin_note}</div>}</td>
+                <td style={td}><span style={{ color: '#fff', background: COLORS[r.status], borderRadius: 20, padding: '2px 10px', fontSize: 11, fontWeight: 800, textTransform: 'uppercase' }}>{r.status}</span>{r.admin_note && <div style={{ fontSize: 11, color: 'var(--text-dim)' }}>{r.admin_note}</div>}</td>
                 <td style={td}>{(next[r.status] || []).map(s => <button key={s} disabled={busy} className="neu-btn" onClick={() => setStatus(r, s)} style={{ padding: '4px 9px', fontSize: 11, marginRight: 4 }}>{s}</button>)}</td>
               </tr>
             ))}

@@ -73,7 +73,7 @@ export default function AssetLibrary() {
         {list.slice(0, limit).map((i) => (
           <div key={i.url} style={{ ...card, marginBottom: 0, padding: 8 }}>
             <a href={i.url} target="_blank" rel="noreferrer" style={{ display: 'block', aspectRatio: '1', background: 'rgba(0,0,0,.05)', borderRadius: 8, overflow: 'hidden' }}>
-              {isImg(i.url) && !bad[i.url] ? <img src={thumb(i.url)} alt="" loading="lazy" onError={() => setBad((b) => ({ ...b, [i.url]: true }))} style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : <div style={{ padding: 8, fontSize: 11, color: bad[i.url] ? '#DC2626' : '#8a93a3' }}>{bad[i.url] ? 'BROKEN LINK' : 'not an image'}</div>}
+              {isImg(i.url) && !bad[i.url] ? <img src={thumb(i.url)} alt="" loading="lazy" onError={() => setBad((b) => ({ ...b, [i.url]: true }))} style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : <div style={{ padding: 8, fontSize: 11, color: bad[i.url] ? '#DC2626' : 'var(--text-dim)' }}>{bad[i.url] ? 'BROKEN LINK' : 'not an image'}</div>}
             </a>
             <div style={{ ...muted, fontSize: 11, marginTop: 6, wordBreak: 'break-word' }}>{i.uses.slice(0, 3).join(', ')}{i.uses.length > 3 ? ' +' + (i.uses.length - 3) : ''}</div>
             <button className="neu-btn" onClick={() => copy(i.url)} style={{ padding: '4px 8px', fontSize: 11, marginTop: 6, width: '100%' }}>Copy URL</button>

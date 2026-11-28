@@ -4,7 +4,7 @@ const TEMPLATE = [
   { title: 'Post a product review video', description: 'Review an XMARKET product on video.', requirements: ['Video at least 30 seconds', 'Mention XMARKET', 'Public link'], notes: 'Payment after review.', reward: 20, deadline: '2026-12-31T23:59:00+08:00', active: true },
   { title: 'Share XMARKET on social media', description: 'Post about XMARKET.', requirements: 'Public post\nTag @xmarket', reward: 10 },
 ];
-const box = { background: 'var(--bg, #e0e5ec)', borderRadius: 16, padding: 14, marginBottom: 12, boxShadow: '6px 6px 12px rgba(163,177,198,.5), -6px -6px 12px rgba(255,255,255,.7)' };
+const box = { background: 'var(--surface)', borderRadius: 16, padding: 14, marginBottom: 12, boxShadow: 'none', border: '1px solid var(--border)' };
 
 export default function ImportTasks({ call, onDone }) {
   const [open, setOpen] = useState(false);
@@ -52,7 +52,7 @@ export default function ImportTasks({ call, onDone }) {
             <label className="neu-btn" style={{ padding: '8px 12px', fontSize: 12, cursor: 'pointer' }}>Upload .json<input type="file" accept=".json,application/json" onChange={onFile} style={{ display: 'none' }} /></label>
             <button className="neu-btn" type="button" disabled={busy || !text.trim()} style={{ padding: '8px 14px', fontSize: 12, fontWeight: 800 }} onClick={run}>{busy ? 'Importing…' : 'Import'}</button>
           </div>
-          <div style={{ fontSize: 11, color: '#8a93a3' }}>Fields: title (required), description, requirements (text or list), notes, reward, deadline (ISO date), active. Max 100.</div>
+          <div style={{ fontSize: 11, color: 'var(--text-dim)' }}>Fields: title (required), description, requirements (text or list), notes, reward, deadline (ISO date), active. Max 100.</div>
           {msg && <div style={{ fontSize: 13, fontWeight: 700, color: ok ? '#059669' : '#DC2626' }}>{msg}</div>}
         </div>
       )}

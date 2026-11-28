@@ -10,7 +10,7 @@ const call = async (fn, args = {}) => {
   if (error) throw error;
   return data;
 };
-const card = { background: 'var(--bg, #e0e5ec)', borderRadius: 16, padding: 12, boxShadow: '6px 6px 12px rgba(163,177,198,.5), -6px -6px 12px rgba(255,255,255,.7)' };
+const card = { background: 'var(--surface)', borderRadius: 16, padding: 12, boxShadow: 'none', border: '1px solid var(--border)' };
 const sm = { padding: '4px 10px', fontSize: 11 };
 const sk = { height: 100, borderRadius: 16, marginBottom: 10, background: 'rgba(148,163,184,.3)', animation: 'xsk 1.2s ease-in-out infinite' };
 
@@ -81,7 +81,7 @@ export default function SocialMod() {
       </div>
       {err && <p style={{ color: '#DC2626' }}>{err}</p>}
       {!rows && [0, 1, 2].map(i => <div key={i} style={sk} />)}
-      {rows && rows.length === 0 && <div style={{ ...card, textAlign: 'center', color: '#8a93a3' }}>No records.</div>}
+      {rows && rows.length === 0 && <div style={{ ...card, textAlign: 'center', color: 'var(--text-dim)' }}>No records.</div>}
 
       {tab === 'posts' && rows && rows.map(p => (
         <div key={p.id} style={{ ...card, marginBottom: 12, opacity: p.status === 'active' ? 1 : 0.7 }}>
@@ -89,7 +89,7 @@ export default function SocialMod() {
             <a href={p.image_url} target="_blank" rel="noreferrer"><img src={p.image_url} alt="" style={{ width: 96, height: 96, objectFit: 'cover', borderRadius: 12 }} /></a>
             <div style={{ flex: 1, minWidth: 0 }}>
               <div style={{ fontWeight: 800 }}>@{p.creator}{p.status !== 'active' && <span style={{ marginLeft: 6, fontSize: 10, color: '#DC2626' }}>REMOVED</span>}{p.pinned_at && <span style={{ marginLeft: 6, fontSize: 10, color: '#2563EB' }}>PINNED</span>}</div>
-              <div style={{ fontSize: 11, color: '#8a93a3' }}>{dateTime(p.created_at)} · {p.likes} likes · {p.comments} comments</div>
+              <div style={{ fontSize: 11, color: 'var(--text-dim)' }}>{dateTime(p.created_at)} · {p.likes} likes · {p.comments} comments</div>
               <div style={{ fontSize: 13, margin: '4px 0 8px', maxHeight: 54, overflow: 'hidden', wordBreak: 'break-word' }}>{p.description}</div>
               <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
                 <button className="neu-btn" style={sm} disabled={busy} onClick={() => toggle(p.id, 'post')}>comments & likes</button>
@@ -107,17 +107,17 @@ export default function SocialMod() {
           {open && open.id === p.id && open.kind === 'post' && (
             <div style={{ marginTop: 12, borderTop: '1px solid rgba(0,0,0,.08)', paddingTop: 10 }}>
               <b style={{ fontSize: 12 }}>Comments ({detail.a.length})</b>
-              {detail.a.length === 0 && <div style={{ fontSize: 12, color: '#8a93a3' }}>None.</div>}
+              {detail.a.length === 0 && <div style={{ fontSize: 12, color: 'var(--text-dim)' }}>None.</div>}
               {detail.a.map(c => (
                 <div key={c.id} style={{ display: 'flex', gap: 8, alignItems: 'center', padding: '5px 0', marginLeft: c.parent_id ? 18 : 0, fontSize: 13 }}>
-                  <span style={{ flex: 1, wordBreak: 'break-word' }}><b>@{c.username}</b> {c.body}<br /><small style={{ color: '#8a93a3' }}>{dateTime(c.created_at)}</small></span>
+                  <span style={{ flex: 1, wordBreak: 'break-word' }}><b>@{c.username}</b> {c.body}<br /><small style={{ color: 'var(--text-dim)' }}>{dateTime(c.created_at)}</small></span>
                   <button className="neu-btn" style={{ ...sm, color: '#DC2626' }} disabled={busy} onClick={() => act('admin_social_comment_delete', { p_id: c.id }, 'Delete this comment?', reopen(p.id, 'post'))}>delete</button>
                 </div>
               ))}
               <b style={{ fontSize: 12, display: 'block', marginTop: 8 }}>Likes ({detail.b.length})</b>
               {detail.b.map(l => (
                 <div key={l.user_id} style={{ display: 'flex', gap: 8, alignItems: 'center', padding: '4px 0', fontSize: 13 }}>
-                  <span style={{ flex: 1 }}>@{l.username} <small style={{ color: '#8a93a3' }}>{dateTime(l.created_at)}</small></span>
+                  <span style={{ flex: 1 }}>@{l.username} <small style={{ color: 'var(--text-dim)' }}>{dateTime(l.created_at)}</small></span>
                   <button className="neu-btn" style={{ ...sm, color: '#DC2626' }} disabled={busy} onClick={() => act('admin_social_like_remove', { p_post: p.id, p_user: l.user_id }, 'Remove this like?', reopen(p.id, 'post'))}>remove</button>
                 </div>
               ))}
@@ -133,8 +133,8 @@ export default function SocialMod() {
             {c.avatar_url ? <img src={c.avatar_url} alt="" style={{ width: 52, height: 52, borderRadius: '50%', objectFit: 'cover' }} />
               : <span style={{ width: 52, height: 52, borderRadius: '50%', background: '#2563EB', color: '#fff', fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{String(c.username || 'U').slice(0, 2).toUpperCase()}</span>}
             <div style={{ flex: 1 }}>
-              <div style={{ fontWeight: 800 }}>@{c.username} <small style={{ color: c.status === 'banned' ? '#DC2626' : '#8a93a3' }}>{c.status}</small></div>
-              <div style={{ fontSize: 12, color: '#8a93a3' }}>{c.posts} posts · {c.likes} likes · {c.followers} followers</div>
+              <div style={{ fontWeight: 800 }}>@{c.username} <small style={{ color: c.status === 'banned' ? '#DC2626' : 'var(--text-dim)' }}>{c.status}</small></div>
+              <div style={{ fontSize: 12, color: 'var(--text-dim)' }}>{c.posts} posts · {c.likes} likes · {c.followers} followers</div>
             </div>
           </div>
           <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 10 }}>
@@ -144,10 +144,10 @@ export default function SocialMod() {
           </div>
           {open && open.id === c.user_id && open.kind === 'creator' && (
             <div style={{ marginTop: 10, borderTop: '1px solid rgba(0,0,0,.08)', paddingTop: 8 }}>
-              {detail.b.length === 0 && <div style={{ fontSize: 12, color: '#8a93a3' }}>No followers.</div>}
+              {detail.b.length === 0 && <div style={{ fontSize: 12, color: 'var(--text-dim)' }}>No followers.</div>}
               {detail.b.map(f => (
                 <div key={f.user_id} style={{ display: 'flex', gap: 8, alignItems: 'center', padding: '4px 0', fontSize: 13 }}>
-                  <span style={{ flex: 1 }}>@{f.username} <small style={{ color: '#8a93a3' }}>{dateTime(f.created_at)}</small></span>
+                  <span style={{ flex: 1 }}>@{f.username} <small style={{ color: 'var(--text-dim)' }}>{dateTime(f.created_at)}</small></span>
                   <button className="neu-btn" style={{ ...sm, color: '#DC2626' }} disabled={busy} onClick={() => act('admin_social_follow_remove', { p_creator: c.user_id, p_user: f.user_id }, 'Remove this follower?', reopen(c.user_id, 'creator'))}>remove</button>
                 </div>
               ))}

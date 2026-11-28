@@ -16,16 +16,16 @@ const COLORS = { pending: '#F59E0B', processing: '#3B82F6', approved: '#10B981',
 const METHOD = { gcash: 'GCash', maya: 'Maya', bank: 'Bank' };
 const TABS = [['withdrawals', 'Withdrawals'], ['interest', 'Interest log'], ['growth', 'Balance growth'], ['txns', 'Transactions']];
 
-const card = { background: 'var(--bg, #e0e5ec)', borderRadius: 16, padding: 14, boxShadow: '6px 6px 12px rgba(163,177,198,.5), -6px -6px 12px rgba(255,255,255,.7)' };
-const th = { textAlign: 'left', padding: '8px 10px', fontSize: 11, textTransform: 'uppercase', letterSpacing: .5, color: '#8a93a3', whiteSpace: 'nowrap' };
+const card = { background: 'var(--surface)', borderRadius: 16, padding: 14, boxShadow: 'none', border: '1px solid var(--border)' };
+const th = { textAlign: 'left', padding: '8px 10px', fontSize: 11, textTransform: 'uppercase', letterSpacing: .5, color: 'var(--text-dim)', whiteSpace: 'nowrap' };
 const td = { padding: '8px 10px', fontSize: 13, borderTop: '1px solid rgba(0,0,0,.06)', verticalAlign: 'top' };
 
 function Stat({ label, value, sub }) {
   return (
     <div style={card}>
-      <div style={{ fontSize: 11, fontWeight: 700, color: '#8a93a3', textTransform: 'uppercase', letterSpacing: .5 }}>{label}</div>
+      <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-dim)', textTransform: 'uppercase', letterSpacing: .5 }}>{label}</div>
       <div style={{ fontSize: 22, fontWeight: 800, marginTop: 4 }}>{value}</div>
-      {sub && <div style={{ fontSize: 11, color: '#8a93a3', marginTop: 2 }}>{sub}</div>}
+      {sub && <div style={{ fontSize: 11, color: 'var(--text-dim)', marginTop: 2 }}>{sub}</div>}
     </div>
   );
 }
@@ -90,7 +90,7 @@ export default function WalletPayouts() {
   return (
     <div style={{ padding: 16 }}>
       <h2 style={{ fontSize: 22, fontWeight: 800, margin: 0 }}>Withdrawals & Interest<span style={{ display: 'block', fontSize: 12, fontWeight: 400, opacity: 0.7 }}>Finished withdrawals and the interest log are cleaned up automatically (see Data retention). Daily totals are kept.</span></h2>
-      <p style={{ color: '#8a93a3', fontSize: 13, margin: '2px 0 14px' }}>Xwallet payouts, 1% fee and 1.5% p.a. daily interest</p>
+      <p style={{ color: 'var(--text-dim)', fontSize: 13, margin: '2px 0 14px' }}>Xwallet payouts, 1% fee and 1.5% p.a. daily interest</p>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(170px,1fr))', gap: 12, marginBottom: 14 }}>
         <Stat label="Total withdrawals" value={peso(sum?.withdrawn_total)} sub={`${sum?.requests ?? 0} requests · ${sum?.open_requests ?? 0} open`} />
@@ -142,7 +142,7 @@ export default function WalletPayouts() {
             {tab === 'txns' && <tr>{['Date', 'User', 'Type', 'Amount', 'Note'].map(h => <th key={h} style={th}>{h}</th>)}</tr>}
           </thead>
           <tbody>
-            {rows.length === 0 && <tr><td style={{ ...td, textAlign: 'center', color: '#8a93a3' }} colSpan={9}>No records.</td></tr>}
+            {rows.length === 0 && <tr><td style={{ ...td, textAlign: 'center', color: 'var(--text-dim)' }} colSpan={9}>No records.</td></tr>}
             {tab === 'withdrawals' && rows.map(w => (
               <tr key={w.id}>
                 <td style={td}>{dateTime(w.created_at)}</td>
@@ -153,7 +153,7 @@ export default function WalletPayouts() {
                 <td style={td}>{peso(w.fee)}</td>
                 <td style={{ ...td, fontWeight: 800 }}>{peso(w.net_amount)}</td>
                 <td style={td}><span style={{ color: '#fff', background: COLORS[w.status], borderRadius: 20, padding: '2px 10px', fontSize: 11, fontWeight: 800, textTransform: 'uppercase' }}>{w.status}</span>
-                  {w.admin_note && <div style={{ fontSize: 11, color: '#8a93a3', marginTop: 4 }}>{w.admin_note}</div>}</td>
+                  {w.admin_note && <div style={{ fontSize: 11, color: 'var(--text-dim)', marginTop: 4 }}>{w.admin_note}</div>}</td>
                 <td style={td}>
                   <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap' }}>
                     {(next[w.status] || []).map(s => (

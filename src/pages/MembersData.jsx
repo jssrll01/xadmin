@@ -9,7 +9,7 @@ const call = async (fn, args = {}) => {
   if (error) throw error;
   return data;
 };
-const card = { background: 'var(--bg, #e0e5ec)', borderRadius: 16, padding: 12, marginBottom: 10, boxShadow: '6px 6px 12px rgba(163,177,198,.5), -6px -6px 12px rgba(255,255,255,.7)' };
+const card = { background: 'var(--surface)', borderRadius: 16, padding: 12, marginBottom: 10, boxShadow: 'none', border: '1px solid var(--border)' };
 const sm = { padding: '4px 10px', fontSize: 11 };
 const inp = { padding: 8, borderRadius: 10, minWidth: 150 };
 const sk = { height: 80, borderRadius: 16, marginBottom: 10, background: 'rgba(148,163,184,.3)', animation: 'xsk 1.2s ease-in-out infinite' };
@@ -61,11 +61,11 @@ export default function MembersData() {
       )}
 
       {!rows && [0, 1, 2].map(i => <div key={i} style={sk} />)}
-      {rows && rows.length === 0 && <div style={{ ...card, textAlign: 'center', color: '#8a93a3' }}>No records.</div>}
+      {rows && rows.length === 0 && <div style={{ ...card, textAlign: 'center', color: 'var(--text-dim)' }}>No records.</div>}
 
       {tab === 'follows' && rows && rows.map(r => (
         <div key={r.user_id + r.creator_id} style={{ ...card, display: 'flex', gap: 8, alignItems: 'center' }}>
-          <span style={{ flex: 1 }}><b>@{r.follower}</b> → <b>@{r.creator}</b><br /><small style={{ color: '#8a93a3' }}>{dateTime(r.created_at)}</small></span>
+          <span style={{ flex: 1 }}><b>@{r.follower}</b> → <b>@{r.creator}</b><br /><small style={{ color: 'var(--text-dim)' }}>{dateTime(r.created_at)}</small></span>
           <button className="neu-btn" style={{ ...sm, color: '#DC2626' }} disabled={busy} onClick={() => act('admin_follow_delete', { p_user: r.user_id, p_creator: r.creator_id }, 'Remove this follow?')}>remove</button>
         </div>
       ))}

@@ -8,7 +8,7 @@ const call = async (fn, args = {}) => {
   if (error) throw error;
   return data;
 };
-const card = { background: 'var(--bg, #e0e5ec)', borderRadius: 16, padding: 12, marginBottom: 10, display: 'flex', gap: 12, boxShadow: '6px 6px 12px rgba(163,177,198,.5), -6px -6px 12px rgba(255,255,255,.7)' };
+const card = { background: 'var(--surface)', borderRadius: 16, padding: 12, marginBottom: 10, display: 'flex', gap: 12, boxShadow: 'none', border: '1px solid var(--border)' };
 const sm = { padding: '4px 10px', fontSize: 11 };
 const thumb = (v) => (v.platform === 'tiktok' ? v.thumb_url : 'https://i.ytimg.com/vi/' + v.youtube_id + '/hqdefault.jpg');
 const link = (v) => (v.platform === 'tiktok' ? 'https://www.tiktok.com/video/' + v.youtube_id : 'https://www.youtube.com/watch?v=' + v.youtube_id);
@@ -82,7 +82,7 @@ export default function VideoMod() {
       {tags && <TagEditor title={'Products on video by @' + tags.username} fn="admin_video_set_products" id={tags.id} initial={tags.products || []} onClose={() => setTags(null)} onSaved={() => { setTags(null); load(); }} />}
       {cm && (
         <div onClick={() => setCm(null)} style={{ position: 'fixed', inset: 0, zIndex: 9000, background: 'rgba(0,0,0,.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16 }}>
-          <div onClick={(e) => e.stopPropagation()} style={{ ...card, display: 'block', width: '100%', maxWidth: 480, maxHeight: '75vh', overflowY: 'auto', background: '#fff' }}>
+          <div onClick={(e) => e.stopPropagation()} style={{ ...card, display: 'block', width: '100%', maxWidth: 480, maxHeight: '75vh', overflowY: 'auto', background: 'var(--surface)' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 800, marginBottom: 8 }}><span>Comments on @{cm.video.username}</span><button onClick={() => setCm(null)}>✕</button></div>
             {cm.rows.length === 0 && <div style={{ opacity: .6 }}>No comments.</div>}
             {cm.rows.map((c) => (

@@ -32,7 +32,7 @@ export default function TagEditor({ title, fn, id, initial, onClose, onSaved }) 
   const btn = { padding: '4px 10px', fontSize: 11 };
   return (
     <div onClick={onClose} style={{ position: 'fixed', inset: 0, zIndex: 9000, background: 'rgba(0,0,0,.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16 }}>
-      <div onClick={(e) => e.stopPropagation()} style={{ width: '100%', maxWidth: 440, maxHeight: '80vh', overflowY: 'auto', background: '#fff', color: '#0F172A', borderRadius: 16, padding: 16 }}>
+      <div onClick={(e) => e.stopPropagation()} style={{ width: '100%', maxWidth: 440, maxHeight: '80vh', overflowY: 'auto', background: 'var(--surface)', color: 'var(--text)', borderRadius: 16, padding: 16 }}>
         <div style={{ fontWeight: 800, marginBottom: 8 }}>{title}</div>
         {list.length === 0 && <div style={{ opacity: .6, fontSize: 13, marginBottom: 8 }}>No products tagged.</div>}
         {list.map((x) => (

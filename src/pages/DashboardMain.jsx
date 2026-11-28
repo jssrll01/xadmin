@@ -38,7 +38,7 @@ const CSS = `
 
 const PERIODS = [['daily', 'Daily', 30], ['weekly', 'Weekly', 26], ['monthly', 'Monthly', 24], ['yearly', 'Yearly', 5]];
 const SC = { pending: '#F59E0B', processing: '#3B82F6', paid: '#10B981', completed: '#10B981', delivered: '#10B981', shipped: '#6366F1', cancelled: '#EF4444', refunded: '#EF4444', submitted: '#F59E0B', in_progress: '#3B82F6', resolved: '#10B981', closed: '#EF4444', approved: '#10B981', rejected: '#EF4444' };
-const col = (s) => SC[(s || '').toLowerCase()] || '#97A0B5';
+const col = (s) => SC[(s || '').toLowerCase()] || 'var(--text-dim)';
 const tone = (s) => { const c = col(s); return c === '#10B981' ? 'ok' : c === '#EF4444' ? 'bad' : c === '#F59E0B' ? 'warn' : ''; };
 const Badge = ({ s }) => <span className="dx-badge" style={{ background: col(s) + '22', color: col(s) }}>{(s || 'n/a').replace('_', ' ')}</span>;
 const short = (id) => String(id || '').slice(0, 8);

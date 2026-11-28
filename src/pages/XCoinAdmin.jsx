@@ -24,7 +24,7 @@ const FIELDS = [
   ['reversion', 'Mean reversion', 'Pull toward the anchor.'],
 ];
 const n = (v, d = 2) => Number(v || 0).toLocaleString('en-PH', { minimumFractionDigits: d, maximumFractionDigits: d });
-const lbl = { fontSize: 11, fontWeight: 700, color: '#8a93a3', textTransform: 'uppercase', margin: '10px 0 4px', display: 'block' };
+const lbl = { fontSize: 11, fontWeight: 700, color: 'var(--text-dim)', textTransform: 'uppercase', margin: '10px 0 4px', display: 'block' };
 
 export default function XCoinAdmin() {
   const { show } = useToast();
@@ -69,8 +69,8 @@ export default function XCoinAdmin() {
   if (err) return <Card><div style={{ color: '#b42323', marginBottom: 10 }}>{err}</div><Btn onClick={load}>Retry</Btn></Card>;
   if (!d) return <Card>Loading…</Card>;
   const { settings: s, market: m, engine: e, stats: st } = d;
-  const stat = (k, v) => <Card key={k} style={{ padding: 14 }}><div style={{ fontSize: 11, color: '#8a93a3' }}>{k}</div><div style={{ fontSize: 20, fontWeight: 800 }}>{v}</div></Card>;
-  const th = { textAlign: 'left', padding: '8px 10px', fontSize: 11, color: '#8a93a3', whiteSpace: 'nowrap' };
+  const stat = (k, v) => <Card key={k} style={{ padding: 14 }}><div style={{ fontSize: 11, color: 'var(--text-dim)' }}>{k}</div><div style={{ fontSize: 20, fontWeight: 800 }}>{v}</div></Card>;
+  const th = { textAlign: 'left', padding: '8px 10px', fontSize: 11, color: 'var(--text-dim)', whiteSpace: 'nowrap' };
   const td = { padding: '7px 10px', fontSize: 12, whiteSpace: 'nowrap' };
 
   return (
@@ -80,10 +80,10 @@ export default function XCoinAdmin() {
       <Card style={{ marginBottom: 14 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 10 }}>
           <div>
-            <div style={{ fontSize: 12, color: '#8a93a3' }}>Current price</div>
+            <div style={{ fontSize: 12, color: 'var(--text-dim)' }}>Current price</div>
             <div style={{ fontSize: 30, fontWeight: 900 }}>₱{n(m.current_price, 4)}</div>
             <div style={{ fontSize: 12 }}>Label: {m.market_state} · Hidden regime: {e.regime} ({e.ticks_left} ticks left)</div>
-            <div style={{ fontSize: 12, color: '#8a93a3' }}>24h high ₱{n(m.high_24h, 4)} · low ₱{n(m.low_24h, 4)}</div>
+            <div style={{ fontSize: 12, color: 'var(--text-dim)' }}>24h high ₱{n(m.high_24h, 4)} · low ₱{n(m.low_24h, 4)}</div>
           </div>
           <div style={{ display: 'flex', gap: 8, alignItems: 'flex-start', flexWrap: 'wrap' }}>
             <Btn variant={s.is_enabled ? 'danger' : 'success'} onClick={toggle} disabled={busy}>{s.is_enabled ? 'Pause market' : 'Resume market'}</Btn>
@@ -91,7 +91,7 @@ export default function XCoinAdmin() {
             <Btn onClick={load}>Refresh</Btn>
           </div>
         </div>
-        <p style={{ fontSize: 12, color: '#8a93a3', marginTop: 8 }}>Status: {s.is_enabled ? 'Trading open' : 'Paused. Ticks and trades are stopped.'}</p>
+        <p style={{ fontSize: 12, color: 'var(--text-dim)', marginTop: 8 }}>Status: {s.is_enabled ? 'Trading open' : 'Paused. Ticks and trades are stopped.'}</p>
       </Card>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(150px,1fr))', gap: 12, marginBottom: 14 }}>
@@ -102,12 +102,12 @@ export default function XCoinAdmin() {
 
       <Card style={{ marginBottom: 14 }}>
         <h3 style={{ margin: 0 }}>Settings</h3>
-        <p style={{ fontSize: 12, color: '#8a93a3' }}>Every save is logged. All values are accepted.</p>
+        <p style={{ fontSize: 12, color: 'var(--text-dim)' }}>Every save is logged. All values are accepted.</p>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(200px,1fr))', gap: '0 14px' }}>
           {FIELDS.map(([k, l, h]) => (
             <div key={k}><label style={lbl}>{l}</label>
               <input className="neu-input" type="number" step="any" value={f[k]} onChange={(ev) => setF({ ...f, [k]: ev.target.value })} />
-              <div style={{ fontSize: 11, color: '#8a93a3' }}>{h}</div></div>
+              <div style={{ fontSize: 11, color: 'var(--text-dim)' }}>{h}</div></div>
           ))}
         </div>
         <div style={{ marginTop: 14 }}><Btn variant="primary" onClick={save} disabled={busy}>{busy ? 'Saving…' : 'Save settings'}</Btn></div>
@@ -115,7 +115,7 @@ export default function XCoinAdmin() {
 
       <Card style={{ marginBottom: 14 }}>
         <h3 style={{ margin: 0 }}>XCOIN available for sale</h3>
-        <p style={{ fontSize: 12, color: '#8a93a3' }}>How much XCOIN users can still buy. Buys use it up and sells give it back. Unlimited means no cap. Every change is logged.</p>
+        <p style={{ fontSize: 12, color: 'var(--text-dim)' }}>How much XCOIN users can still buy. Buys use it up and sells give it back. Unlimited means no cap. Every change is logged.</p>
         <div style={{ fontSize: 22, fontWeight: 800, margin: '6px 0 10px' }}>{s.available_supply == null ? 'Unlimited' : n(s.available_supply, 4) + ' XCOIN'}</div>
         <label style={lbl}>Amount (XCOIN)</label>
         <input className="neu-input" type="number" step="any" min="0" value={sup} onChange={(ev) => setSup(ev.target.value)} />

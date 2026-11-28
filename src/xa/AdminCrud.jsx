@@ -130,7 +130,7 @@ export default function AdminCrud() {
           {rows.length >= 5000 && <div style={{ color: '#DC2626', fontSize: 12, marginBottom: 8 }}>Capped at 5000 rows (newest first). Older rows are not shown.</div>}
           <div style={{ overflowX: 'auto', maxHeight: '55vh' }}>
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12 }}>
-              <thead><tr>{dcols.map((c) => <th key={c.n} style={{ textAlign: 'left', padding: '6px 8px', color: '#8a93a3', whiteSpace: 'nowrap' }}>{c.n}</th>)}<th /></tr></thead>
+              <thead><tr>{dcols.map((c) => <th key={c.n} style={{ textAlign: 'left', padding: '6px 8px', color: 'var(--text-dim)', whiteSpace: 'nowrap' }}>{c.n}</th>)}<th /></tr></thead>
               <tbody>{shown.map((r, i) => (
                 <tr key={String(r[pk] ?? i)}>{dcols.map((c) => <td key={c.n} style={{ padding: '6px 8px', borderTop: '1px solid rgba(0,0,0,.07)', maxWidth: 180, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{toStr(r[c.n]).slice(0, 60)}</td>)}
                   <td style={{ padding: '6px 8px', borderTop: '1px solid rgba(0,0,0,.07)', whiteSpace: 'nowrap' }}>
@@ -151,7 +151,7 @@ export default function AdminCrud() {
           <div style={{ maxHeight: '60vh', overflowY: 'auto' }}>
             {cols.map((c) => (
               <label key={c.n} style={{ display: 'block', marginBottom: 8, fontSize: 12 }}>
-                <b>{c.n}</b> <span style={{ color: '#8a93a3' }}>{c.type}{c.pk ? ' · primary key' : ''}{c.def ? ' · has default' : ''}{!c.null && !c.def ? ' · required' : ''}</span>
+                <b>{c.n}</b> <span style={{ color: 'var(--text-dim)' }}>{c.type}{c.pk ? ' · primary key' : ''}{c.def ? ' · has default' : ''}{!c.null && !c.def ? ' · required' : ''}</span>
                 {field(c)}
               </label>))}
           </div>
@@ -159,7 +159,7 @@ export default function AdminCrud() {
             <button className="neu-btn neu-btn-success" style={{ padding: '8px 16px', fontWeight: 700 }} disabled={busy || (edit !== 'new' && !pk)} onClick={save}>{busy ? 'Saving…' : edit === 'new' ? 'Create' : 'Save changes'}</button>
             <button className="neu-btn" style={{ padding: '8px 16px' }} onClick={() => setEdit(null)}>Back</button>
           </div>
-          {edit === 'new' && <div style={{ fontSize: 12, color: '#8a93a3', marginTop: 6 }}>Leave a field empty to use its default (or null).</div>}
+          {edit === 'new' && <div style={{ fontSize: 12, color: 'var(--text-dim)', marginTop: 6 }}>Leave a field empty to use its default (or null).</div>}
         </>}
       </Modal>
     </>

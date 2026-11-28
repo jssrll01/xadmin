@@ -39,7 +39,7 @@ export default function BuyLoad() {
 
   if (err) return <Card><div style={{ color: '#b42323', marginBottom: 10 }}>{err}</div><Btn onClick={load}>Retry</Btn></Card>;
   const rows = d ? d.rows : [];
-  const th = { textAlign: 'left', padding: '8px 10px', fontSize: 11, color: '#8a93a3', whiteSpace: 'nowrap' };
+  const th = { textAlign: 'left', padding: '8px 10px', fontSize: 11, color: 'var(--text-dim)', whiteSpace: 'nowrap' };
   const td = { padding: '8px 10px', fontSize: 13, whiteSpace: 'nowrap' };
   return (
     <>

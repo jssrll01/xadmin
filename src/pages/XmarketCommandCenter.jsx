@@ -96,7 +96,7 @@ export default function XmarketCommandCenter() {
 
   return (
     <section style={{
-      background: '#fff',
+      background: 'var(--surface)',
       borderRadius: 20,
       padding: 24,
       marginBottom: 24,
@@ -116,7 +116,7 @@ export default function XmarketCommandCenter() {
           <h2 style={{
             margin: '0 0 6px',
             fontSize: 24,
-            color: '#0f172a',
+            color: 'var(--text)',
             fontWeight: 800,
             letterSpacing: '-0.5px'
           }}>
@@ -194,7 +194,7 @@ export default function XmarketCommandCenter() {
             <div style={{
               fontSize: 30,
               fontWeight: 800,
-              color: '#0f172a',
+              color: 'var(--text)',
               marginTop: 12,
               overflowWrap: 'anywhere'
             }}>

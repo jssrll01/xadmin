@@ -129,7 +129,7 @@ export function DailyFlow() {
 }
 
 /* 4 Cron health */
-const HC = { ok: '#10B981', new: '#3B82F6', paused: '#8a93a3', stale: '#F59E0B', failing: '#DC2626' };
+const HC = { ok: '#10B981', new: '#3B82F6', paused: 'var(--text-dim)', stale: '#F59E0B', failing: '#DC2626' };
 export function CronHealth() {
   const [f, setF] = useState('');
   const { rows, err, loading, reload } = useLoad(async () => [await adm('admin_cron_health')]);
