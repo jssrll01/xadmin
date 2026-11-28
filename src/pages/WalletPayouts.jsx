@@ -89,7 +89,7 @@ export default function WalletPayouts() {
 
   return (
     <div style={{ padding: 16 }}>
-      <h2 style={{ fontSize: 22, fontWeight: 800, margin: 0 }}>Withdrawals & Interest</h2>
+      <h2 style={{ fontSize: 22, fontWeight: 800, margin: 0 }}>Withdrawals & Interest<span style={{ display: 'block', fontSize: 12, fontWeight: 400, opacity: 0.7 }}>Finished withdrawals and the interest log are cleaned up automatically (see Data retention). Daily totals are kept.</span></h2>
       <p style={{ color: '#8a93a3', fontSize: 13, margin: '2px 0 14px' }}>Xwallet payouts, 1% fee and 1.5% p.a. daily interest</p>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(170px,1fr))', gap: 12, marginBottom: 14 }}>

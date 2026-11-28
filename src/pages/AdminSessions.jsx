@@ -37,7 +37,7 @@ export default function AdminSessions() {
   const active = (rows || []).filter((s) => s.active);
   return (
     <>
-      <PageHeader title="Admin sessions" subtitle={rows ? active.length + ' unlocked now · refreshes every 10s' : 'Loading…'}
+      <PageHeader title="Admin sessions" subtitle={rows ? active.length + ' unlocked now · refreshes every 10s · old sessions are removed automatically' : 'Loading…'}
         actions={<>
           <Btn onClick={load}><RefreshCw size={14} /> Refresh</Btn>
           <Btn variant="danger" onClick={() => setAsk({ all: true })} disabled={!active.filter((s) => s.id !== mine).length}><LogOut size={14} /> Lock all others</Btn>

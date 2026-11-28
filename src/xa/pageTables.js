@@ -1,6 +1,6 @@
 // Page path -> the tables behind it. ManageData only shows tables that really exist.
 export const PAGE_TABLES = {
-  '/users': ['profiles', 'user_addresses'], '/members-data': ['profiles', 'user_addresses', 'loyalty_ledger'],
+  '/users': ['profiles'], '/members-data': ['profiles', 'loyalty_ledger'],
   '/products': ['products', 'product_costs', 'product_stats'], '/bulk-products': ['import_jobs', 'import_rows', 'products'],
   '/orders': ['orders', 'order_items', 'order_shipments', 'order_shipment_internal'], '/logistics': ['order_shipments', 'order_shipment_internal', 'shipping_rate_rules'],
   '/topups': ['xwallet_topups'], '/wallet': ['xwallet_txns', 'xwallet_loads', 'xwallet_topups'], '/payouts': ['xwallet_withdrawals', 'xwallet_interest_log'],

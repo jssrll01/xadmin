@@ -7,7 +7,7 @@ export default function Wallet() {
   return (
     <CrudPage
       title="Wallet transactions"
-      subtitle="All wallet movements"
+      subtitle="All wallet movements. Old rows are cleaned up automatically (see Data retention)."
       fetcher={fetchWallet}
       searchKeys={['type', 'reason', 'note']}
       columns={[

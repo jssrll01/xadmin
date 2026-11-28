@@ -7,7 +7,7 @@ export default function Notifications() {
   return (
     <CrudPage
       title="Notifications"
-      subtitle="Broadcast messages to users"
+      subtitle="Broadcast messages to users. Old notifications are removed automatically (see Data retention)."
       fetcher={fetchNotifications}
       searchKeys={['title', 'body', 'type']}
       columns={[

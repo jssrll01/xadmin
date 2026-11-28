@@ -7,7 +7,7 @@ export default function Xcards() {
   return (
     <CrudPage
       title="Xcards"
-      subtitle="Xcards issued"
+      subtitle="Xcards issued. Used cards are removed automatically after a few days (see Data retention)."
       fetcher={fetchXCards}
       searchKeys={['code', 'card_number']}
       columns={[

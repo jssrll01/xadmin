@@ -35,7 +35,7 @@ export default function WalletSecurity() {
 
   return (
     <div style={{ padding: 16 }}>
-      <h2 style={{ fontSize: 22, fontWeight: 800, margin: '0 0 12px' }}>Wallet Security</h2>
+      <h2 style={{ fontSize: 22, fontWeight: 800, margin: '0 0 12px' }}>Wallet Security<span style={{ display: 'block', fontSize: 12, fontWeight: 400, opacity: 0.7 }}>Receipts and review rewards are cleaned up automatically (see Data retention).</span></h2>
       <div style={{ display: 'flex', gap: 8, marginBottom: 12, flexWrap: 'wrap' }}>
         {[['pins', 'PINs'], ['receipts', 'Receipts'], ['rewards', 'Review rewards']].map(([id, l]) => (
           <button key={id} className="neu-btn" onClick={() => setTab(id)} style={{ padding: '8px 14px', fontWeight: 700, opacity: tab === id ? 1 : .6 }}>{l}</button>
