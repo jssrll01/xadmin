@@ -75,7 +75,7 @@ export function Restrictions() {
   };
   return (
     <Shell title="Ban, suspend and shadow-mute" sub="Record a restriction with an optional expiry. Expired ones stop counting automatically." onRefresh={() => { us.reload(); rs.reload(); }} loading={us.loading || rs.loading} err={us.err || rs.err}>
-      <div style={{ ...card, color: '#DC2626', fontSize: 13 }}><b>Not enforced by itself.</b> This records the restriction. The app must check <code>ua_restricted(user, kind)</code> at sign-in, chat and posting to actually block anyone.</div>
+      <div style={{ ...card, fontSize: 13 }}><b>Enforced.</b> Bans and suspensions block sign-in and end all sessions. Shadow-mute blocks chat, comments and posts. Expired restrictions stop counting automatically.</div>
       <div style={card}>
         <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'flex-start' }}>
           <Picker users={users} onPick={setUser} />

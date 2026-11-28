@@ -1,9 +1,9 @@
 import XnfcLink from './pages/XnfcLink.jsx';
 import XnfcPay from './pages/XnfcPay.jsx';
+import XnfcAccounts from './pages/XnfcAccounts.jsx';
 import FeatureControls from './pages/FeatureControls.jsx';
 import TelegramBot from './pages/TelegramBot.jsx';
-import GameCredits from './pages/GameCredits.jsx';
-import { FxReferral, FxPoints, FxUpsells, FxTopup, FxLive } from './fx/pages.jsx';
+import { FxReferral, FxPoints, FxTopup, FxLive } from './fx/pages.jsx';
 import AuditClear from './xa/AuditClear.jsx';
 import ManageData from './xa/ManageData.jsx';
 import AdminCrud from './xa/AdminCrud.jsx';
@@ -81,7 +81,6 @@ import { clearAdminPin as clearPinNow } from './lib/pin.js';
 import Notifications from './pages/Notifications.jsx';
 import Notify from './pages/Notify.jsx';
 import AirdropMod from './pages/AirdropMod.jsx';
-import WalletReconcile from './ops/WalletReconcile.jsx';
 import DailyCloseReport from './ops/DailyCloseReport.jsx';
 import XcoinMonitor from './ops/XcoinMonitor.jsx';
 import UserTimeline from './ops/UserTimeline.jsx';
@@ -102,11 +101,11 @@ import ContentSettings from './xa/ContentSettings.jsx';
 import DigitalSales from './xa/DigitalSales.jsx';
 import AccessApp from './xaccess/App.jsx';
 import { VipMembers, PerkReminders, PerkDashboard, GiftLog } from './sv/pages.jsx';
-import { Restrictions, BulkActions, Duplicates, Segments, LastSeen, Watchlist } from './ua/pages.jsx';
+import { Restrictions, BulkActions, Segments, LastSeen, Watchlist } from './ua/pages.jsx';
 import { TierEditor, HouseEdge, DailyFlow, CronHealth, SuspiciousBets, HourlyActivity, PointsEconomy } from './pa/pages.jsx';
 import AssetLibrary from './pages/AssetLibrary.jsx';
-import { WithdrawalQueue, ReceiptViewer, DuplicateReceipts, WalletFreeze, Liability, FeeIncome, PendingMoney, TopBalances, DormantBalances, LoyaltyReport } from './tw/pages.jsx';
-import { BuyLoadQueue, TopupQueue, OrdersQueue, CreatorQueue, LogisticsQueue } from './tw/queues.jsx';
+import { WithdrawalQueue, ReceiptViewer, DuplicateReceipts, WalletFreeze, Liability, FeeIncome, PendingMoney, TopBalances } from './tw/pages.jsx';
+import { BuyLoadQueue, TopupQueue, OrdersQueue, CreatorQueue } from './tw/queues.jsx';
 import BoosterAdmin from './xa/BoosterAdmin.jsx';
 import { BoosterOrdersPage, BoosterServicesPage, BoosterQueuePage } from './xa/BoosterPages.jsx';
 import BoosterTables from './bt/BoosterTables.jsx';
@@ -194,19 +193,16 @@ export default function App() {
           <Route path="/" element={<HomeSwitch />} />
           <Route path="/fx/referral" element={<FxReferral />} />
           <Route path="/fx/points" element={<FxPoints />} />
-          <Route path="/fx/upsells" element={<FxUpsells />} />
           <Route path="/fx/topup" element={<FxTopup />} />
           <Route path="/fx/live" element={<FxLive />} />
           <Route path="/fx/controls" element={<FeatureControls />} />
           <Route path="/fx/telegram" element={<TelegramBot />} />
-          <Route path="/fx/game-credits" element={<GameCredits />} />
           <Route path="/sv/vip" element={<VipMembers />} />
           <Route path="/sv/reminders" element={<PerkReminders />} />
           <Route path="/sv/perks" element={<PerkDashboard />} />
           <Route path="/sv/gifts" element={<GiftLog />} />
           <Route path="/ua/ban" element={<Restrictions />} />
           <Route path="/ua/bulk" element={<BulkActions />} />
-          <Route path="/ua/duplicates" element={<Duplicates />} />
           <Route path="/ua/segments" element={<Segments />} />
           <Route path="/ua/lastseen" element={<LastSeen />} />
           <Route path="/ua/watchlist" element={<Watchlist />} />
@@ -226,13 +222,10 @@ export default function App() {
           <Route path="/tw/fees" element={<FeeIncome />} />
           <Route path="/tw/pending" element={<PendingMoney />} />
           <Route path="/tw/top-balances" element={<TopBalances />} />
-          <Route path="/tw/dormant" element={<DormantBalances />} />
-          <Route path="/tw/loyalty" element={<LoyaltyReport />} />
           <Route path="/tw/q/buy-load" element={<BuyLoadQueue />} />
           <Route path="/tw/q/topups" element={<TopupQueue />} />
           <Route path="/tw/q/orders" element={<OrdersQueue />} />
           <Route path="/tw/q/creators" element={<CreatorQueue />} />
-          <Route path="/tw/q/logistics" element={<LogisticsQueue />} />
           <Route path="/users"     element={<Users />} />
           <Route path="/products"  element={<Products />} />
           <Route path="/orders"    element={<Orders />} />
@@ -283,7 +276,6 @@ export default function App() {
           <Route path="/notifications" element={<Notifications />} />
           <Route path="/notify" element={<Notify />} />
           <Route path="/airdrop-mod" element={<AirdropMod />} />
-          <Route path="/ops/wallet-reconcile" element={<WalletReconcile />} />
           <Route path="/ops/daily-close" element={<DailyCloseReport />} />
           <Route path="/ops/xcoin-monitor" element={<XcoinMonitor />} />
           <Route path="/ops/user-timeline" element={<UserTimeline />} />
@@ -297,6 +289,7 @@ export default function App() {
           <Route path="/buy-load" element={<BuyLoad />} />
           <Route path="/xnfc/link" element={<XnfcLink />} />
           <Route path="/xnfc/pay" element={<XnfcPay />} />
+          <Route path="/xnfc/accounts" element={<XnfcAccounts />} />
           <Route path="/xcoin" element={<XCoinAdmin />} />
           <Route path="/daily"     element={<DailyNotes />} />
           <Route path="/audit"     element={<AuditLog />} />

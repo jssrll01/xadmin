@@ -95,11 +95,11 @@ export const XMARKET_GROUPS = [
   { id: 'wallet-tools', label: 'Transactions and wallet', items: [
     ['/tw/withdrawals', 'Withdrawal Queue', TwA], ['/tw/receipts', 'Receipt Viewer', TwB], ['/tw/duplicates', 'Duplicate Receipts', TwC],
     ['/tw/freeze', 'Wallet Freeze', TwD], ['/tw/liability', 'Xwallet Liability', TwE], ['/tw/fees', 'Fee Income', TwF],
-    ['/tw/pending', 'Pending Money', TwG], ['/tw/top-balances', 'Top 50 Balances', TwH], ['/tw/dormant', 'Dormant Balances', TwI],
-    ['/tw/loyalty', 'Loyalty Issued vs Spent', TwJ],
+    ['/tw/pending', 'Pending Money', TwG], ['/tw/top-balances', 'Top 50 Balances', TwH], 
+    
     ['/tw/q/buy-load', 'Buy Load Queue', TqA], ['/tw/q/topups', 'Top-up Queue', TqB], ['/tw/q/orders', 'Orders Queue', TqC],
     ['/tw/q/creators', 'Creator Queue', TqF],
-    ['/tw/q/logistics', 'Logistics Queue', TqG]] },
+    ] },
   { id: 'assets', label: 'Assets', items: [
     ['/assets', 'Asset Library', AsA]] },
   { id: 'pa-tools', label: 'Play Time and Airdrop', items: [
@@ -107,13 +107,13 @@ export const XMARKET_GROUPS = [
     ['/pa/cron', 'Draw Cron Health', PaD], ['/pa/suspicious', 'Suspicious Bets', PaE], ['/pa/hours', 'Activity by Hour', PaF],
     ['/pa/economy', 'Points Economy', PaG]] },
   { id: 'ua-tools', label: 'Users and accounts', items: [
-    ['/ua/ban', 'Ban and Suspend', UaA], ['/ua/bulk', 'Bulk Actions', UaB], ['/ua/duplicates', 'Duplicate Accounts', UaC], ['/ua/segments', 'User Segments', UaE], ['/ua/lastseen', 'Last Seen and Device', UaF], ['/ua/watchlist', 'Watchlist', UaG]] },
+    ['/ua/ban', 'Ban and Suspend', UaA], ['/ua/bulk', 'Bulk Actions', UaB], ['/ua/segments', 'User Segments', UaE], ['/ua/lastseen', 'Last Seen and Device', UaF], ['/ua/watchlist', 'Watchlist', UaG]] },
   { id: 'sv-tools', label: 'Shop, VIP and perks', items: [
     ['/sv/vip', 'VIP Members', SvB], ['/sv/reminders', 'Perk Reminders', SvC], ['/sv/perks', 'Active Perks', SvD], ['/sv/gifts', 'Gift Purchases', SvE]] },
   { id: 'booster', label: 'Social Booster', items: [
     ['/booster', 'Social Booster', BsA], ['/booster/orders', 'Booster Orders', BsB], ['/booster/queue', 'Booster Queue', BsC], ['/booster/services', 'Booster Services', BsD]] },
   { id: 'fx-tools', label: 'Features', items: [
-    ['/fx/referral', 'Referral Leaders', FxB], ['/fx/points', 'Points Expiry', FxC], ['/fx/upsells', 'Cart Upsells', FxE], ['/fx/topup', 'Top-up Bonus', FxF], ['/fx/live', 'Live and Milestones', FxG], ['/fx/telegram', 'Telegram Bot', FxA], ['/fx/game-credits', 'Game Credits', FxB], ['/fx/controls', 'Feature Controls', FxH]] },
+    ['/fx/referral', 'Referral Leaders', FxB], ['/fx/points', 'Points Expiry', FxC], ['/fx/topup', 'Top-up Bonus', FxF], ['/fx/live', 'Live and Milestones', FxG], ['/fx/telegram', 'Telegram Bot', FxA], ['/fx/controls', 'Feature Controls', FxH]] },
   { id: 'people', label: 'People', items: [
     ['/users', 'Users', Users], ['/members-data', 'Members Data', UserCog], ['/xm-vip', 'VIP Members', Crown]] },
   { id: 'community', label: 'Community', items: [
@@ -131,8 +131,8 @@ export const XMARKET_GROUPS = [
     ['/xf-popups', 'Launch Popups', Rocket], ['/play-time', 'Play Time', Gamepad2],
     ['/airdrop', 'Airdrop 88', Dices], ['/airdrop-mod', 'Airdrop Mod', SlidersHorizontal]] },
   { id: 'operations', label: 'Operations', items: [
-    ['/ops/wallet-reconcile', 'Wallet Reconcile', Scale], ['/ops/daily-close', 'Daily Close Report', CalendarCheck],
-    ['/ops/xcoin-monitor', 'Xcoin Monitor', Coins], ['/xnfc/link', 'xnfc215 · Link cards', Smartphone], ['/xnfc/pay', 'xnfc215 · Tap to pay', Coins], ['/ops/user-timeline', 'User Timeline', History],
+    ['/ops/daily-close', 'Daily Close Report', CalendarCheck],
+    ['/ops/xcoin-monitor', 'Xcoin Monitor', Coins], ['/xnfc/link', 'xnfc215 · Link cards', Smartphone], ['/xnfc/pay', 'xnfc215 · Tap to pay', Coins], ['/xnfc/accounts', 'Pay-to accounts', Coins], ['/ops/user-timeline', 'User Timeline', History],
     ['/ops/creator-payouts', 'Creator Payouts', Banknote]] },
   { id: 'securityfraud', label: 'Security and fraud', items: [
     ['/ops/kill-switches', 'Kill Switches', Power],

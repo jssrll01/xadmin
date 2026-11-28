@@ -8,8 +8,6 @@ import { adm } from '../xa/db.js';
 import { card, muted } from '../tw/pages.jsx';
 
 const META = {
-  delivery_estimate: { title: 'Delivery time estimate', desc: 'Shown on the product page. Pre-order products use the pre-order range.',
-    fields: [{ k: 'min', l: 'Normal: min days', t: 'num' }, { k: 'max', l: 'Normal: max days', t: 'num' }, { k: 'pre_min', l: 'Pre-order: min days', t: 'num' }, { k: 'pre_max', l: 'Pre-order: max days', t: 'num' }] },
   fomo: { title: 'FOMO notifications', desc: 'Default wording for the "trending" notification. Use {name} for the product name. Send it from the panel below.',
     fields: [{ k: 'title', l: 'Title', t: 'text' }, { k: 'body', l: 'Message', t: 'area' }] },
   profile_progress: { title: 'Profile progress', desc: 'Shows "Your profile is X% complete" with a progress bar on the Profile page. One field per line: column, label, weight.',
@@ -17,10 +15,8 @@ const META = {
   price_per_day: { title: 'Price per day (VIP page)', desc: 'Shows "Only ₱X/day" on the VIP page, worked out from the VIP price and its number of days.', fields: [] },
   vip_trial: { title: 'Free VIP after first order', desc: 'When a user\'s first order is marked Completed, they get free VIP once. Not given to users who already have active VIP.',
     fields: [{ k: 'minutes', l: 'Free VIP length (minutes)', t: 'num' }] },
-  flash_rotation: { title: 'Flash deals: 24-hour rotation', desc: 'When the timer ends, every current flash deal is switched off and a new random set is switched on. Turning this on starts the first rotation within minutes.',
-    fields: [{ k: 'count', l: 'Products per set', t: 'num' }, { k: 'hours', l: 'Hours per set', t: 'num' }] },
 };
-const ORDER = ['delivery_estimate', 'fomo', 'profile_progress', 'price_per_day', 'vip_trial', 'flash_rotation'];
+const ORDER = ['fomo', 'profile_progress', 'price_per_day', 'vip_trial'];
 const toDraft = (key, cfg) => {
   const o = {};
   (META[key].fields || []).forEach((f) => {
