@@ -160,29 +160,6 @@ export default function Pricing() {
           </Card>
         </>)}
 
-      {tab === 'shipping' && (
-        <>
-          <Editor title="Shipping tier" rows={ship}
-            warnings={gaps(ship, 'min_subtotal', 'max_subtotal', false)}
-            cols={[{ k: 'r', label: 'Subtotal', fmt: (r) => `${peso(r.min_subtotal)} – ${r.max_subtotal == null ? '∞' : peso(r.max_subtotal)}` },
-                   { k: 'f', label: 'Fee', fmt: (r) => peso(r.shipping_fee) }]}
-            fields={[{ k: 'min_subtotal', label: 'Min (₱)' }, { k: 'max_subtotal', label: 'Max (₱)', nullable: true },
-                     { k: 'shipping_fee', label: 'Fee (₱)' }, { k: 'display_order', label: 'Order' }]}
-            blank={() => ({ id: null, min_subtotal: '', max_subtotal: '', shipping_fee: '', display_order: ship.length + 1, is_active: true })}
-            onSave={run(P.saveShip, 'Saved')} onDelete={delRow(P.deleteShip, 'shipping tier')} />
-          <Card style={{ marginTop: 12 }}>
-            <div style={{ fontWeight: 800, marginBottom: 8 }}>Fee calculator</div>
-            <div style={grid}>
-              <Fld label="Subtotal (₱)"><input className="neu-input" type="number" inputMode="decimal" value={calcSub} onChange={(e) => setCalcSub(e.target.value)} /></Fld>
-            </div>
-            {calcSub !== '' && <div style={{ marginTop: 10, fontWeight: 800 }}>
-              {shipMatch ? `Shipping: ${peso(shipMatch.shipping_fee)}` : 'No active tier matches — checkout would charge ₱0'}</div>}
-            <div style={{ marginTop: 8, fontSize: 12, color: 'var(--text-dim)' }}>
-              Shipping is based on the subtotal before discounts. These are your customer-facing fees, not courier rates, and one fee does not cover multi-seller parcels.
-            </div>
-          </Card>
-        </>)}
-
       {tab === 'discounts' && (
         <>
           <Editor title="Discount tier" rows={tiers}
