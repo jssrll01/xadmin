@@ -17,6 +17,7 @@ import Dashboard from './pages/Dashboard.jsx';
 import YuelinHome from './yuelin/YuelinHome.jsx';
 import YlOps from './yuelin/YlOps.jsx';
 import YlGate from './yuelin/YlGate.jsx';
+import XentraHome from './xentra/XentraHome.jsx';
 import YuelinTable from './yuelin/YuelinTable.jsx';
 import { InsightsBlock, ylPanelsFor } from './analytics/TabInsights.jsx';
 import { useParams } from 'react-router-dom';
@@ -119,6 +120,7 @@ function YlTablePage() {
 function HomeSwitch() {
   const { activeSystem } = useAdminContext();
   if (activeSystem === 'ACCESS') return <AccessApp />;
+  if (activeSystem === 'XENTRA') return <XentraHome />;
   return activeSystem === 'YUELIN' ? <YlGate><YuelinHome /></YlGate> : <Dashboard />;
 }
 

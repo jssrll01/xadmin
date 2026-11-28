@@ -6,6 +6,7 @@ import { useYlTables } from '../yuelin/useYlTables.js';
 import { useAdminContext } from '../context/AdminContext';
 import { ACCESS_TABS, accessPath } from '../xaccess/App.jsx';
 import { XMARKET_GROUPS, locate } from '../xa/shellNav.js';
+import { XENTRA_GROUPS } from '../xentra/nav.js';
 import useAutoClear from '../xa/useAutoClear.js';
 
 const read = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } };
@@ -36,7 +37,7 @@ export default function Sidebar() {
     : activeSystem === 'YUELIN'
     ? [['/', 'Dashboard', XI_LayoutDashboard], ['/yl-ops', 'Operations', Cog], ...yl.tables.map((t) => ['/yl/' + encodeURIComponent(t.name), t.label, Database])]
     : null;
-  const groups = flat ? [{ id: 'all', label: '', items: flat }] : XMARKET_GROUPS;
+  const groups = activeSystem === 'XENTRA' ? XENTRA_GROUPS : flat ? [{ id: 'all', label: '', items: flat }] : XMARKET_GROUPS;
   const ql = q.trim().toLowerCase();
   const shown = groups.map((g) => ({ ...g, items: ql ? g.items.filter((i) => i[1].toLowerCase().includes(ql)) : g.items })).filter((g) => g.items.length);
 
@@ -56,7 +57,7 @@ export default function Sidebar() {
           </button>
         </div>
         <div className="xs-sys" role="tablist" aria-label="System">
-          {['XMARKET', 'ACCESS'].map((s) => (
+          {['XMARKET', 'ACCESS', 'XENTRA'].map((s) => (
             <button key={s} type="button" role="tab" aria-selected={activeSystem === s} className={activeSystem === s ? 'on' : ''} onClick={() => sw(s)}>{s}</button>
           ))}
         </div>

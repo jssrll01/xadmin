@@ -24,10 +24,15 @@ export const xmSupabase = createClient(xmUrl, xmKey, { auth: { persistSession: f
 const MISSING = 'https://env-missing.invalid';
 export const ylSupabase = createClient(YL_URL || MISSING, YL_KEY || 'missing', { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } });
 
+// XENTRA database. Public publishable key (safe in browsers). Render env vars win when set.
+const XE_FALLBACK_URL = 'https://xdgrtksmogwigoopqokv.supabase.co';
+const XE_FALLBACK_KEY = 'sb_publishable_g2Ed-BzKchtdnZW8uqgsoA_Eilmvvtu';
+export const xeSupabase = createClient(import.meta.env.VITE_XE_SUPABASE_URL || XE_FALLBACK_URL, import.meta.env.VITE_XE_SUPABASE_ANON_KEY || XE_FALLBACK_KEY, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } });
+
 let current = 'XMARKET';
-export const setDbSystem = (s) => { current = s === 'YUELIN' ? 'YUELIN' : 'XMARKET'; };
+export const setDbSystem = (s) => { current = s === 'YUELIN' ? 'YUELIN' : s === 'XENTRA' ? 'XENTRA' : 'XMARKET'; };
 export const getDbSystem = () => current;
-export const getDb = (s) => (s === 'YUELIN' ? ylSupabase : xmSupabase);
+export const getDb = (s) => (s === 'YUELIN' ? ylSupabase : s === 'XENTRA' ? xeSupabase : xmSupabase);
 
 // Legacy `import { supabase }` follows the active system
 export const supabase = new Proxy({}, {
