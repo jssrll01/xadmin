@@ -204,7 +204,8 @@ export async function fetchShopsFromProducts() {
 export async function logAudit(action, table = null, recordId = null, before = null, after = null) {
   try {
     const actor = sessionStorage.getItem('xadmin_actor') || 'admin';
-    await supabase.rpc('log_audit', {
+    await supabase.rpc('adm_log_audit', {
+      p_code: getAdminPin(),
       p_actor: actor,
       p_action: action,
       p_table: table,
@@ -305,7 +306,8 @@ export async function fetchSoldOutProducts() {
    ============================================================ */
 export async function fetchRevenueByPeriod(period = 'monthly', limit = 12) {
   try {
-    const { data, error } = await supabase.rpc('revenue_by_period', {
+    const { data, error } = await supabase.rpc('adm_revenue_by_period', {
+      p_code: getAdminPin(),
       p_period: period,
       p_limit: limit,
     });
@@ -318,7 +320,8 @@ export async function fetchRevenueByPeriod(period = 'monthly', limit = 12) {
 
 export async function fetchTopSellingProducts(limit = 10) {
   try {
-    const { data, error } = await supabase.rpc('top_selling_products', {
+    const { data, error } = await supabase.rpc('adm_top_selling_products', {
+      p_code: getAdminPin(),
       p_limit: limit,
     });
     if (error) throw error;
@@ -330,7 +333,7 @@ export async function fetchTopSellingProducts(limit = 10) {
 
 export async function fetchRevenueSnapshot() {
   try {
-    const { data, error } = await supabase.rpc('revenue_snapshot');
+    const { data, error } = await supabase.rpc('adm_revenue_snapshot', { p_code: getAdminPin() });
     if (error) throw error;
     const row = Array.isArray(data) ? data[0] : data;
     return {
