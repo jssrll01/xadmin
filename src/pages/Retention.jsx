@@ -67,7 +67,7 @@ export default function Retention() {
           <button style={btn} disabled={busy} onClick={() => run(true)}>Dry run now</button>
           <button style={{ ...btn, color: '#DC2626' }} disabled={busy || !on || dry} onClick={() => { setAsk('run'); setTyped(''); }}>Run now (deletes)</button>
         </div>
-        <div style={{ ...muted, marginTop: 8 }}>The first real run also copies every deleted row into a backup kept 30 days. It includes withdrawal account numbers.</div>
+        <div style={{ ...muted, marginTop: 8 }}>Deletes are permanent. Daily totals are kept so charts survive.</div>
       </div>
       {ask && (
         <div style={{ ...card, border: '1px solid #DC2626' }}>
@@ -97,7 +97,7 @@ export default function Retention() {
         </div>
       </div>
       <div style={card}>
-        <b style={{ fontSize: 13 }}>Recent runs</b> <span style={muted}>(backup rows: {d.backup_rows}, rollup rows: {d.rollup_rows})</span>
+        <b style={{ fontSize: 13 }}>Recent runs</b> <span style={muted}>(rollup rows: {d.rollup_rows})</span>
         <div style={{ overflowX: 'auto' }}>
           <table style={{ width: '100%', fontSize: 12, marginTop: 6 }}><tbody>
             {(d.runs || []).map((r) => (
