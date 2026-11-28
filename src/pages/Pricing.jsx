@@ -119,7 +119,7 @@ export default function Pricing() {
   );
   if (!d) return <Card>Could not load pricing settings. <Btn onClick={() => { setLoading(true); load(); }}>Retry</Btn></Card>;
 
-  const tiers = d.tiers || [], ship = d.shipping || [], s = d.settings || {}, cb = d.cashback;
+  const tiers = d.tiers || [], s = d.settings || {}, cb = d.cashback;
   const reqCost = String(s.discount_requires_cost).replace(/"/g, '') === 'true';
   const shipMatch = ship.find((r) => r.is_active && Number(calcSub) >= Number(r.min_subtotal) && Number(calcSub) <= Number(r.max_subtotal ?? 1e12));
   const noCost = d.products_total - d.products_with_cost;
@@ -128,7 +128,7 @@ export default function Pricing() {
 
   return (
     <>
-      <div className="page-head"><div><h1>Pricing</h1><p>Shipping, discounts and profit protection</p></div></div>
+      <div className="page-head"><div><h1>Pricing</h1><p>Discounts and profit protection</p></div></div>
       <div style={{ display: 'flex', gap: 8, marginBottom: 14, overflowX: 'auto' }}>
         {tabs.map(([k, l]) => (
           <Btn key={k} variant={tab === k ? 'primary' : 'default'} onClick={() => setTab(k)}>{l}</Btn>))}
@@ -138,7 +138,6 @@ export default function Pricing() {
         <>
           <div className="stat-grid">
             <div className="stat"><div className="stat-label">Discount tiers</div><div className="stat-value"><AnimatedNumber value={tiers.filter((t) => t.is_active).length} /></div></div>
-            <div className="stat"><div className="stat-label">Shipping tiers</div><div className="stat-value"><AnimatedNumber value={ship.filter((t) => t.is_active).length} /></div></div>
             <div className="stat"><div className="stat-label">Profit floor</div><div className="stat-value"><AnimatedNumber value={s.min_profit_floor} format={peso} /></div></div>
             <div className="stat"><div className="stat-label">Products with cost</div><div className="stat-value"><AnimatedNumber value={d.products_with_cost} />/{d.products_total}</div></div>
           </div>
@@ -147,7 +146,6 @@ export default function Pricing() {
             <div style={{ fontSize: 13, lineHeight: 1.9 }}>
               Cashback: {cb ? <><Badge ok={cb.is_enabled}>{cb.is_enabled ? 'On' : 'Off'}</Badge> {cb.cashback_percentage}% · min order {peso(cb.min_order_amount)}</> : 'not configured'}<br />
               Discount requires cost: <Badge ok={reqCost}>{reqCost ? 'Yes' : 'No'}</Badge><br />
-              Shipping basis: {String(s.shipping_basis).replace(/"/g, '')}<br />
               Last settings update: {d.settings_updated ? new Date(d.settings_updated).toLocaleString() : '—'}
             </div>
             {noCost > 0 && !reqCost && (
