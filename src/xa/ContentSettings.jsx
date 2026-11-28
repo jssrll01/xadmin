@@ -6,7 +6,7 @@ import { ConfirmDialog, SkRows, ErrorState, EmptyState } from './Kit.jsx';
 const TABS = [
   ['payment_methods', 'Payments'], ['delivery_methods', 'Delivery'], ['xcard_denominations', 'Xcards'],
   ['report_categories', 'Report categories'], ['support_channels', 'Support'],
-  ['carriers', 'Carriers'], ['faqs', 'FAQs'], ['help_categories', 'Help topics'], ['help_articles', 'Help articles'],
+  ['faqs', 'FAQs'], ['help_categories', 'Help topics'], ['help_articles', 'Help articles'],
   ['legal_documents', 'Legal'], ['site', 'Site'],
 ];
 const SKIP = ['id', 'created_at', 'updated_at'];
