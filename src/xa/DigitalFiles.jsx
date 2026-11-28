@@ -107,7 +107,7 @@ export default function DigitalFiles() {
   return (
     <div style={{ padding: 4 }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', marginBottom: 12 }}>
-        <h2 style={{ fontSize: 22, fontWeight: 900, margin: 0 }}>Digital Products</h2>
+        <h2 style={{ fontSize: 22, fontWeight: 900, margin: 0 }}>Upload files</h2>
         <Link to="/xf-sales" className="neu-btn" style={{ marginLeft: 'auto' }}>Purchases</Link>
         <Btn variant="primary" onClick={openNew}><Plus size={15} /> New</Btn>
       </div>

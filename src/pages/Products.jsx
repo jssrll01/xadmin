@@ -1,11 +1,13 @@
 import { uploadToCloudinary } from '../lib/cloud.js';
-import React from 'react';
+import React, { useState } from 'react';
 import CrudPage from '../components/CrudPage.jsx';
+import DigitalFiles from '../xa/DigitalFiles.jsx';
+import Btn from '../components/Btn.jsx';
 import { fetchProductsSorted as fetchProducts, productCrud } from '../lib/api.js';
 import { peso, dateOnly } from '../lib/format.js';
 import { priceRange, totalStock } from '../lib/variants-admin.js';
 
-export default function Products() {
+function ProductsCatalog() {
   return (
     <CrudPage
       title="Products"
@@ -34,7 +36,6 @@ export default function Products() {
             ? <span style={{ fontSize: 12 }}>{r.images.length} image{r.images.length > 1 ? 's' : ''}</span>
             : '—' },
         { key: 'verified', label: 'Verified', render: (r) => r.verified ? '✅' : '—' },
-        { key: 'preorder', label: 'Preorder', render: (r) => r.preorder ? '✅' : '—' },
         { key: 'instant', label: 'Instant', render: (r) => r.instant ? '✅' : '—' },
         { key: 'created_at', label: 'Created', render: (r) => dateOnly(r.created_at) },
       ]}
@@ -47,21 +48,25 @@ export default function Products() {
         { key: 'variant_editor', label: 'Variants', type: 'variant-editor' },
         { key: 'images', label: 'Image URLs', type: 'array',
           placeholder: 'or paste image URLs, one per line', upload: true },
-        { key: 'save_more', label: 'Save More', type: 'boolean' },
-        { key: 'flash_sale', label: 'Flash Sale', type: 'boolean' },
-        { key: 'show_fashion', label: 'Fashion', type: 'boolean' },
-        { key: 'show_groceries', label: 'Groceries & Pantry', type: 'boolean' },
-        { key: 'show_sports', label: 'Sports & Outdoors', type: 'boolean' },
-        { key: 'show_books', label: 'Books & Stationery', type: 'boolean' },
-        { key: 'show_payday', label: 'Payday Sale', type: 'boolean' },
-        { key: 'show_preloved', label: 'Pre-loved', type: 'boolean' },
         { key: 'verified', label: 'Verified', type: 'boolean' },
-        { key: 'preorder', label: 'Preorder', type: 'boolean' },
         { key: 'instant', label: 'Instant', type: 'boolean' },
       ]}
       onCreate={productCrud.create}
       onUpdate={productCrud.update}
       onDelete={productCrud.remove}
     />
+  );
+}
+
+export default function Products() {
+  const [tab, setTab] = useState('files');
+  return (
+    <div>
+      <div style={{ display: 'flex', gap: 8, marginBottom: 12 }}>
+        <Btn variant={tab === 'files' ? 'primary' : 'default'} onClick={() => setTab('files')}>Upload files</Btn>
+        <Btn variant={tab === 'catalog' ? 'primary' : 'default'} onClick={() => setTab('catalog')}>Catalog</Btn>
+      </div>
+      {tab === 'files' ? <DigitalFiles /> : <ProductsCatalog />}
+    </div>
   );
 }

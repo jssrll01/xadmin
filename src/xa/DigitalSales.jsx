@@ -16,7 +16,7 @@ export default function DigitalSales() {
     <div style={{ padding: 4 }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', marginBottom: 12 }}>
         <h2 style={{ fontSize: 22, fontWeight: 900, margin: 0 }}>Digital Purchases</h2>
-        <Link to="/xf-digital" className="neu-btn" style={{ marginLeft: 'auto' }}>Files</Link>
+        <Link to="/products" className="neu-btn" style={{ marginLeft: 'auto' }}>Files</Link>
       </div>
       {rows && rows.length > 0 && (
         <div style={{ fontSize: 13, color: 'var(--text-dim)', marginBottom: 8 }}>

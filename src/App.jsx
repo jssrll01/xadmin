@@ -23,8 +23,6 @@ import { useParams } from 'react-router-dom';
 import { useAdminContext } from './context/AdminContext.jsx';
 import Products from './pages/Products.jsx';
 import Orders from './pages/Orders.jsx';
-import CashbackCosts from './pages/CashbackCosts.jsx';
-import BulkProducts from './pages/BulkProducts.jsx';
 import Users from './pages/Users.jsx';
 import TopUps from './pages/TopUps.jsx';
 import Wallet from './pages/Wallet.jsx';
@@ -42,12 +40,7 @@ import DmMod from './pages/DmMod.jsx';
 import ProductViews from './pages/ProductViews.jsx';
 import MembersData from './pages/MembersData.jsx';
 import Reports from './pages/Reports.jsx';
-import Returns from './pages/Returns.jsx';
-import Quotations from './pages/Quotations.jsx';
-import NewReceipt from './pages/NewReceipt.jsx';
-import ReceiptView from './pages/ReceiptView.jsx';
 import Reviews from './pages/Reviews.jsx';
-import Shops from './pages/Shops.jsx';
 import Stores from './pages/Stores.jsx';
 import PlayTime from './pages/PlayTime.jsx';
 import { PriceDropsAdmin, DigitalProductsAdmin, DemandPollsAdmin, SponsorshipsAdmin } from './pages/XfAdmin.jsx';
@@ -56,7 +49,6 @@ import LoyaltyAdmin from './xa/LoyaltyAdmin.jsx';
 import Airdrop from './pages/Airdrop.jsx';
 import Banners from './pages/Banners.jsx';
 import { ArticlesAdmin } from './pages/ContentAdmin.jsx';
-import Bundles from './pages/Bundles.jsx';
 import Xcards from './pages/Xcards.jsx';
 import XmChat from './pages/XmChat.jsx';
 import XmVip from './pages/XmVip.jsx';
@@ -87,7 +79,6 @@ import Currencies from './pages/Currencies.jsx';
 import { useSessionPing } from './lib/sessionPing.js';
 import { clearAdminPin as clearPinNow } from './lib/pin.js';
 import Notifications from './pages/Notifications.jsx';
-import Supplier from './pages/Supplier.jsx';
 import Notify from './pages/Notify.jsx';
 import AirdropMod from './pages/AirdropMod.jsx';
 import WalletReconcile from './ops/WalletReconcile.jsx';
@@ -110,12 +101,12 @@ import Logistics from './pages/Logistics.jsx';
 import ContentSettings from './xa/ContentSettings.jsx';
 import DigitalSales from './xa/DigitalSales.jsx';
 import AccessApp from './xaccess/App.jsx';
-import { StockAlerts, VipMembers, PerkReminders, PerkDashboard, GiftLog } from './sv/pages.jsx';
+import { VipMembers, PerkReminders, PerkDashboard, GiftLog } from './sv/pages.jsx';
 import { Restrictions, BulkActions, Duplicates, Segments, LastSeen, Watchlist } from './ua/pages.jsx';
 import { TierEditor, HouseEdge, DailyFlow, CronHealth, SuspiciousBets, HourlyActivity, PointsEconomy } from './pa/pages.jsx';
 import AssetLibrary from './pages/AssetLibrary.jsx';
 import { WithdrawalQueue, ReceiptViewer, DuplicateReceipts, WalletFreeze, Liability, FeeIncome, PendingMoney, TopBalances, DormantBalances, LoyaltyReport } from './tw/pages.jsx';
-import { BuyLoadQueue, TopupQueue, OrdersQueue, QuotationQueue, ReturnQueue, CreatorQueue, LogisticsQueue } from './tw/queues.jsx';
+import { BuyLoadQueue, TopupQueue, OrdersQueue, CreatorQueue, LogisticsQueue } from './tw/queues.jsx';
 import BoosterAdmin from './xa/BoosterAdmin.jsx';
 import { BoosterOrdersPage, BoosterServicesPage, BoosterQueuePage } from './xa/BoosterPages.jsx';
 import BoosterTables from './bt/BoosterTables.jsx';
@@ -209,7 +200,6 @@ export default function App() {
           <Route path="/fx/controls" element={<FeatureControls />} />
           <Route path="/fx/telegram" element={<TelegramBot />} />
           <Route path="/fx/game-credits" element={<GameCredits />} />
-          <Route path="/sv/stock" element={<StockAlerts />} />
           <Route path="/sv/vip" element={<VipMembers />} />
           <Route path="/sv/reminders" element={<PerkReminders />} />
           <Route path="/sv/perks" element={<PerkDashboard />} />
@@ -241,8 +231,6 @@ export default function App() {
           <Route path="/tw/q/buy-load" element={<BuyLoadQueue />} />
           <Route path="/tw/q/topups" element={<TopupQueue />} />
           <Route path="/tw/q/orders" element={<OrdersQueue />} />
-          <Route path="/tw/q/quotations" element={<QuotationQueue />} />
-          <Route path="/tw/q/returns" element={<ReturnQueue />} />
           <Route path="/tw/q/creators" element={<CreatorQueue />} />
           <Route path="/tw/q/logistics" element={<LogisticsQueue />} />
           <Route path="/users"     element={<Users />} />
@@ -264,13 +252,10 @@ export default function App() {
           <Route path="/dm-mod" element={<DmMod />} />
           <Route path="/product-views" element={<ProductViews />} />
           <Route path="/members-data" element={<MembersData />} />
-          <Route path="/returns"   element={<Returns />} />
           <Route path="/reports"   element={<Reports />} />
-          <Route path="/shops"     element={<Shops />} />
           <Route path="/stores"    element={<Stores />} />
           <Route path="/play-time" element={<PlayTime />} />
           <Route path="/xf-price-drops" element={<PriceDropsAdmin />} />
-          <Route path="/xf-digital" element={<DigitalFiles />} />
           <Route path="/xf-sales" element={<DigitalSales />} />
           <Route path="/digital-files" element={<DigitalFiles />} />
           <Route path="/xf-polls" element={<DemandPollsAdmin />} />
@@ -295,9 +280,7 @@ export default function App() {
           <Route path="/sql" element={<SqlEditor />} />
           <Route path="/schema" element={<SchemaBrowser />} />
           <Route path="/schema/:table" element={<SchemaBrowser />} />
-          <Route path="/bundles"   element={<Bundles />} />
           <Route path="/notifications" element={<Notifications />} />
-          <Route path="/supplier" element={<Supplier />} />
           <Route path="/notify" element={<Notify />} />
           <Route path="/airdrop-mod" element={<AirdropMod />} />
           <Route path="/ops/wallet-reconcile" element={<WalletReconcile />} />
@@ -310,9 +293,6 @@ export default function App() {
           <Route path="/ops/fraud-rules" element={<SuspiciousRules />} />
           <Route path="/ops/fraud-scores" element={<FraudScores />} />
           <Route path="/ops/function-exposure" element={<FunctionExposure />} />
-          <Route path="/quotations" element={<Quotations />} />
-          <Route path="/quotations/new" element={<NewReceipt />} />
-          <Route path="/quotations/:id" element={<ReceiptView />} />
           <Route path="/reviews"    element={<Reviews />} />
           <Route path="/buy-load" element={<BuyLoad />} />
           <Route path="/xnfc/link" element={<XnfcLink />} />
@@ -331,8 +311,6 @@ export default function App() {
           <Route path="/faq-import" element={<FaqBulkImport />} />
           <Route path="/currencies" element={<Currencies />} />
           <Route path="/pricing" element={<Pricing />} />
-          <Route path="/cashback" element={<CashbackCosts />} />
-          <Route path="/bulk-products" element={<BulkProducts />} />
           <Route path="/nfc" element={<NfcStudio />} />
           <Route path="/qr-portal" element={<QrPortal />} />
           <Route path="/logistics" element={<Logistics />} />

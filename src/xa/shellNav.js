@@ -83,11 +83,11 @@ export const XMARKET_GROUPS = [
   { id: 'overview', label: 'Overview', items: [
     ['/', 'Dashboard', LayoutDashboard], ['/daily', 'Daily Tasks & Notes', ClipboardList]] },
   { id: 'commerce', label: 'Commerce', items: [
-    ['/products', 'Products', Package], ['/bulk-products', 'Bulk Product Manager', PackagePlus], ['/orders', 'Orders', ShoppingBag],
-    ['/returns', 'Returns', Undo2], ['/quotations', 'Quotations', FileText], ['/reviews', 'Reviews', Star],
-    ['/bundles', 'Bundles', Layers], ['/pricing', 'Pricing', Tag], ['/cashback', 'Cashback & Costs', HandCoins],
-    ['/supplier', 'Supplier', Warehouse], ['/stores', 'Stores', Store],
-    ['/shops', 'Shops', Building2], ['/product-views', 'Product Views', Eye]] },
+    ['/products', 'Products', Package], ['/orders', 'Orders', ShoppingBag],
+    ['/reviews', 'Reviews', Star],
+    ['/pricing', 'Pricing', Tag], 
+    ['/stores', 'Stores', Store],
+    ['/product-views', 'Product Views', Eye]] },
   { id: 'money', label: 'Money', items: [
     ['/xcoin', 'XCOIN', Coins], ['/buy-load', 'Buy Load', Smartphone], ['/topups', 'Top-ups', PlusCircle],
     ['/wallet', 'Wallet', Wallet], ['/payouts', 'Withdrawals & Interest', Banknote],
@@ -98,7 +98,7 @@ export const XMARKET_GROUPS = [
     ['/tw/pending', 'Pending Money', TwG], ['/tw/top-balances', 'Top 50 Balances', TwH], ['/tw/dormant', 'Dormant Balances', TwI],
     ['/tw/loyalty', 'Loyalty Issued vs Spent', TwJ],
     ['/tw/q/buy-load', 'Buy Load Queue', TqA], ['/tw/q/topups', 'Top-up Queue', TqB], ['/tw/q/orders', 'Orders Queue', TqC],
-    ['/tw/q/quotations', 'Quotation Queue', TqD], ['/tw/q/returns', 'Return Queue', TqE], ['/tw/q/creators', 'Creator Queue', TqF],
+    ['/tw/q/creators', 'Creator Queue', TqF],
     ['/tw/q/logistics', 'Logistics Queue', TqG]] },
   { id: 'assets', label: 'Assets', items: [
     ['/assets', 'Asset Library', AsA]] },
@@ -109,7 +109,7 @@ export const XMARKET_GROUPS = [
   { id: 'ua-tools', label: 'Users and accounts', items: [
     ['/ua/ban', 'Ban and Suspend', UaA], ['/ua/bulk', 'Bulk Actions', UaB], ['/ua/duplicates', 'Duplicate Accounts', UaC], ['/ua/segments', 'User Segments', UaE], ['/ua/lastseen', 'Last Seen and Device', UaF], ['/ua/watchlist', 'Watchlist', UaG]] },
   { id: 'sv-tools', label: 'Shop, VIP and perks', items: [
-    ['/sv/stock', 'Stock Alerts', SvA], ['/sv/vip', 'VIP Members', SvB], ['/sv/reminders', 'Perk Reminders', SvC], ['/sv/perks', 'Active Perks', SvD], ['/sv/gifts', 'Gift Purchases', SvE]] },
+    ['/sv/vip', 'VIP Members', SvB], ['/sv/reminders', 'Perk Reminders', SvC], ['/sv/perks', 'Active Perks', SvD], ['/sv/gifts', 'Gift Purchases', SvE]] },
   { id: 'booster', label: 'Social Booster', items: [
     ['/booster', 'Social Booster', BsA], ['/booster/orders', 'Booster Orders', BsB], ['/booster/queue', 'Booster Queue', BsC], ['/booster/services', 'Booster Services', BsD]] },
   { id: 'fx-tools', label: 'Features', items: [
@@ -126,7 +126,7 @@ export const XMARKET_GROUPS = [
     ['/push', 'Push Center', PushNavIcon],
     ['/notify-center', 'Notification Center', PushNavIcon],
     ['/banners', 'Banner', ImageIcon], ['/articles', 'Articles', Newspaper], ['/notifications', 'Notifications', Bell], ['/notify', 'Notify', Megaphone],
-    ['/xf-price-drops', 'Price Drops', TrendingDown], ['/xf-digital', 'Digital Products', Download],
+    ['/xf-price-drops', 'Price Drops', TrendingDown], 
     ['/xf-polls', 'Demand Polls', Vote], ['/xf-sponsor', 'Sponsorships', Handshake],
     ['/xf-popups', 'Launch Popups', Rocket], ['/play-time', 'Play Time', Gamepad2],
     ['/airdrop', 'Airdrop 88', Dices], ['/airdrop-mod', 'Airdrop Mod', SlidersHorizontal]] },

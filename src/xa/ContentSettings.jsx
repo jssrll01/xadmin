@@ -5,7 +5,7 @@ import { ConfirmDialog, SkRows, ErrorState, EmptyState } from './Kit.jsx';
 
 const TABS = [
   ['payment_methods', 'Payments'], ['delivery_methods', 'Delivery'], ['xcard_denominations', 'Xcards'],
-  ['return_reasons', 'Return reasons'], ['report_categories', 'Report categories'], ['support_channels', 'Support'],
+  ['report_categories', 'Report categories'], ['support_channels', 'Support'],
   ['carriers', 'Carriers'], ['faqs', 'FAQs'], ['help_categories', 'Help topics'], ['help_articles', 'Help articles'],
   ['legal_documents', 'Legal'], ['site', 'Site'],
 ];
