@@ -3,6 +3,7 @@ import { BarChart3, DollarSign, Gift, Globe, HeartHandshake, LayoutDashboard, Li
 import Panel, { RangeSeg } from './Panel.jsx';
 import { CSS } from './styles.js';
 import './dashboard.css';
+import './dx-redesign.css';
 import { HUB, P } from './config.js';
 import DashboardMain from '../pages/DashboardMain.jsx';
 import PageHeader from '../xa/ui/PageHeader.jsx';
