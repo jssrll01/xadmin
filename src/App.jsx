@@ -15,6 +15,7 @@ import Layout from './components/Layout.jsx';
 
 import Dashboard from './pages/Dashboard.jsx';
 import XentraHome from './xentra/XentraHome.jsx';
+import ZynquiHome from './zynqui/ZynquiHome.jsx';
 import { InsightsBlock } from './analytics/TabInsights.jsx';
 import { useParams } from 'react-router-dom';
 import { useAdminContext } from './context/AdminContext.jsx';
@@ -109,6 +110,7 @@ import BoosterTables from './bt/BoosterTables.jsx';
 function HomeSwitch() {
   const { activeSystem } = useAdminContext();
   if (activeSystem === 'XENTRA') return <XentraHome />;
+  if (activeSystem === 'ZYNQUI') return <ZynquiHome />;
   return <Dashboard />;
 }
 

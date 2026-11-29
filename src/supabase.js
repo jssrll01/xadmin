@@ -19,10 +19,15 @@ const XE_FALLBACK_URL = 'https://xdgrtksmogwigoopqokv.supabase.co';
 const XE_FALLBACK_KEY = 'sb_publishable_g2Ed-BzKchtdnZW8uqgsoA_Eilmvvtu';
 export const xeSupabase = createClient(import.meta.env.VITE_XE_SUPABASE_URL || XE_FALLBACK_URL, import.meta.env.VITE_XE_SUPABASE_ANON_KEY || XE_FALLBACK_KEY, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } });
 
+// ZYNQUI database. Public publishable key (safe in browsers). Render env vars win when set.
+const ZQ_FALLBACK_URL = 'https://clgoazbqgcnzcfljaphp.supabase.co';
+const ZQ_FALLBACK_KEY = 'sb_publishable_gGvaeKg4v4esuiXGivHbyw_0Q1W2OtW';
+export const zqSupabase = createClient(import.meta.env.VITE_ZQ_SUPABASE_URL || ZQ_FALLBACK_URL, import.meta.env.VITE_ZQ_SUPABASE_ANON_KEY || ZQ_FALLBACK_KEY, { auth: { persistSession: false } });
+
 let current = 'XMARKET';
-export const setDbSystem = (s) => { current = s === 'XENTRA' ? 'XENTRA' : 'XMARKET'; };
+export const setDbSystem = (s) => { current = s === 'XENTRA' ? 'XENTRA' : s === 'ZYNQUI' ? 'ZYNQUI' : 'XMARKET'; };
 export const getDbSystem = () => current;
-export const getDb = (s) => (s === 'XENTRA' ? xeSupabase : xmSupabase);
+export const getDb = (s) => (s === 'XENTRA' ? xeSupabase : s === 'ZYNQUI' ? zqSupabase : xmSupabase);
 
 // Legacy `import { supabase }` follows the active system
 export const supabase = new Proxy({}, {
