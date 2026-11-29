@@ -15,7 +15,7 @@ import Layout from './components/Layout.jsx';
 
 import Dashboard from './pages/Dashboard.jsx';
 import XentraHome from './xentra/XentraHome.jsx';
-import { InsightsBlock, ylPanelsFor } from './analytics/TabInsights.jsx';
+import { InsightsBlock } from './analytics/TabInsights.jsx';
 import { useParams } from 'react-router-dom';
 import { useAdminContext } from './context/AdminContext.jsx';
 import Products from './pages/Products.jsx';

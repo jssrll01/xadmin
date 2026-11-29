@@ -5,7 +5,7 @@ import { createContext, useContext, useState } from 'react';
 const AdminContext = createContext();
 
 export function AdminProvider({ children }) {
-  // Default to XMARKET, but allows switching to YUELIN
+  // Default to XMARKET
   const [activeSystem, setSys] = useState('XMARKET');
   const setActiveSystem = (v) => { try { localStorage.setItem('xadmin_system', v); } catch (e) { /* ignore */ } setSys(v); };
   setDbSystem(activeSystem); 

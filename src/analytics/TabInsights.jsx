@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { BarChart3, ChevronDown, ChevronUp, RefreshCw } from 'lucide-react';
 import Panel, { RangeSeg } from './Panel.jsx';
 import { CSS } from './styles.js';
-import { P, ROUTE_PANELS, YL_PANELS } from './config.js';
+import { P, ROUTE_PANELS } from './config.js';
 
 const store = {
   get: (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } },
@@ -34,4 +34,3 @@ export function InsightsBlock({ panels }) {
 }
 
 export const panelsForPath = (path) => (ROUTE_PANELS[path] || []).map((k) => P[k]).filter(Boolean);
-export const ylPanelsFor = (table) => (YL_PANELS[table] ? [YL_PANELS[table]] : []);

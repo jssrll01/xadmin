@@ -64,18 +64,3 @@ export const HUB = [
   ['loyalty', 'Loyalty', ['xcards', 'wallet']], ['traffic', 'Traffic', []],
 ];
 
-// YUELIN tabs (points system), keyed by table name.
-const yl = (table, title, extra = {}) => ({ id: 'yl_' + table, source: 'yl', table, title, ...extra });
-export const YL_PANELS = {
-  points_ledger: yl('points_ledger', 'Points activity', { chartTitle: 'Points earned and spent',
-    series: [{ id: 'earn', label: 'Points earned', mode: 'sum', field: 'delta', filter: (r) => Number(r.delta) > 0, fmt: 'num' }, { id: 'spent', label: 'Points spent', mode: 'sum', field: 'delta', filter: (r) => Number(r.delta) < 0, fmt: 'num' }], breakdown: { field: 'reason', label: 'By reason' } }),
-  redemptions: yl('redemptions', 'Reward exchanges', { chartTitle: 'Exchanges over time',
-    series: [{ id: 'n', label: 'Exchanges', mode: 'count', fmt: 'num' }, { id: 'pts', label: 'Points spent', mode: 'sum', field: 'points_spent', fmt: 'num', needs: 'points_spent' }], breakdown: { field: 'status', label: 'By status' } }),
-  profiles: yl('profiles', 'Members', { chartTitle: 'New members', series: [{ id: 'n', label: 'New members', mode: 'count', fmt: 'num' }], extras: [{ label: 'Total members', fmt: 'num', fn: (r) => r.length }, { label: 'Points held', fmt: 'num', fn: needs('points', (r) => sumOf(r, 'points')) }] }),
-  daily_checkins: yl('daily_checkins', 'Daily check-ins', { chartTitle: 'Check-ins over time', series: [{ id: 'n', label: 'Check-ins', mode: 'count', fmt: 'num' }] }),
-  code_redemptions: yl('code_redemptions', 'Code redemptions', { chartTitle: 'Codes redeemed', series: [{ id: 'n', label: 'Codes redeemed', mode: 'count', fmt: 'num' }] }),
-  referrals: yl('referrals', 'Referrals', { chartTitle: 'Referrals over time', series: [{ id: 'n', label: 'Referrals', mode: 'count', fmt: 'num' }] }),
-  notifications: yl('notifications', 'Notifications', { chartTitle: 'Notifications sent', series: [{ id: 'n', label: 'Notifications', mode: 'count', fmt: 'num' }], breakdown: { field: 'category', label: 'By category' } }),
-  user_mission_progress: yl('user_mission_progress', 'Mission progress', { chartTitle: 'Mission activity', series: [{ id: 'n', label: 'Mission records', mode: 'count', fmt: 'num' }], breakdown: { field: 'is_completed', label: 'Completed' } }),
-  app_reviews: yl('app_reviews', 'App reviews', { chartTitle: 'Reviews and rating', series: [{ id: 'n', label: 'Reviews', mode: 'count', fmt: 'num' }, { id: 'avg', label: 'Average rating', mode: 'avg', field: 'rating', fmt: 'rating', needs: 'rating' }], breakdown: { field: 'rating', label: 'Rating distribution' } }),
-};
