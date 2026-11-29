@@ -59,7 +59,7 @@ export default function Stores() {
   };
 
   const openNew = () => { setEditing({ ...BLANK, __isNew: true }); setVouchers([]); setVform(VBLANK); };
-  const openEdit = (r) => { setEditing({ ...r, __orig: { ...r } }); setVform(VBLANK); loadVouchers(r.id); };
+  const openEdit = (r) => { setEditing({ ...r, __orig: { ...r } }); setVform(VBLANK); };
 
   const set = (k, v) => setEditing(e => ({ ...e, [k]: v }));
 
@@ -86,7 +86,7 @@ export default function Stores() {
       if (error) throw error;
       await logAudit(editing.__isNew ? 'create' : 'update', 'stores', data?.id, editing.__isNew ? null : editing.__orig, payload);
       show?.(editing.__isNew ? 'Store created' : 'Store updated', 'success');
-      if (editing.__isNew && data) { setEditing({ ...data, __orig: { ...data } }); loadVouchers(data.id); }
+      if (editing.__isNew && data) { setEditing({ ...data, __orig: { ...data } }); }
       else setEditing(null);
       load();
     } catch (e) { show?.(String(e.message || e), 'error'); } finally { setSaving(false); }
@@ -251,34 +251,6 @@ export default function Stores() {
               <Btn onClick={closeModal} style={{ flex: 1 }}>Close</Btn>
             </div>
 
-            {!editing.__isNew && editing.id && (
-              <div style={{ borderTop: '1px solid var(--border-strong)', paddingTop: 14 }}>
-                <div style={{ fontSize: 14, fontWeight: 800, marginBottom: 10 }}>Store vouchers</div>
-                {vouchers.map(v => (
-                  <div key={v.id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, padding: '8px 0', fontSize: 13 }}>
-                    <span><b>{v.code}</b> · {v.discount_type === 'percent' ? `${Number(v.discount_value)}%` : `₱${Number(v.discount_value)}`} off{Number(v.min_spend) > 0 ? ` · min ₱${Number(v.min_spend)}` : ''}{v.active ? '' : ' · inactive'}</span>
-                    <span style={{ display: 'inline-flex', gap: 6 }}>
-                      <button className="neu-btn" style={{ padding: 6 }} onClick={() => setVform({ ...v, expires_at: v.expires_at ? v.expires_at.slice(0, 10) : '' })}><Edit2 size={13} /></button>
-                      <button className="neu-btn" style={{ padding: 6, color: 'var(--danger)' }} onClick={() => removeVoucher(v)}><Trash2 size={13} /></button>
-                    </span>
-                  </div>
-                ))}
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, marginTop: 8 }}>
-                  <input className="neu-input" placeholder="Code" value={vform.code} onChange={e => setVform({ ...vform, code: e.target.value })} />
-                  <input className="neu-input" placeholder="Title" value={vform.title || ''} onChange={e => setVform({ ...vform, title: e.target.value })} />
-                  <select className="neu-input" value={vform.discount_type} onChange={e => setVform({ ...vform, discount_type: e.target.value })}>
-                    <option value="fixed">Fixed (₱)</option><option value="percent">Percent (%)</option>
-                  </select>
-                  <input className="neu-input" type="number" placeholder="Discount value" value={vform.discount_value} onChange={e => setVform({ ...vform, discount_value: e.target.value })} />
-                  <input className="neu-input" type="number" placeholder="Min spend" value={vform.min_spend} onChange={e => setVform({ ...vform, min_spend: e.target.value })} />
-                  <input className="neu-input" type="date" value={vform.expires_at || ''} onChange={e => setVform({ ...vform, expires_at: e.target.value })} />
-                </div>
-                <label style={{ display: 'flex', alignItems: 'center', gap: 8, margin: '10px 0', fontSize: 13 }}>
-                  <input type="checkbox" checked={!!vform.active} onChange={e => setVform({ ...vform, active: e.target.checked })} /> Active
-                </label>
-                <Btn onClick={saveVoucher} style={{ width: '100%' }}>{vform.id ? 'Update voucher' : 'Add voucher'}</Btn>
-              </div>
-            )}
           </div>
         )}
       </Modal>
