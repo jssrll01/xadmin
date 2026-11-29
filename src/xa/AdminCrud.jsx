@@ -112,7 +112,7 @@ export default function AdminCrud() {
   return (
     <>
       <button type="button" onClick={() => setOpen(true)} title="Data editor" aria-label="Open data editor"
-        style={{ position: 'fixed', right: 14, bottom: 14, zIndex: 900, display: 'flex', alignItems: 'center', gap: 6, padding: '10px 14px', borderRadius: 24, border: 'none', background: '#2563EB', color: '#fff', fontWeight: 700, fontSize: 13, boxShadow: '0 4px 14px rgba(0,0,0,.3)', cursor: 'pointer' }}>
+        style={{ position: 'fixed', right: 16, bottom: 'calc(var(--tabbar-h, 0px) + 12px + env(safe-area-inset-bottom, 0px))', zIndex: 900, display: 'flex', alignItems: 'center', gap: 6, padding: '10px 14px', borderRadius: 24, border: 'none', background: '#2563EB', color: '#fff', fontWeight: 700, fontSize: 13, boxShadow: '0 4px 14px rgba(0,0,0,.3)', cursor: 'pointer' }}>
         <Database size={16} /> Data
       </button>
       <Modal open={open} onClose={() => { setOpen(false); setEdit(null); }} title={edit ? (edit === 'new' ? 'Create row in ' + table : 'Edit row in ' + table) : 'Data editor'} wide>
