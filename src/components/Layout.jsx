@@ -24,7 +24,7 @@ function paletteItems() {
 export default function Layout({ children }) {
   const { activeSystem } = useAdminContext();
   const loc = useLocation();
-  // XMARKET tabs get an analytics block above the page. YUELIN and ACCESS add their own.
+  // XMARKET tabs get an analytics block above the page. ACCESS adds its own.
   const panels = activeSystem === 'XMARKET' ? panelsForPath(loc.pathname) : [];
   return (
     <div className="xs-shell">

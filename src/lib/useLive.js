@@ -14,7 +14,7 @@ export default function useLive(callback, { tables = null, wait = 400, fallbackM
     let timer = null;
     const run = () => { if (alive) Promise.resolve().then(() => cb.current()).catch(() => {}); };
     const soon = () => { clearTimeout(timer); timer = setTimeout(run, wait); };
-    const isXm = getDbSystem() !== 'YUELIN'; // YUELIN is another database: no signals, so it polls
+    const isXm = true;
     const off = isXm ? liveBus.subscribe((p) => { if (!tables || !p.t || p.t === '*' || tables.includes(p.t)) soon(); }) : () => {};
     const poll = fallbackMs ? setInterval(() => { if (document.visibilityState === 'visible') run(); }, fallbackMs) : null;
     const vis = () => { if (document.visibilityState === 'visible') soon(); };

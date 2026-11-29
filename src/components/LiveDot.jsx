@@ -14,12 +14,10 @@ const LOOK = {
 export default function LiveDot() {
   const [st, setSt] = useState(liveBus.status);
   useEffect(() => {
-    if (getDbSystem() === 'YUELIN') return undefined;
     const off = liveBus.subscribe(() => {});
     const offS = liveBus.onStatus(setSt);
     return () => { offS(); off(); };
   }, []);
-  if (getDbSystem() === 'YUELIN') return null;
   const [color, label] = LOOK[st] || LOOK.idle;
   return (
     <span title={'Realtime: ' + label} style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 11.5, fontWeight: 700, color: 'var(--text-dim)' }}>
