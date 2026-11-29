@@ -1,9 +1,9 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Store, KeyRound, MessageCircle, Menu } from 'lucide-react';
+import { Store, MessageCircle, Menu } from 'lucide-react';
 import { useAdminContext } from '../context/AdminContext';
 
-const TABS = [['XMARKET', 'Market', Store], ['ACCESS', 'Access', KeyRound], ['XENTRA', 'Xentra', MessageCircle]];
+const TABS = [['XMARKET', 'Market', Store], ['XENTRA', 'Xentra', MessageCircle]];
 
 export default function BottomTabs() {
   const { activeSystem, setActiveSystem } = useAdminContext();

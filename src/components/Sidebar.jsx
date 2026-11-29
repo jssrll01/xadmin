@@ -4,7 +4,6 @@ import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { ChevronDown, ChevronLeft, ChevronRight, Search, LayoutDashboard, Home as HomeIcon, FolderOpen, Trash2, Settings as Cog, Database, Package, QrCode, Crown } from 'lucide-react';
 import { useYlTables } from '../yuelin/useYlTables.js';
 import { useAdminContext } from '../context/AdminContext';
-import { ACCESS_TABS, accessPath } from '../xaccess/App.jsx';
 import { XMARKET_GROUPS, locate } from '../xa/shellNav.js';
 import { XENTRA_GROUPS } from '../xentra/nav.js';
 import useAutoClear from '../xa/useAutoClear.js';
@@ -32,9 +31,7 @@ export default function Sidebar() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [loc.pathname, activeSystem]);
 
-  const flat = activeSystem === 'ACCESS'
-    ? ACCESS_TABS.map(([k, label]) => [accessPath(k), label, { home: HomeIcon, drive: FolderOpen, revoke: Trash2, settings: Cog }[k] || Cog])
-    : activeSystem === 'YUELIN'
+  const flat = activeSystem === 'YUELIN'
     ? [['/', 'Dashboard', XI_LayoutDashboard], ['/yl-ops', 'Operations', Cog], ...yl.tables.map((t) => ['/yl/' + encodeURIComponent(t.name), t.label, Database])]
     : null;
   const groups = activeSystem === 'XENTRA' ? XENTRA_GROUPS : flat ? [{ id: 'all', label: '', items: flat }] : XMARKET_GROUPS;
@@ -57,7 +54,7 @@ export default function Sidebar() {
           </button>
         </div>
         <div className="xs-sys" role="tablist" aria-label="System">
-          {['XMARKET', 'ACCESS', 'XENTRA'].map((s) => (
+          {['XMARKET', 'XENTRA'].map((s) => (
             <button key={s} type="button" role="tab" aria-selected={activeSystem === s} className={activeSystem === s ? 'on' : ''} onClick={() => sw(s)}>{s}</button>
           ))}
         </div>

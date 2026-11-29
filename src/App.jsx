@@ -99,7 +99,6 @@ import NfcStudio from './pages/NfcStudio.jsx';
 import QrPortal from './pages/QrPortal.jsx';
 import ContentSettings from './xa/ContentSettings.jsx';
 import DigitalSales from './xa/DigitalSales.jsx';
-import AccessApp from './xaccess/App.jsx';
 import { GiftLog } from './sv/pages.jsx';
 import Retention from './pages/Retention.jsx';
 import { Restrictions, BulkActions, Segments, LastSeen, Watchlist } from './ua/pages.jsx';
@@ -119,7 +118,6 @@ function YlTablePage() {
 
 function HomeSwitch() {
   const { activeSystem } = useAdminContext();
-  if (activeSystem === 'ACCESS') return <AccessApp />;
   if (activeSystem === 'XENTRA') return <XentraHome />;
   return activeSystem === 'YUELIN' ? <YlGate><YuelinHome /></YlGate> : <Dashboard />;
 }
@@ -309,7 +307,6 @@ export default function App() {
           <Route path="/settings"  element={<Settings />} />
           <Route path="/yl-ops" element={<YlGate><YlOps /></YlGate>} />
           <Route path="/yl/:table" element={<YlGate><YlTablePage /></YlGate>} />
-          <Route path="/access/:tab" element={<AccessApp />} />
           <Route path="/booster" element={<BoosterAdmin />} />
           <Route path="/booster/orders" element={<BoosterOrdersPage />} />
           <Route path="/booster/queue" element={<BoosterQueuePage />} />
