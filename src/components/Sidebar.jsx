@@ -66,7 +66,7 @@ export default function Sidebar() {
                   </button>
                 )}
                 {!isShut && g.items.map(([to, label, Icon]) => (
-                  <NavLink key={to} to={to} end={to === '/'} title={collapsed ? label : undefined} className={({ isActive }) => 'xs-item' + (isActive ? ' on' : '')}>
+                  <NavLink key={to} to={to} end={to === '/' || to === '/booster'} title={collapsed ? label : undefined} className={({ isActive }) => 'xs-item' + (isActive ? ' on' : '')}>
                     <Icon size={17} /><span>{label}</span>
                   </NavLink>
                 ))}
