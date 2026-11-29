@@ -58,6 +58,6 @@
   .xs-content { padding: 14px 12px 70px; }
 }
 
-/* ===== XS GHEAD ITALIC ===== */
-.xs-ghead { font-style: italic; font-weight: 800; }
-/* ===== END XS GHEAD ITALIC ===== */
+/* ===== XS GHEAD STYLE ===== */
+.xs-ghead { font-style: italic; font-weight: 800; background-image: linear-gradient(90deg, #2563EB 0%, #93C5FD 45%, rgba(147,197,253,0) 100%); background-repeat: no-repeat; background-position: left bottom; background-size: 100% 2px; }
+/* ===== END XS GHEAD STYLE ===== */
