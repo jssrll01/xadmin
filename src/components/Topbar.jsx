@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Bell, Lock, Sun, Moon, Menu, Search } from 'lucide-react';
+import { Bell, Lock, Sun, Moon, Search } from 'lucide-react';
 import InstallButton from './InstallButton.jsx';
 import LiveDot from './LiveDot.jsx';
 import { useAdminContext } from '../context/AdminContext';
@@ -42,7 +42,7 @@ export default function Topbar() {
 
   return (
     <header className="xs-top">
-      <button type="button" className="xs-menu" onClick={() => window.dispatchEvent(new Event('xs:menu'))} aria-label="Open menu"><Menu size={20} /></button>
+      
       <nav className="xs-crumbs" aria-label="Breadcrumb">
         {crumbs.map((c, i) => <React.Fragment key={i}><span>{c}</span><i>/</i></React.Fragment>)}
         {extra.length > 0 ? <><Link to={here.to} style={{ color: 'inherit' }}>{lastLabel}</Link><i>/</i><b>{pretty(extra.join(' / '))}</b></> : <b>{lastLabel}</b>}
