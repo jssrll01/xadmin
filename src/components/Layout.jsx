@@ -3,12 +3,14 @@ import { useLocation } from 'react-router-dom';
 import { useAdminContext } from '../context/AdminContext';
 import Sidebar from './Sidebar.jsx';
 import Topbar from './Topbar.jsx';
+import BottomTabs from './BottomTabs.jsx';
 import CommandPalette from '../xa/CommandPalette.jsx';
 import { PALETTE_ITEMS } from '../xa/nav.js';
 import { XMARKET_GROUPS } from '../xa/shellNav.js';
 import { InsightsBlock, panelsForPath } from '../analytics/TabInsights.jsx';
 import '../xa/shell.css';
 import '../xa/ui.css';
+import '../styles/tokens.css';
 
 // every sidebar page, plus anything DbHome adds to PALETTE_ITEMS at runtime
 function paletteItems() {
@@ -28,6 +30,7 @@ export default function Layout({ children }) {
     <div className="xs-shell">
       <Sidebar />
       <CommandPalette items={paletteItems()} />
+      <BottomTabs />
       <div className="xs-main">
         <Topbar />
         <main className="xs-content" key={activeSystem}>

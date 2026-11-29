@@ -1,0 +1,42 @@
+/* tokens.css: shared design tokens + responsive base. Loaded after shell.css and ui.css. */
+:root {
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px;
+  --fs-xs: 12px; --fs-sm: 13px; --fs-md: 14px; --fs-lg: 16px; --fs-xl: 20px; --fs-2xl: 24px;
+  --font: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --tap: 44px; --tabbar-h: 60px;
+}
+:root:not([data-theme="dark"]) {
+  --bg: #F6F8FB; --surface: #FFFFFF; --surface-2: #F8FAFC;
+  --text: #0F172A; --text-dim: #64748B;
+  --primary: #2563EB; --primary-soft: #EFF6FF;
+  --border: #E5E9F0; --border-strong: #CBD5E1;
+  --radius: 12px; --radius-lg: 16px;
+  --shadow: 0 1px 2px rgba(15,23,42,.04), 0 2px 8px rgba(15,23,42,.04);
+  --shadow-lg: 0 12px 32px rgba(15,23,42,.12);
+}
+body { font-family: var(--font); color: var(--text); -webkit-font-smoothing: antialiased; }
+.xs-shell { overflow-x: clip; }
+.xs-top { background: var(--surface); border-bottom: 1px solid var(--border); }
+.xs-side { background: var(--surface); border-right: 1px solid var(--border); }
+
+.xb-tabs { display: none; }
+@media (max-width: 900px) {
+  .xb-tabs {
+    display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
+    height: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px));
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    background: var(--surface); border-top: 1px solid var(--border);
+    box-shadow: 0 -4px 16px rgba(15,23,42,.06);
+  }
+  .xb-tab {
+    flex: 1; min-height: var(--tap); display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 2px; font-size: 11px; font-weight: 700; color: var(--text-dim); background: none; border: 0;
+  }
+  .xb-tab.on { color: var(--primary); }
+  .xs-content { padding: 14px 12px calc(var(--tabbar-h) + 24px + env(safe-area-inset-bottom, 0px)); }
+  .xs-menu, .xs-ico { width: var(--tap); height: var(--tap); }
+  .xs-item { min-height: var(--tap); }
+  .xs-sys button { min-height: var(--tap); }
+  .xs-find { height: var(--tap); }
+  input, select, textarea { font-size: 16px; }
+}
