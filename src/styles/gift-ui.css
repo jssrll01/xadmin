@@ -1,0 +1,35 @@
+/* gift-ui.css: scoped to .sv-gift (Gift purchases log only) */
+.sv-gift { --sv-line: #E8EAEE; --sv-accent: #4F46E5; --sv-ease: cubic-bezier(0.22, 1, 0.36, 1); font-variant-numeric: tabular-nums; animation: svIn .35s var(--sv-ease) both; }
+@keyframes svIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes svRise { from { transform: translateY(10px); } to { transform: none; } }
+
+.sv-gift h2 { font-size: 24px !important; font-weight: 700 !important; letter-spacing: -.02em; }
+.sv-gift select, .sv-gift input:not([type=checkbox]) { min-height: 44px; border-radius: 12px !important; border: 1px solid var(--sv-line) !important; background: var(--surface) !important; padding: 0 14px !important; max-width: 100%; box-sizing: border-box; }
+.sv-gift select:focus, .sv-gift input:focus { outline: 2px solid var(--sv-accent); outline-offset: 1px; }
+.sv-gift .neu-btn { min-height: 44px; border-radius: 12px !important; font-weight: 600; transition: transform .15s var(--sv-ease); }
+.sv-gift .neu-btn:active { transform: scale(.97); }
+
+.sv-gift .tw-stat { border: 1px solid var(--sv-line) !important; border-radius: 16px !important; padding: 14px 16px !important; box-shadow: 0 1px 2px rgba(15,23,42,.04), 0 4px 12px rgba(15,23,42,.04) !important; animation: svRise .3s var(--sv-ease) backwards; }
+.sv-gift .tw-stat > div:first-child { font-size: 12px !important; letter-spacing: .04em !important; }
+.sv-gift .tw-stat > div:nth-child(2) { font-size: 28px !important; font-weight: 700 !important; letter-spacing: -.02em; color: var(--sv-accent); }
+
+.sv-gift .tw-tbl { padding: 0 !important; border: 1px solid var(--sv-line) !important; border-radius: 16px !important; box-shadow: 0 1px 2px rgba(15,23,42,.04), 0 4px 12px rgba(15,23,42,.04) !important; }
+.sv-gift .tw-tbl th { background: #F6F7F9; border-bottom: 1px solid var(--sv-line); padding: 12px 14px !important; }
+.sv-gift .tw-tbl td { padding: 12px 14px !important; overflow-wrap: anywhere; }
+.sv-gift .tw-tbl tbody tr:hover td { background: #FAFBFD; }
+.sv-gift .tw-empty { text-align: center; padding: 28px 16px !important; opacity: 1 !important; color: var(--text-dim); border-radius: 16px !important; }
+
+@media (max-width: 760px) {
+  .sv-gift .tw-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .sv-gift input[placeholder="Search"] { flex: 1 1 100% !important; }
+  .sv-gift .tw-tbl { overflow: visible !important; background: transparent !important; border: 0 !important; box-shadow: none !important; }
+  .sv-gift .tw-tbl table, .sv-gift .tw-tbl tbody, .sv-gift .tw-tbl tr, .sv-gift .tw-tbl td { display: block; width: 100%; }
+  .sv-gift .tw-tbl thead { display: none; }
+  .sv-gift .tw-tbl tr { background: var(--surface); border: 1px solid var(--sv-line); border-radius: 16px; padding: 8px 14px; margin-bottom: 10px; box-shadow: 0 1px 2px rgba(15,23,42,.04); }
+  .sv-gift .tw-tbl td { display: flex; justify-content: space-between; gap: 16px; padding: 6px 0 !important; border-top: 0 !important; text-align: right; }
+  .sv-gift .tw-tbl td::before { content: attr(data-label); flex-shrink: 0; font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--text-dim); text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sv-gift, .sv-gift .tw-stat { animation: none !important; }
+  .sv-gift .neu-btn { transition: none; }
+}

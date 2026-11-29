@@ -4,6 +4,7 @@ import { adm } from './db.js';
 import Modal from '../components/Modal.jsx';
 import { Badge, EmptyState, ErrorState, LoadingBtn, SkRows, useXaToast } from './Kit.jsx';
 import { ago, peso, when } from './xaFmt.js';
+import '../styles/booster-ui.css';
 
 const SIZE = 20;
 const PLATFORMS = ['Facebook', 'Instagram', 'TikTok', 'YouTube'];
@@ -158,16 +159,16 @@ export function Orders() {
     <>
       <div className="neu-card" style={{ padding: 12, marginBottom: 12 }}>
         <input className="xa-input" placeholder="Search order no, @user, email, link or service" aria-label="Search orders" value={q} onChange={(e) => setQ(e.target.value)} />
-        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 8 }}>
+        <div className="bst-frow" style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 8 }}>
           <select className="xa-input" style={{ width: 'auto', flex: '1 1 130px' }} value={platform} aria-label="Platform" onChange={(e) => { setPlatform(e.target.value); setPage(0); }}>
             <option value="">All platforms</option>
             {PLATFORMS.map((p) => <option key={p} value={p}>{p}</option>)}
           </select>
-          <input type="date" className="xa-input" style={{ width: 'auto', flex: '1 1 130px' }} value={from} aria-label="From date" onChange={(e) => { setFrom(e.target.value); setPage(0); }} />
-          <input type="date" className="xa-input" style={{ width: 'auto', flex: '1 1 130px' }} value={to} aria-label="To date" onChange={(e) => { setTo(e.target.value); setPage(0); }} />
+          <label className="bst-f"><span>From</span><input type="date" className="xa-input" value={from} aria-label="From date" onChange={(e) => { setFrom(e.target.value); setPage(0); }} /></label>
+          <label className="bst-f"><span>To</span><input type="date" className="xa-input" value={to} aria-label="To date" onChange={(e) => { setTo(e.target.value); setPage(0); }} /></label>
         </div>
       </div>
-      <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 12 }}>
+      <div className="bst-chips" style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 12 }}>
         <button type="button" data-xa-skip className={'neu-btn' + (status === '' ? ' neu-btn-primary' : '')} onClick={() => { setStatus(''); setPage(0); }}>All ({all})</button>
         {STATUSES.map((s) => (
           <button key={s} type="button" data-xa-skip className={'neu-btn' + (status === s ? ' neu-btn-primary' : '')} onClick={() => { setStatus(s); setPage(0); }}>{LABEL[s]} ({counts[s] || 0})</button>
@@ -333,7 +334,7 @@ export function Services() {
 
   return (
     <>
-      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 12 }}>
+      <div className="bst-bar" style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 12 }}>
         <input className="xa-input" style={{ flex: '1 1 160px', width: 'auto' }} placeholder="Search services" aria-label="Search services" value={q} onChange={(e) => { setQ(e.target.value); setLimit(30); }} />
         <select className="xa-input" style={{ width: 'auto', flex: '0 1 140px' }} value={plat} aria-label="Platform" onChange={(e) => { setPlat(e.target.value); setLimit(30); }}>
           <option value="">All platforms</option>
@@ -345,7 +346,7 @@ export function Services() {
       {!err && !rows && <div className="neu-card"><SkRows rows={5} cols={3} /></div>}
       {rows && shown.length === 0 && <EmptyState title="No services found" hint="Add one or change the filter." />}
       {shown.slice(0, limit).map((s) => (
-        <div key={s.id} className="neu-card" style={{ padding: 12, marginBottom: 10, opacity: s.is_active ? 1 : 0.6 }}>
+        <div key={s.id} className="neu-card bst-svc" style={{ padding: 12, marginBottom: 10, opacity: s.is_active ? 1 : 0.6 }}>
           <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
             <Badge>{s.platform}</Badge>
             <Badge>{s.category}</Badge>
@@ -355,7 +356,7 @@ export function Services() {
           </div>
           <div style={{ marginTop: 6, fontWeight: 800, fontSize: 14, wordBreak: 'break-word' }}>{s.name}</div>
           <div style={{ fontSize: 12.5, opacity: 0.75 }}>
-            {peso(s.price)} per {Number(s.per_qty).toLocaleString()} / min {Number(s.min_qty).toLocaleString()} / max {Number(s.max_qty).toLocaleString()}
+            <b className="bst-price">{peso(s.price)}</b> per {Number(s.per_qty).toLocaleString()} / min {Number(s.min_qty).toLocaleString()} / max {Number(s.max_qty).toLocaleString()}
           </div>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 10 }}>
             <button type="button" className="neu-btn" data-xa-skip disabled={busy === s.id} aria-label="Move up" onClick={() => move(s, -1)}><ArrowUp size={14} /></button>
@@ -389,12 +390,12 @@ export function Services() {
 export default function BoosterAdmin() {
   const [tab, setTab] = useState('orders');
   return (
-    <div style={{ padding: 16, maxWidth: 900, margin: '0 auto' }}>
+    <div className="bst" style={{ padding: 16, maxWidth: 900, margin: '0 auto' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 14 }}>
         <Zap size={20} />
         <h2 style={{ margin: 0, fontSize: 20, fontWeight: 800 }}>Social Booster</h2>
       </div>
-      <div style={{ display: 'flex', gap: 8, marginBottom: 14 }}>
+      <div className="bst-seg" style={{ display: 'flex', gap: 8, marginBottom: 14 }}>
         <button type="button" data-xa-skip className={'neu-btn' + (tab === 'orders' ? ' neu-btn-primary' : '')} onClick={() => setTab('orders')}>Orders</button>
         <button type="button" data-xa-skip className={'neu-btn' + (tab === 'services' ? ' neu-btn-primary' : '')} onClick={() => setTab('services')}>Services</button>
       </div>

@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { dateTime, peso } from '../lib/format.js';
 import { useToast } from '../components/Toast.jsx';
 import { card, muted, inp, sel, call, rpcDb, num, who, useLoad, Shell, Stat, Grid, Tbl } from '../tw/pages.jsx';
+import '../styles/gift-ui.css';
 
 const arr = (d) => (Array.isArray(d) ? d : []);
 const ls = (k) => { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } };
@@ -93,7 +94,7 @@ export function GiftLog() {
   const total = isOrders ? list.reduce((s, r) => s + num(r.total), 0) : null;
   const gc = src.cols.filter((c) => !/(photo|image|items|metadata|payload|socials)/.test(c)).slice(0, 7);
   return (
-    <Shell title="Gift purchases log" sub="Orders placed as gifts, with the message and recipient." onRefresh={() => { sc.reload(); src.reload(); pr.reload(); }} loading={sc.loading || src.loading || pr.loading} err={sc.err || src.err || pr.err}>
+    <div className="sv-gift"><Shell title="Gift purchases log" sub="Orders placed as gifts, with the message and recipient." onRefresh={() => { sc.reload(); src.reload(); pr.reload(); }} loading={sc.loading || src.loading || pr.loading} err={sc.err || src.err || pr.err}>
       <div style={{ ...card, display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center', fontSize: 13 }}>
         <TblPick src={{ ...src, ok: arr(sc.rows).filter((s) => s.t === 'orders' || /gift/i.test(s.t)) }} />
         <input style={{ ...inp, flex: 1, minWidth: 160 }} placeholder="Search" value={q} onChange={(e) => { setQ(e.target.value); setLimit(100); }} />
@@ -105,6 +106,6 @@ export function GiftLog() {
         ? <Tbl cols={[['Order', (r) => r.order_code || String(r.id).slice(0, 8)], ['Buyer', (r) => names[r.buyer_id] || r.email || String(r.buyer_id || '').slice(0, 8)], ['Recipient email', (r) => r.gift_recipient_email || '—'], ['Message', (r) => r.gift_message || '—'], ['Total', (r) => peso(r.total)], ['Status', (r) => r.status], ['Date', (r) => dateTime(r.created_at)]]} rows={list.slice(0, limit)} empty="No gift orders." />
         : <Tbl cols={gc.map((c) => [c, (r) => (r[c] == null ? '—' : String(typeof r[c] === 'object' ? JSON.stringify(r[c]) : r[c]).slice(0, 60))])} rows={list.slice(0, limit)} empty="No rows." />}
       {list.length > limit && <div style={{ textAlign: 'center', marginTop: 10 }}><button className="neu-btn" style={{ padding: '8px 16px' }} onClick={() => setLimit(limit + 100)}>Load more ({list.length - limit} left)</button></div>}
-    </Shell>
+    </Shell></div>
   );
 }

@@ -3,6 +3,7 @@ import { RefreshCw, Zap } from 'lucide-react';
 import { adm } from './db.js';
 import { EmptyState, ErrorState, SkRows } from './Kit.jsx';
 import { peso } from './xaFmt.js';
+import '../styles/booster-ui.css';
 import { Orders, Services, OrderCard, StatusDialog, HistoryDialog } from './BoosterAdmin.jsx';
 
 const PLATFORMS = ['Facebook', 'Instagram', 'TikTok', 'YouTube'];
@@ -11,7 +12,7 @@ const LABEL = { pending: 'Pending', starting: 'Starting', ongoing: 'Ongoing' };
 
 function Shell({ title, sub, children }) {
   return (
-    <div style={{ padding: 16, maxWidth: 900, margin: '0 auto' }}>
+    <div className="bst" style={{ padding: 16, maxWidth: 900, margin: '0 auto' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: sub ? 4 : 14 }}>
         <Zap size={20} />
         <h2 style={{ margin: 0, fontSize: 20, fontWeight: 800 }}>{title}</h2>
@@ -65,7 +66,7 @@ export function BoosterQueuePage() {
 
   return (
     <Shell title="Booster Queue" sub="Orders still to do, oldest first. Work from the top.">
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(140px,1fr))', gap: 10, marginBottom: 12 }}>
+      <div className="bst-stats" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(140px,1fr))', gap: 10, marginBottom: 12 }}>
         <div className="neu-card" style={{ padding: 12 }}>
           <div style={{ fontSize: 12, opacity: 0.65 }}>In queue</div>
           <div style={{ fontSize: 22, fontWeight: 800 }}>{totalN}</div>
@@ -80,7 +81,7 @@ export function BoosterQueuePage() {
         ))}
       </div>
 
-      <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 12 }}>
+      <div className="bst-chips" style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 12 }}>
         <button type="button" data-xa-skip className={'neu-btn' + (status === '' ? ' neu-btn-primary' : '')} onClick={() => setStatus('')}>All</button>
         {ACTIVE.map((k) => (
           <button key={k} type="button" data-xa-skip className={'neu-btn' + (status === k ? ' neu-btn-primary' : '')} onClick={() => setStatus(k)}>{LABEL[k]}</button>
