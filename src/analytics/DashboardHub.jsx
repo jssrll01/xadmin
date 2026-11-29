@@ -32,9 +32,9 @@ function Traffic({ days }) {
 
 /** XMARKET home: Overview (the original dashboard) plus one analytics tab per business area. */
 export default function DashboardHub() {
-  const [tab, setTab] = useState(() => { try { return localStorage.getItem('xadmin_hub_tab') || 'overview'; } catch (e) { return 'overview'; } });
+  const [tab, setTab] = useState('overview');
   const [days, setDays] = useState(30);
-  const pick = (k) => { setTab(k); try { localStorage.setItem('xadmin_hub_tab', k); } catch (e) { /* ignore */ } };
+  const pick = (k) => { setTab(k); };
   const tabs = [['overview', 'Overview', []], ...HUB];
   const cur = tabs.find((t) => t[0] === tab) || tabs[0];
   return (
