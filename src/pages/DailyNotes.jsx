@@ -6,6 +6,8 @@ import { getDb, supabase } from '../supabase.js';
 import Card from '../components/Card.jsx';
 import Btn from '../components/Btn.jsx';
 import { useToast } from '../components/Toast.jsx';
+import DnSheet from './DnSheet.jsx';
+import './dn.css';
 
 const PIN = getAdminPin();
 const actor = () => sessionStorage.getItem('xadmin_actor') || 'admin';
@@ -109,7 +111,7 @@ function Tasks() {
       </Card>
 
       {form && (
-        <Card style={{ marginBottom: 12 }}>
+        <DnSheet label="Task" onClose={() => setForm(null)}>
           <div style={lbl}>Task</div>
           <input className="neu-input" value={form.title} maxLength={200} onChange={(e) => setForm({ ...form, title: e.target.value })} style={{ marginBottom: 10 }} />
           <div style={lbl}>Description (optional)</div>
@@ -122,7 +124,7 @@ function Tasks() {
             <Btn variant="primary" onClick={save} disabled={busy}>{busy ? 'Saving…' : 'Save'}</Btn>
             <Btn onClick={() => setForm(null)}>Cancel</Btn>
           </div>
-        </Card>
+        </DnSheet>
       )}
 
       {!items.length && <Card><div className="muted">No tasks yet. Add your first daily task.</div></Card>}
@@ -175,8 +177,8 @@ function Notes() {
   };
   const cancel = () => { if (ed && (ed.title || ed.content) && !window.confirm('Discard unsaved changes?')) return; setEd(null); };
 
-  if (ed) return (
-    <Card>
+  const editor = ed && (
+    <DnSheet label="Note" onClose={cancel}>
       <div style={lbl}>Title</div>
       <input className="neu-input" value={ed.title} onChange={(e) => setEd({ ...ed, title: e.target.value })} style={{ marginBottom: 10 }} />
       <div style={lbl}>Note</div>
@@ -187,12 +189,13 @@ function Notes() {
         <Btn onClick={cancel}>Cancel</Btn>
         {ed.id && <Btn variant="danger" onClick={() => del(ed)}>Delete</Btn>}
       </div>
-    </Card>
+    </DnSheet>
   );
 
   return (
     <>
-      <div style={{ display: 'flex', gap: 8, marginBottom: 12 }}>
+      {editor}
+      <div className="dn-search" style={{ display: 'flex', gap: 8, marginBottom: 12 }}>
         <div style={{ position: 'relative', flex: 1 }}>
           <Search size={15} style={{ position: 'absolute', left: 12, top: 13, color: 'var(--text-dim)' }} />
           <input className="neu-input" placeholder="Search notes" value={q} onChange={(e) => setQ(e.target.value)} style={{ paddingLeft: 34 }} />
@@ -224,13 +227,16 @@ export default function DailyNotes() {
   const supabase = getDb(activeSystem);
   const [tab, setTab] = useState('tasks');
   return (
-    <>
+    <div className="dn">
       <div className="page-head"><div><h1>Daily Tasks &amp; Notes</h1><p>Checklist resets daily at 1:00 AM Manila time</p></div></div>
-      <div style={{ display: 'flex', gap: 8, marginBottom: 14 }}>
-        <button style={tabBtn(tab === 'tasks')} onClick={() => setTab('tasks')}><Check size={13} /> Daily Tasks</button>
-        <button style={tabBtn(tab === 'notes')} onClick={() => setTab('notes')}>Notes</button>
+      <div className="dn-bar">
+        <div className="dn-tabs" role="tablist" data-on={tab}>
+          <span className="dn-ind" aria-hidden="true" />
+          <button type="button" role="tab" aria-selected={tab === 'tasks'} className={tab === 'tasks' ? 'on' : ''} onClick={() => setTab('tasks')}><Check size={13} /> Daily Tasks</button>
+          <button type="button" role="tab" aria-selected={tab === 'notes'} className={tab === 'notes' ? 'on' : ''} onClick={() => setTab('notes')}>Notes</button>
+        </div>
       </div>
-      {tab === 'tasks' ? <Tasks /> : <Notes />}
-    </>
+      <div className="dn-body">{tab === 'tasks' ? <Tasks /> : <Notes />}</div>
+    </div>
   );
 }
