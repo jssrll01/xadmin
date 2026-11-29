@@ -13,6 +13,7 @@ import useAutoRefresh from '../lib/useAutoRefresh.js';
 import { getDb, supabase } from '../supabase.js';
 import { logAudit } from '../lib/api.js';
 import { Plus, Edit2, Trash2, Search, ChevronLeft, ChevronRight } from 'lucide-react';
+import './st.css';
 
 const BLANK = { name: '', description: '', logo_url: '', banner_url: '', location: '', contact_phone: '', contact_email: '', verified: false };
 const VBLANK = { code: '', title: '', discount_type: 'fixed', discount_value: '', min_spend: '', expires_at: '', active: true };
@@ -147,7 +148,7 @@ export default function Stores() {
   const pageRows = filtered.slice((curPage - 1) * PAGE_SIZE, curPage * PAGE_SIZE);
 
   return (
-    <>
+    <div className="st">
       <div className="page-head">
         <div><h1>Stores</h1><p>{rows.length} registered stores · {filtered.length} shown</p></div>
         <Btn variant="primary" onClick={openNew}><Plus size={16} /> New</Btn>
@@ -170,7 +171,7 @@ export default function Stores() {
             <div className="stat"><div><div className="stat-label">Followers</div><div className="stat-value"><AnimatedNumber value={rows.reduce((s, r) => s + (r.followers || 0), 0)} /></div></div></div>
           </div>
 
-          <Card style={{ marginBottom: 12 }}>
+          <div className="st-tools"><Card style={{ marginBottom: 12 }}>
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
               <label style={{ position: 'relative', flex: '1 1 220px' }}>
                 <Search size={15} style={{ position: 'absolute', left: 11, top: '50%', transform: 'translateY(-50%)', color: 'var(--text-dim)' }} />
@@ -189,7 +190,7 @@ export default function Stores() {
                 <option value="followers_desc">Most followers</option>
               </select>
             </div>
-          </Card>
+          </Card></div>
 
           <div className="table-wrap">
             <table className="neu-table">
@@ -281,6 +282,6 @@ export default function Stores() {
           </div>
         )}
       </Modal>
-    </>
+    </div>
   );
 }
