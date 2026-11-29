@@ -57,3 +57,7 @@
   .xs-search span, .xs-search .xa-kbd { display: none; }
   .xs-content { padding: 14px 12px 70px; }
 }
+
+/* ===== XS GHEAD ITALIC ===== */
+.xs-ghead { font-style: italic; font-weight: 800; }
+/* ===== END XS GHEAD ITALIC ===== */
