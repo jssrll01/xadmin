@@ -2,7 +2,6 @@ import { LayoutDashboard as XI_LayoutDashboard } from 'lucide-react';
 import React, { useEffect, useState } from 'react';
 import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { ChevronDown, ChevronLeft, ChevronRight, Search, LayoutDashboard, Home as HomeIcon, FolderOpen, Trash2, Settings as Cog, Database, Package, QrCode, Crown } from 'lucide-react';
-import { useYlTables } from '../yuelin/useYlTables.js';
 import { useAdminContext } from '../context/AdminContext';
 import { XMARKET_GROUPS, locate } from '../xa/shellNav.js';
 import { XENTRA_GROUPS } from '../xentra/nav.js';
@@ -15,7 +14,6 @@ export default function Sidebar() {
   const { activeSystem, setActiveSystem } = useAdminContext();
   const nav = useNavigate();
   const loc = useLocation();
-  const yl = useYlTables(activeSystem === 'YUELIN');
   const [collapsed, setCollapsed] = useState(() => read('xs_collapsed', false));
   const [shut, setShut] = useState(() => read('xs_shut', {}));
   const [mobile, setMobile] = useState(false);
@@ -31,10 +29,7 @@ export default function Sidebar() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [loc.pathname, activeSystem]);
 
-  const flat = activeSystem === 'YUELIN'
-    ? [['/', 'Dashboard', XI_LayoutDashboard], ['/yl-ops', 'Operations', Cog], ...yl.tables.map((t) => ['/yl/' + encodeURIComponent(t.name), t.label, Database])]
-    : null;
-  const groups = activeSystem === 'XENTRA' ? XENTRA_GROUPS : flat ? [{ id: 'all', label: '', items: flat }] : XMARKET_GROUPS;
+  const groups = activeSystem === 'XENTRA' ? XENTRA_GROUPS : XMARKET_GROUPS;
   const ql = q.trim().toLowerCase();
   const shown = groups.map((g) => ({ ...g, items: ql ? g.items.filter((i) => i[1].toLowerCase().includes(ql)) : g.items })).filter((g) => g.items.length);
 
