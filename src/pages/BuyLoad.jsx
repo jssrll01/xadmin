@@ -4,6 +4,7 @@ import { xmSupabase } from '../supabase.js';
 import Card from '../components/Card.jsx';
 import Btn from '../components/Btn.jsx';
 import { useToast } from '../components/Toast.jsx';
+import './bl.css';
 
 const PIN = getAdminPin();
 const actor = () => sessionStorage.getItem('xadmin_actor') || 'admin';
@@ -42,9 +43,9 @@ export default function BuyLoad() {
   const th = { textAlign: 'left', padding: '8px 10px', fontSize: 11, color: 'var(--text-dim)', whiteSpace: 'nowrap' };
   const td = { padding: '8px 10px', fontSize: 13, whiteSpace: 'nowrap' };
   return (
-    <>
+    <div className="bl">
       <div className="page-head"><div><h1>Buy Load</h1><p>Mobile load orders and their status</p></div></div>
-      <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginBottom: 12 }}>
+      <div className="bl-tools" style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginBottom: 12 }}>
         {['', ...STATUSES].map((s) => (
           <Btn key={s || 'all'} variant={status === s ? 'primary' : undefined} onClick={() => setStatus(s)}>{s ? s[0].toUpperCase() + s.slice(1) : 'All'}{d && s ? ' (' + (d.counts[s] || 0) + ')' : ''}</Btn>
         ))}
@@ -74,6 +75,6 @@ export default function BuyLoad() {
           </tbody>
         </table>
       </Card>
-    </>
+    </div>
   );
 }

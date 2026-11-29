@@ -1,0 +1,13 @@
+.bl{--e:cubic-bezier(.22,1,.36,1);--s:0 1px 2px rgba(17,24,39,.04),0 4px 16px rgba(17,24,39,.05);font-variant-numeric:tabular-nums;overflow-x:clip}
+.bl .page-head h1{font-size:24px;font-weight:700;letter-spacing:-.02em}
+.bl .bl-tools{gap:8px!important}
+.bl .bl-tools .neu-btn{min-height:44px;border-radius:12px;padding:0 14px}
+.bl .bl-tools .neu-input{min-height:44px;border-radius:12px;font-size:16px;flex:1 1 200px}
+.bl .neu-card{border-radius:18px;border:1px solid #E8EAEE;box-shadow:var(--s)}
+.bl td .neu-input{min-height:44px;border-radius:12px;font-size:16px}
+.bl tbody tr{animation:blIn 300ms var(--e) backwards}
+.bl :focus-visible{outline:2px solid #4F46E5;outline-offset:2px}
+.bl button{transition:transform 150ms var(--e)}
+.bl button:active{transform:scale(.97)}
+@keyframes blIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.bl *{animation:none!important;transition:none!important}}

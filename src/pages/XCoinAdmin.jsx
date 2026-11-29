@@ -4,6 +4,7 @@ import { xmSupabase } from '../supabase.js';
 import Card from '../components/Card.jsx';
 import Btn from '../components/Btn.jsx';
 import { useToast } from '../components/Toast.jsx';
+import './xc.css';
 
 const PIN = getAdminPin();
 const actor = () => sessionStorage.getItem('xadmin_actor') || 'admin';
@@ -74,7 +75,7 @@ export default function XCoinAdmin() {
   const td = { padding: '7px 10px', fontSize: 12, whiteSpace: 'nowrap' };
 
   return (
-    <>
+    <div className="xc">
       <div className="page-head"><div><h1>XCOIN</h1><p>Market controls, analytics and audited adjustments</p></div></div>
 
       <Card style={{ marginBottom: 14 }}>
@@ -148,6 +149,6 @@ export default function XCoinAdmin() {
           </table>
         </Card>
       ))}
-    </>
+    </div>
   );
 }

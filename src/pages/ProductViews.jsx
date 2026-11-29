@@ -2,6 +2,7 @@ import { getAdminPin } from '../lib/pin.js';
 import React, { useCallback, useEffect, useState } from 'react';
 import { supabase } from '../supabase.js';
 import { dateTime } from '../lib/format.js';
+import './pv.css';
 
 const call = async (fn, args = {}) => {
   const { data, error } = await supabase.rpc(fn, { p_code: getAdminPin(), ...args });
@@ -35,7 +36,7 @@ export default function ProductViews() {
   };
 
   return (
-    <div style={{ padding: 16 }}>
+    <div className="pv" style={{ padding: 16 }}>
       <h2 style={{ fontSize: 22, fontWeight: 800, margin: '0 0 4px' }}>Product Views</h2>
       <div style={{ fontSize: 12, opacity: .6, marginBottom: 12 }}>Counts come from each user's last 50 viewed products.</div>
       <div style={{ ...card, display: 'flex', gap: 8, flexWrap: 'wrap' }}>

@@ -1,0 +1,10 @@
+.pv{--e:cubic-bezier(.22,1,.36,1);--s:0 1px 2px rgba(17,24,39,.04),0 4px 16px rgba(17,24,39,.05);font-variant-numeric:tabular-nums;overflow-x:clip}
+.pv h2{font-size:24px!important;font-weight:700!important;letter-spacing:-.02em}
+.pv input{min-height:44px;border-radius:12px!important;border:1px solid #E8EAEE;font-size:16px;padding:0 12px!important}
+.pv input:focus{outline:2px solid #4F46E5;outline-offset:1px}
+.pv .neu-btn{min-height:44px;border-radius:12px}
+.pv>div[style*="border"]{border-radius:18px!important;box-shadow:var(--s)!important;animation:pvIn 300ms var(--e) backwards}
+.pv button{transition:transform 150ms var(--e)}
+.pv button:active{transform:scale(.97)}
+@keyframes pvIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.pv *{animation:none!important;transition:none!important}}

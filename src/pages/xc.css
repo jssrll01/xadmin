@@ -1,0 +1,13 @@
+.xc{--e:cubic-bezier(.22,1,.36,1);--s:0 1px 2px rgba(17,24,39,.04),0 4px 16px rgba(17,24,39,.05);font-variant-numeric:tabular-nums;overflow-x:clip}
+.xc .page-head h1{font-size:24px;font-weight:700;letter-spacing:-.02em}
+.xc .neu-card{border-radius:18px;border:1px solid #E8EAEE;box-shadow:var(--s);animation:xcIn 300ms var(--e) backwards}
+.xc>div[style*="auto-fill"]{grid-template-columns:repeat(2,1fr)!important;gap:8px!important}
+.xc>div[style*="auto-fill"] .neu-card{border-radius:16px;padding:12px 14px!important}
+.xc .neu-btn{min-height:44px;border-radius:12px}
+.xc .neu-input{min-height:44px;border-radius:12px;font-size:16px}
+.xc .neu-input:focus{outline:2px solid #4F46E5;outline-offset:1px}
+.xc :focus-visible{outline:2px solid #4F46E5;outline-offset:2px}
+.xc button{transition:transform 150ms var(--e)}
+.xc button:active{transform:scale(.97)}
+@keyframes xcIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.xc *{animation:none!important;transition:none!important}}
