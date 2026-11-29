@@ -31,7 +31,7 @@ export default function ManageData() {
   return (
     <>
       <button type="button" data-xa-skip aria-label="Manage this page's data" onClick={() => setOpen(true)}
-        style={{ position: 'fixed', right: 16, bottom: 72, zIndex: 900, height: 46, padding: '0 16px', borderRadius: 23, background: 'var(--primary)', color: '#fff', fontWeight: 800, fontSize: 13, display: 'flex', alignItems: 'center', gap: 8, boxShadow: 'var(--shadow-lg)' }}>
+        style={{ position: 'fixed', right: 16, bottom: 'calc(var(--tabbar-h, 0px) + 12px + env(safe-area-inset-bottom, 0px))', zIndex: 900, height: 46, padding: '0 16px', borderRadius: 23, background: 'var(--primary)', color: '#fff', fontWeight: 800, fontSize: 13, display: 'flex', alignItems: 'center', gap: 8, boxShadow: 'var(--shadow-lg)' }}>
         <Database size={17} /> Data
       </button>
       {open && createPortal(
