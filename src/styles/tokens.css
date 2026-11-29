@@ -115,3 +115,8 @@ body { font-family: var(--font); color: var(--text); -webkit-font-smoothing: ant
   .xa-empty { margin: 4px 0; }
   .xa-toast button { min-width: var(--tap); min-height: var(--tap); }
 }
+
+/* xb-lift2: AdminCrud floating Data button clears the mobile tab bar */
+@media (max-width: 900px) {
+  [style*="right: 14px"][style*="bottom: 14px"] { bottom: calc(var(--tabbar-h) + 12px + env(safe-area-inset-bottom, 0px)) !important; }
+}
