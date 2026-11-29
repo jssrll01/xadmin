@@ -27,7 +27,7 @@ function Item({ head, sub, children, busy, onApprove, onReject, needNote, locked
   const { show } = useToast();
   const [note, setNote] = useState('');
   return (
-    <div style={card}>
+    <div className="tw-item" style={card}>
       <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'baseline' }}>{head}</div>
       {sub && <div style={{ ...muted, marginTop: 2 }}>{sub}</div>}
       {children}
@@ -40,14 +40,14 @@ function Item({ head, sub, children, busy, onApprove, onReject, needNote, locked
     </div>
   );
 }
-const Empty = ({ loading, text = 'Queue is empty.' }) => (loading ? null : <div style={{ ...card, opacity: .7 }}>{text}</div>);
+const Empty = ({ loading, text = 'Queue is empty.' }) => (loading ? null : <div className="tw-empty" style={{ ...card, opacity: .7 }}>{text}</div>);
 const CAP = (n) => (n >= 5000 ? <div style={{ ...card, color: '#DC2626', fontSize: 13 }}>Capped at 5000 rows. Older items may be missing.</div> : null);
 
 function Tabs({ view, setView, labels }) {
   return (
-    <div style={{ display: 'flex', gap: 8, marginBottom: 12, flexWrap: 'wrap' }}>
+    <div className="tw-chips" style={{ display: 'flex', gap: 8, marginBottom: 12, flexWrap: 'wrap' }}>
       {labels.map(([k, t]) => (
-        <button key={k} className="neu-btn" onClick={() => setView(k)} style={{ padding: '6px 14px', fontSize: 12, fontWeight: view === k ? 800 : 500, opacity: view === k ? 1 : 0.7 }}>{t}</button>
+        <button key={k} className={'neu-btn tw-chip' + (view === k ? ' on' : '')} onClick={() => setView(k)} style={{ padding: '6px 14px', fontSize: 12, fontWeight: view === k ? 800 : 500, opacity: view === k ? 1 : 0.7 }}>{t}</button>
       ))}
     </div>
   );

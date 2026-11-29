@@ -4,6 +4,8 @@ import { supabase } from '../supabase.js';
 import { getAdminPin } from '../lib/pin.js';
 import { peso, dateTime } from '../lib/format.js';
 import { useToast } from '../components/Toast.jsx';
+import { useLocation } from 'react-router-dom';
+import '../styles/tw-ui.css';
 
 const card = { background: 'var(--surface)', borderRadius: 16, padding: 14, marginBottom: 12, boxShadow: 'none', border: '1px solid var(--border)' };
 const th = { textAlign: 'left', padding: '8px 10px', fontSize: 11, textTransform: 'uppercase', letterSpacing: .5, color: 'var(--text-dim)', whiteSpace: 'nowrap' };
@@ -42,11 +44,12 @@ function useLoad(fn, deps = []) {
 }
 
 function Shell({ title, sub, onRefresh, loading, err, children }) {
+  const loc = useLocation();
   return (
-    <div style={{ padding: 16 }}>
+    <div className={loc.pathname.indexOf('/tw/') === 0 ? 'tw-ui' : undefined} style={{ padding: 16 }}>
       <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
         <h2 style={{ fontSize: 22, fontWeight: 800, margin: 0, flex: 1 }}>{title}</h2>
-        {onRefresh && <button className="neu-btn" onClick={onRefresh} disabled={loading} style={{ padding: '6px 12px', fontSize: 12 }}>{loading ? 'Loading…' : 'Refresh'}</button>}
+        {onRefresh && <button className="neu-btn tw-refresh" onClick={onRefresh} disabled={loading} style={{ padding: '6px 12px', fontSize: 12 }}>{loading ? 'Loading…' : 'Refresh'}</button>}
       </div>
       <p style={{ ...muted, margin: '2px 0 14px' }}>{sub}</p>
       {err && <div style={{ ...card, color: '#DC2626', fontSize: 13 }}>Error: {err}</div>}
@@ -56,21 +59,21 @@ function Shell({ title, sub, onRefresh, loading, err, children }) {
 }
 function Stat({ label, value, sub }) {
   return (
-    <div style={{ ...card, marginBottom: 0 }}>
+    <div className="tw-stat" style={{ ...card, marginBottom: 0 }}>
       <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-dim)', textTransform: 'uppercase', letterSpacing: .5 }}>{label}</div>
       <div style={{ fontSize: 22, fontWeight: 800, marginTop: 4, wordBreak: 'break-word' }}>{value}</div>
       {sub && <div style={{ ...muted, marginTop: 2 }}>{sub}</div>}
     </div>
   );
 }
-const Grid = ({ children }) => <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(170px,1fr))', gap: 12, marginBottom: 12 }}>{children}</div>;
+const Grid = ({ children }) => <div className="tw-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(170px,1fr))', gap: 12, marginBottom: 12 }}>{children}</div>;
 function Tbl({ cols, rows, empty = 'Nothing here.' }) {
-  if (!rows || !rows.length) return <div style={{ ...card, opacity: .7 }}>{empty}</div>;
+  if (!rows || !rows.length) return <div className="tw-empty" style={{ ...card, opacity: .7 }}>{empty}</div>;
   return (
-    <div style={{ ...card, overflowX: 'auto', padding: 4 }}>
+    <div className="tw-tbl" style={{ ...card, overflowX: 'auto', padding: 4 }}>
       <table style={{ width: '100%', borderCollapse: 'collapse' }}>
         <thead><tr>{cols.map((c) => <th key={c[0]} style={th}>{c[0]}</th>)}</tr></thead>
-        <tbody>{rows.map((r, i) => <tr key={r.id || r.key || i}>{cols.map((c) => <td key={c[0]} style={td}>{c[1](r, i)}</td>)}</tr>)}</tbody>
+        <tbody>{rows.map((r, i) => <tr key={r.id || r.key || i}>{cols.map((c) => <td key={c[0]} data-label={c[0]} style={td}>{c[1](r, i)}</td>)}</tr>)}</tbody>
       </table>
     </div>
   );
