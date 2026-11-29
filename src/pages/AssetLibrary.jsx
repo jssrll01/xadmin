@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { card, muted, inp, sel, num, useLoad, Shell, Stat, Grid } from '../tw/pages.jsx';
 import { useToast } from '../components/Toast.jsx';
+import '../styles/asset-ui.css';
 
 const CLOUD = 'bvw3okdf';
 const RX = new RegExp('https://res\\.cloudinary\\.com/' + CLOUD + '/[^\\s"\'<>)\\\\]+', 'g');
@@ -57,7 +58,7 @@ export default function AssetLibrary() {
         <Stat label="Broken (seen)" value={Object.keys(bad).length} sub="found while scrolling" />
       </Grid>
       {report.some((r) => r.ok && r.rows >= 5000) && <div style={{ ...card, color: '#DC2626', fontSize: 13 }}>A table hit the 5000 row cap. Some images may be missing.</div>}
-      <div style={{ ...card, display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center', fontSize: 13 }}>
+      <div className="tw-item al-bar" style={{ ...card, display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center', fontSize: 13 }}>
         <input style={{ ...inp, flex: 1, minWidth: 160 }} placeholder="Search URL or source" value={q} onChange={(e) => { setQ(e.target.value); setLimit(60); }} />
         <select style={inp} value={src} onChange={(e) => { setSrc(e.target.value); setLimit(60); }}><option value="all">All sources</option>{sources.map((s) => <option key={s} value={s}>{s}</option>)}</select>
         <select style={inp} value={only} onChange={(e) => setOnly(e.target.value)}><option value="all">All</option><option value="broken">Broken only</option><option value="ok">Not broken</option></select>
@@ -69,9 +70,9 @@ export default function AssetLibrary() {
         {failed.length > 0 && <span style={muted}>Skipped (missing or not readable): {failed.map((f) => f.t).join(', ')}</span>}
       </div>
       {list.length === 0 && !loading && <div style={{ ...card, opacity: .7 }}>No images match.</div>}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(150px,1fr))', gap: 10 }}>
+      <div className="al-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(150px,1fr))', gap: 10 }}>
         {list.slice(0, limit).map((i) => (
-          <div key={i.url} style={{ ...card, marginBottom: 0, padding: 8 }}>
+          <div key={i.url} className="al-card" style={{ ...card, marginBottom: 0, padding: 8 }}>
             <a href={i.url} target="_blank" rel="noreferrer" style={{ display: 'block', aspectRatio: '1', background: 'rgba(0,0,0,.05)', borderRadius: 8, overflow: 'hidden' }}>
               {isImg(i.url) && !bad[i.url] ? <img src={thumb(i.url)} alt="" loading="lazy" onError={() => setBad((b) => ({ ...b, [i.url]: true }))} style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : <div style={{ padding: 8, fontSize: 11, color: bad[i.url] ? '#DC2626' : 'var(--text-dim)' }}>{bad[i.url] ? 'BROKEN LINK' : 'not an image'}</div>}
             </a>
