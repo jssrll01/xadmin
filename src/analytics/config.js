@@ -32,9 +32,6 @@ export const P = {
   wallet: { id: 'wallet', title: 'Wallet analytics', table: 'xwallet_txns', chartTitle: 'Wallet activity over time',
     series: [{ id: 'n', label: 'Transactions', mode: 'count', fmt: 'num' }, { id: 'amt', label: 'Volume', mode: 'sum', field: 'amount', fmt: 'peso', needs: 'amount' }],
     breakdown: { field: 'type', label: 'Transactions by type' } },
-  returns: { id: 'returns', title: 'Returns analytics', table: 'return_requests', chartTitle: 'Return requests over time',
-    series: [{ id: 'n', label: 'Return requests', mode: 'count', fmt: 'num' }], extras: [{ label: 'Open requests', fmt: 'num', fn: needs('status', (r) => count(r, isOpen)) }],
-    breakdown: { field: 'status', label: 'Returns by status' }, top: { group: 'reason', label: 'Most common reasons' } },
   reports: { id: 'reports', title: 'Customer support analytics', table: 'report_tickets', chartTitle: 'Support tickets over time',
     series: [{ id: 'n', label: 'Tickets', mode: 'count', fmt: 'num' }], extras: [{ label: 'Open tickets', fmt: 'num', fn: needs('status', (r) => count(r, isOpen)) }],
     breakdown: { field: 'status', label: 'Tickets by status' }, top: { group: 'category', label: 'Tickets by category' } },
@@ -46,7 +43,6 @@ export const P = {
   promos: { id: 'promos', title: 'Promo analytics', table: 'promo_codes', chartTitle: 'Promo codes created over time',
     series: [{ id: 'n', label: 'Codes created', mode: 'count', fmt: 'num' }], extras: [{ label: 'Total redemptions', fmt: 'num', fn: needs('used_count', (r) => sumOf(r, 'used_count')) }],
     breakdown: { field: 'discount_type', label: 'Codes by discount type' }, top: { group: 'code', value: 'used_count', label: 'Most used codes' } },
-  bundles: { id: 'bundles', title: 'Bundle analytics', table: 'bundles', chartTitle: 'Bundles created over time', series: [{ id: 'n', label: 'Bundles created', mode: 'count', fmt: 'num' }], extras: [{ label: 'Total bundles', fmt: 'num', fn: (r) => r.length }] },
   xcards: { id: 'xcards', title: 'Xcard analytics', table: 'xcards', chartTitle: 'Xcards issued over time', series: [{ id: 'n', label: 'Xcards issued', mode: 'count', fmt: 'num' }], extras: [{ label: 'Total Xcards', fmt: 'num', fn: (r) => r.length }], breakdown: { field: 'status', label: 'Xcards by status' } },
   shops: { id: 'shops', title: 'Shop analytics', table: 'shops', chartTitle: 'Shops added over time', series: [{ id: 'n', label: 'Shops added', mode: 'count', fmt: 'num' }], extras: [{ label: 'Total shops', fmt: 'num', fn: (r) => r.length }] },
   notifications: { id: 'notifications', title: 'Notification analytics', table: 'notifications', chartTitle: 'Notifications over time', series: [{ id: 'n', label: 'Notifications', mode: 'count', fmt: 'num' }], breakdown: { field: 'type', label: 'By type' } },
@@ -55,16 +51,16 @@ export const P = {
 
 // Which panels appear above each XMARKET tab.
 export const ROUTE_PANELS = {
-  '/orders': ['orders'], '/users': ['users'], '/products': ['products'], '/topups': ['topups'], '/wallet': ['wallet'], '/returns': ['returns'],
-  '/reports': ['reports'], '/reviews': ['reviews'], '/quotations': ['quotes'], '/promos': ['promos'], '/bundles': ['bundles'], '/xcards': ['xcards'],
+  '/orders': ['orders'], '/users': ['users'], '/products': ['products'], '/topups': ['topups'], '/wallet': ['wallet'],
+  '/reports': ['reports'], '/reviews': ['reviews'], '/quotations': ['quotes'], '/promos': ['promos'], '/xcards': ['xcards'],
   '/shops': ['shops'], '/notifications': ['notifications'], '/audit': ['audit'],
 };
 
 // Dashboard category tabs.
 export const HUB = [
-  ['sales', 'Sales', ['orders']], ['orders', 'Orders', ['orders', 'returns']], ['products', 'Products', ['products', 'reviews']],
+  ['sales', 'Sales', ['orders']], ['orders', 'Orders', ['orders']], ['products', 'Products', ['products', 'reviews']],
   ['financial', 'Financial', ['topups', 'wallet', 'quotes']], ['customers', 'Customers', ['users', 'xcards']],
-  ['marketing', 'Marketing', ['promos', 'bundles', 'notifications']], ['support', 'Support', ['reports', 'returns', 'reviews']],
+  ['marketing', 'Marketing', ['promos', 'notifications']], ['support', 'Support', ['reports', 'reviews']],
   ['loyalty', 'Loyalty', ['xcards', 'wallet']], ['traffic', 'Traffic', []],
 ];
 
