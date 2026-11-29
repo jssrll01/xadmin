@@ -99,3 +99,19 @@ body { font-family: var(--font); color: var(--text); -webkit-font-smoothing: ant
   .ui-ov { align-items: flex-end; padding: 0; }
   .ui-modal, .ui-modal.wide { max-width: none; max-height: 92vh; border-radius: 18px 18px 0 0; padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
 }
+
+/* xb-states: empty, loading, badges, dialogs */
+.xa-empty { padding: 40px 16px; border: 1px dashed var(--border-strong); border-radius: var(--radius-lg); background: var(--surface-2); margin: 8px; }
+.xa-empty b { font-size: var(--fs-lg); }
+.xa-badge { border-radius: 999px; font-weight: 700; letter-spacing: .2px; }
+.xa-sk { border-radius: 8px; }
+.xa-dialog { border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); }
+.xa-toast { border-radius: 12px; box-shadow: var(--shadow-lg); }
+
+@media (max-width: 768px) {
+  .xa-dialog { max-width: calc(100vw - 24px); }
+  .xa-dialog .row { flex-direction: column-reverse; }
+  .xa-dialog .row > * { width: 100%; min-height: var(--tap); }
+  .xa-empty { margin: 4px 0; }
+  .xa-toast button { min-width: var(--tap); min-height: var(--tap); }
+}
