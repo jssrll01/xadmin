@@ -1,4 +1,4 @@
-.dh{--dh-sticky-top:var(--xs-top,0px)}
+.dh{--dh-sticky-top:calc(var(--xs-top,0px) + env(safe-area-inset-top,0px))}
 .dh .st-sentinel{height:1px;margin-bottom:-1px;pointer-events:none}
 .dh .st-bar{position:sticky;top:var(--dh-sticky-top);z-index:5;padding:6px 0;margin-bottom:10px;background:rgba(246,247,249,.84);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:box-shadow 250ms var(--dh-ease)}
 .dh .st-bar.stuck{box-shadow:0 8px 16px -10px rgba(16,24,40,.22)}
