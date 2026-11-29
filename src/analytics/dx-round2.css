@@ -29,3 +29,6 @@
 
 /* dx-nocheck: no checkmark on the selected dashboard tab */
 .dh .st-tabs button::before,.dh .st-tabs button::after,.dh .st-tabs button.on::before,.dh .st-tabs button.on::after,.dh .st-tabs button[aria-selected="true"]::before,.dh .st-tabs button[aria-selected="true"]::after{content:none!important;display:none!important;background-image:none!important}
+
+/* dx-noicon: dashboard tabs show text only */
+.dh .st-tabs button svg,.dh .st-tabs button img,.dh .st-tabs button i{display:none!important}
