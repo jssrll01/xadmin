@@ -10,6 +10,7 @@ import StatCard from '../xa/ui/StatCard.jsx';
 import Tabs from '../xa/ui/Tabs.jsx';
 import Timeline from '../xa/ui/Timeline.jsx';
 import Panel from '../analytics/Panel.jsx';
+import Sheet from '../analytics/Sheet.jsx';
 import { P } from '../analytics/config.js';
 import { Badge as XBadge, EmptyState } from '../xa/Kit.jsx';
 
@@ -87,6 +88,9 @@ export default function DashboardMain() {
   const [failed, setFailed] = useState(false);
   const [at, setAt] = useState(null);
   const [spin, setSpin] = useState(false);
+  const [sheet, setSheet] = useState(null);
+  const closeSheet = useCallback(() => setSheet(null), []);
+  const openSheet = (kind, item) => setSheet({ kind, item });
 
   const load = useCallback(async () => {
     try {
@@ -169,6 +173,27 @@ export default function DashboardMain() {
   return (
     <>
       <style>{CSS}</style>
+
+      <Sheet open={!!sheet} onClose={closeSheet} title={sheet ? (sheet.kind === 'topup' ? 'Top-up request' : 'Report details') : ''}>
+        {sheet && sheet.kind === 'topup' && (
+          <>
+            <div className="sh-row"><span>Amount</span><b>{peso(sheet.item.amount || 0)}</b></div>
+            <div className="sh-row"><span>Status</span><Badge s={sheet.item.status} /></div>
+            <div className="sh-row"><span>Requested</span><b>{when(sheet.item.created_at)}</b></div>
+            <div className="sh-row"><span>Reference</span><b>#{short(sheet.item.id)}</b></div>
+            <Link to="/topups" className="sh-cta">Open top-ups</Link>
+          </>
+        )}
+        {sheet && sheet.kind === 'report' && (
+          <>
+            <div className="sh-row"><span>Category</span><b style={{ textTransform: 'capitalize' }}>{sheet.item.category || 'report'}</b></div>
+            <div className="sh-row"><span>Status</span><Badge s={sheet.item.status || 'submitted'} /></div>
+            <div className="sh-row"><span>Reported</span><b>{when(sheet.item.created_at)}</b></div>
+            <div className="sh-note">{sheet.item.concern}</div>
+            <Link to="/reports" className="sh-cta">Open reports</Link>
+          </>
+        )}
+      </Sheet>
 
       <div className="neu-card" style={{ marginBottom: 14, padding: 12 }}>
         <div className="dx-status">
@@ -271,7 +296,7 @@ export default function DashboardMain() {
           <div className="dx-sub" style={{ fontWeight: 800 }}>PENDING TOP-UPS ({pendingTopups.length})</div>
           {!pendingTopups.length && <div className="dx-sub" style={{ padding: '8px 0' }}>All clear</div>}
           {pendingTopups.slice(0, 4).map((t) => (
-            <div className="dx-row" key={t.id}>
+            <div className="dx-row dx-tap" key={t.id} role="button" tabIndex={0} onClick={() => openSheet('topup', t)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openSheet('topup', t); } }}>
               <div><b>{peso(t.amount || 0)}</b><div className="dx-sub">{when(t.created_at)}</div></div>
               <Badge s={t.status} />
             </div>
@@ -279,7 +304,7 @@ export default function DashboardMain() {
           <div className="dx-sub" style={{ fontWeight: 800, margin: '14px 0 2px' }}>OPEN REPORTS ({openReports.length})</div>
           {!openReports.length && <div className="dx-sub" style={{ padding: '8px 0' }}>All clear</div>}
           {openReports.slice(0, 4).map((r) => (
-            <div className="dx-row" key={r.id}>
+            <div className="dx-row dx-tap" key={r.id} role="button" tabIndex={0} onClick={() => openSheet('report', r)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openSheet('report', r); } }}>
               <div style={{ minWidth: 0 }}>
                 <b style={{ textTransform: 'capitalize' }}>{r.category || 'report'}</b>
                 <div className="dx-sub" style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: 220 }}>{r.concern}</div>
