@@ -46,7 +46,7 @@ function useLoad(fn, deps = []) {
 function Shell({ title, sub, onRefresh, loading, err, children }) {
   const loc = useLocation();
   return (
-    <div className={loc.pathname.indexOf('/tw/') === 0 ? 'tw-ui' : undefined} style={{ padding: 16 }}>
+    <div className={/^\/(tw|pa)\//.test(loc.pathname) ? 'tw-ui' : undefined} style={{ padding: 16 }}>
       <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
         <h2 style={{ fontSize: 22, fontWeight: 800, margin: 0, flex: 1 }}>{title}</h2>
         {onRefresh && <button className="neu-btn tw-refresh" onClick={onRefresh} disabled={loading} style={{ padding: '6px 12px', fontSize: 12 }}>{loading ? 'Loading…' : 'Refresh'}</button>}

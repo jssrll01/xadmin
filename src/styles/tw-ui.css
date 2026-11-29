@@ -33,3 +33,6 @@
 }
 @keyframes twin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.tw-ui *{animation:none!important;transition:none!important}}
+.tw-ui input[type=number]{min-height:44px;border-radius:12px!important;border:1px solid var(--line)!important;background:#fff!important}
+.tw-ui label{display:inline-flex;align-items:center;gap:6px}
+.tw-ui .tw-item{margin-bottom:12px}

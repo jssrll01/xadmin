@@ -42,7 +42,7 @@ const Pick = ({ p, label }) => (
   <label style={{ fontSize: 12 }}>{label}: <select style={inp} value={p.v} onChange={(e) => p.set(e.target.value)}><option value="">none</option>{p.cols.map((c) => <option key={c} value={c}>{c}</option>)}</select></label>
 );
 const Bar0 = ({ src, children }) => (
-  <div style={{ ...card, display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center', fontSize: 13 }}>
+  <div className="tw-item" style={{ ...card, display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center', fontSize: 13 }}>
     <label style={{ fontSize: 12 }}>Table: <select style={inp} value={src.t} onChange={(e) => src.setT(e.target.value)}>{src.list.map((s) => <option key={s.t} value={s.t}>{s.t}</option>)}</select></label>
     {children}
     <span style={muted}>{src.rows.length} rows read{src.rows.length >= 5000 ? ' (capped at 5000, newest first, so older rows are missing)' : ''}</span>
@@ -50,7 +50,7 @@ const Bar0 = ({ src, children }) => (
 );
 const NoTable = ({ what }) => <div style={{ ...card, color: '#DC2626', fontSize: 13 }}>No table found for {what}. If this says the function does not exist, run the SQL first. Otherwise pick a table from the dropdown (tables whose names contain airdrop, playtime, pt_, point, bet or game are listed).</div>;
 const chart = (data, keys, colors) => (
-  <div style={{ ...card, height: 260 }}>
+  <div className="tw-item" style={{ ...card, height: 260 }}>
     <ResponsiveContainer><BarChart data={data}><CartesianGrid strokeDasharray="3 3" stroke="rgba(0,0,0,.08)" /><XAxis dataKey="k" tick={{ fontSize: 11 }} /><YAxis tick={{ fontSize: 11 }} width={50} /><Tooltip /><Legend />
       {keys.map((k, i) => <Bar key={k} dataKey={k} fill={colors[i]} />)}</BarChart></ResponsiveContainer>
   </div>
@@ -94,7 +94,7 @@ export function TierEditor() {
     <Shell title="Per-tier draw minutes" sub="Edit how many minutes each tier’s draw runs." onRefresh={() => { sc.reload(); src.reload(); }} loading={sc.loading || src.loading} err={sc.err || src.err}>
       {!sc.loading && !sc.err && !src.t && <NoTable what="a tier table with a draw_minutes column" />}
       {src.t && <>
-        <div style={{ ...card, fontSize: 13 }}>Saves through the guarded tier-save function. Minutes must be 10 to 1440.</div>
+        <div className="tw-item" style={{ ...card, fontSize: 13 }}>Saves through the guarded tier-save function. Minutes must be 10 to 1440.</div>
         <Tbl cols={[...shown.map((c) => [c, (r) => String(r[c] ?? '—')]), ['Current', (r) => <b>{r.draw_minutes}</b>], ['New minutes', (r) => <input type="number" min="1" max="1440" style={{ ...inp, width: 90 }} value={ed[r[pk]] ?? ''} onChange={(e) => setEd({ ...ed, [r[pk]]: e.target.value })} />], ['', (r) => <button className="neu-btn" disabled={ed[r[pk]] === undefined || ed[r[pk]] === ''} onClick={() => save(r)} style={{ padding: '4px 12px', fontSize: 12 }}>Save</button>]]} rows={src.rows} empty="No tiers." />
       </>}
     </Shell>
@@ -140,7 +140,7 @@ export function CronHealth() {
   return (
     <Shell title="Cron health" sub="All pg_cron jobs with run counts from the last 3 days." onRefresh={reload} loading={loading} err={err}>
       {d.available === false && <div style={{ ...card, color: '#DC2626', fontSize: 13 }}>Cron data unavailable: {d.error}</div>}
-      <div style={{ ...card, fontSize: 13 }}>Filter (regex on name or command, empty shows all): <input style={inp} value={f} onChange={(e) => setF(e.target.value)} /></div>
+      <div className="tw-item" style={{ ...card, fontSize: 13 }}>Filter (regex on name or command, empty shows all): <input style={inp} value={f} onChange={(e) => setF(e.target.value)} /></div>
       {d.available && <>
         <Grid><Stat label="Jobs shown" value={jobs.length} /><Stat label="Need attention" value={bad.length} /><Stat label="Failed runs (3d)" value={jobs.reduce((s, j) => s + (j.fails_3d || 0), 0)} /></Grid>
         <div style={muted}>Failing = the last run failed. Stale = no run inside the job's own window (hourly or faster: a couple of hours, daily: 26h, weekly: 8 days, monthly: 33 days). Paused and new jobs are not flagged.</div>
@@ -192,7 +192,7 @@ export function PointsEconomy() {
   const k = (x) => String(x.day).slice(5);
   return (
     <Shell title="Points economy health" sub="Play Time points, loyalty points and Airdrop bets per day (Manila time)." onRefresh={reload} loading={loading} err={err}>
-      <div style={{ ...card, fontSize: 13 }}>Range: <select style={inp} value={days} onChange={(e) => setDays(Number(e.target.value))}>{[7, 30, 90].map((n) => <option key={n} value={n}>{n} days</option>)}</select></div>
+      <div className="tw-item" style={{ ...card, fontSize: 13 }}>Range: <select style={inp} value={days} onChange={(e) => setDays(Number(e.target.value))}>{[7, 30, 90].map((n) => <option key={n} value={n}>{n} days</option>)}</select></div>
       {d.daily && <>
         <Grid>
           <Stat label="Play Time earned" value={n2(t.pt_earned)} />
