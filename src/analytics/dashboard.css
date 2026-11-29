@@ -48,3 +48,33 @@
 @media (prefers-reduced-motion: reduce) {
   .dh *, .dh *::after { animation: none !important; transition: none !important; }
 }
+
+/* dh-overview: Overview tab (DashboardMain + StatCard), scoped to .dh */
+.dh .ui-stat { background: var(--surface); border: 1px solid var(--border); border-radius: var(--dh-r); padding: 16px; box-shadow: var(--dh-shadow); min-width: 0; animation: dhIn .4s var(--dh-ease) backwards; }
+.dh .ui-stat:nth-child(3n+2) { animation-delay: 40ms; }
+.dh .ui-stat:nth-child(3n+3) { animation-delay: 80ms; }
+.dh .ui-stat-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.dh .ui-stat-top span { font-size: 12px; font-weight: 600; color: var(--text-dim); }
+.dh .ui-stat-top i { width: 32px; height: 32px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; background: var(--primary-soft); color: var(--primary); flex-shrink: 0; }
+.dh .ui-stat b { display: block; margin-top: 8px; font-size: 28px; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dh .ui-stat small { display: block; margin-top: 2px; font-size: 12px; color: var(--text-dim); }
+:root:not([data-theme="dark"]) .dh .ui-stat.ok .ui-stat-top i { background: #ECFDF5; color: #059669; }
+:root:not([data-theme="dark"]) .dh .ui-stat.warn .ui-stat-top i { background: #FFFBEB; color: #B45309; }
+:root:not([data-theme="dark"]) .dh .ui-stat.bad .ui-stat-top i { background: #FEF2F2; color: #DC2626; }
+
+.dh .neu-card { border-radius: var(--dh-r); border: 1px solid var(--border); box-shadow: var(--dh-shadow); padding: 18px; animation: dhIn .4s var(--dh-ease) backwards; }
+.dh .dx-title, .dh .dx-h2 { font-size: 16px; font-weight: 600; letter-spacing: -.01em; }
+.dh .dx-h2 { margin: 24px 0 12px; }
+.dh .dx-row { padding: 12px 0; font-variant-numeric: tabular-nums; }
+.dh .dx-bar { height: 8px; }
+.dh .dx-trend { font-variant-numeric: tabular-nums; }
+.dh .dx-act { min-height: 48px; border-radius: 14px; box-shadow: var(--dh-shadow); transition: transform .15s var(--dh-ease), border-color .25s var(--dh-ease), background .25s var(--dh-ease); }
+.dh .dx-act:hover { transform: translateY(-1px); border-color: var(--primary); }
+.dh .dx-todo a { min-height: 44px; border-radius: 999px; }
+
+@media (max-width: 768px) {
+  .dh .ui-stat { padding: 12px 14px; }
+  .dh .ui-stat b { font-size: 22px; }
+  .dh .neu-card { padding: 16px; }
+  .dh .dx-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
