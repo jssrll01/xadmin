@@ -66,3 +66,8 @@
 html .xs-side:not(.col) .xs-item { padding: 10px 12px; font-size: 14.5px; gap: 11px; min-height: 48px; }
 html .xs-side:not(.col) .xs-item svg { width: 19px; height: 19px; }
 /* ===== END XS ITEM SIZE ===== */
+
+/* ===== XS GHEAD SIZE ===== */
+html .xs-side:not(.col) .xs-ghead { padding: 14px 10px 8px; font-size: 12px; }
+html .xs-side:not(.col) .xs-ghead svg { width: 16px; height: 16px; }
+/* ===== END XS GHEAD SIZE ===== */
