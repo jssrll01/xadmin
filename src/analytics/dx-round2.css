@@ -26,3 +26,6 @@
 .dh .sh-note{margin:14px 0 4px;padding:14px;border-radius:14px;background:#F9FAFB;border:1px solid var(--border);font-size:14px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
 .dh .sh-cta{display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:16px;border-radius:14px;background:var(--primary);color:#fff;font-weight:600;font-size:14px;text-decoration:none;transition:transform 150ms var(--dh-ease)}
 .dh .sh-cta:active{transform:scale(.97)}
+
+/* dx-nocheck: no checkmark on the selected dashboard tab */
+.dh .st-tabs button::before,.dh .st-tabs button::after,.dh .st-tabs button.on::before,.dh .st-tabs button.on::after,.dh .st-tabs button[aria-selected="true"]::before,.dh .st-tabs button[aria-selected="true"]::after{content:none!important;display:none!important;background-image:none!important}
