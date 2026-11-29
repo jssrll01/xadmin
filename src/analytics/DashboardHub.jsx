@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { BarChart3, DollarSign, Gift, Globe, HeartHandshake, LayoutDashboard, LifeBuoy, Megaphone, Package, ShoppingBag, Users } from 'lucide-react';
 import Panel, { RangeSeg } from './Panel.jsx';
 import { CSS } from './styles.js';
+import './dashboard.css';
 import { HUB, P } from './config.js';
 import DashboardMain from '../pages/DashboardMain.jsx';
 import PageHeader from '../xa/ui/PageHeader.jsx';
@@ -35,7 +36,7 @@ export default function DashboardHub() {
   const tabs = [['overview', 'Overview', []], ...HUB];
   const cur = tabs.find((t) => t[0] === tab) || tabs[0];
   return (
-    <div>
+    <div className="dh">
       <style>{CSS}</style>
       <PageHeader title="Dashboard" subtitle="Live numbers from your own data" />
       <Tabs tabs={tabs.map(([k, label]) => [k, LABEL[k] || label])} value={tab} onChange={pick} label="Dashboard sections" />
