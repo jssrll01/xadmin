@@ -3,6 +3,7 @@ import { BarChart3, ChevronDown, ChevronUp, RefreshCw } from 'lucide-react';
 import Panel, { RangeSeg } from './Panel.jsx';
 import { CSS } from './styles.js';
 import { P, ROUTE_PANELS } from './config.js';
+import '../styles/wallet-an.css';
 
 const store = {
   get: (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } },
@@ -16,7 +17,7 @@ export function InsightsBlock({ panels }) {
   const [tick, setTick] = useState(0);
   if (!panels.length) return null;
   return (
-    <section aria-label="Analytics" style={{ marginBottom: 6 }}>
+    <section aria-label="Analytics" className={panels.some((p) => p.id === 'wallet' || p.id === 'topups') ? 'wx-an' : undefined} style={{ marginBottom: 6 }}>
       <style>{CSS}</style>
       <div className="an-head">
         <div className="an-h"><BarChart3 size={18} /> Analytics</div>

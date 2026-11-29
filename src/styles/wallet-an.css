@@ -1,0 +1,24 @@
+.wx-an{--ac:#10B981;--ac-d:#059669;--line:#E8EAEE;--mu:#6B7280;--ease:cubic-bezier(.22,1,.36,1);padding:16px 16px 0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+.wx-an .an-h{font-size:16px;font-weight:600;letter-spacing:-.01em}
+.wx-an .an-sub,.wx-an .an-note{color:var(--mu)}
+.wx-an .an-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.wx-an .an-kpi,.wx-an .an-card{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 4px 12px rgba(16,24,40,.05);animation:wxan .4s var(--ease) both}
+.wx-an .an-kpi{padding:14px;min-width:0}
+.wx-an .an-kpi .l{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mu)}
+.wx-an .an-kpi .v{font-size:26px;font-weight:700;letter-spacing:-.02em;overflow:hidden;text-overflow:ellipsis}
+.wx-an .an-grid .an-kpi:nth-child(2){animation-delay:50ms}
+.wx-an .an-grid .an-kpi:nth-child(3){animation-delay:100ms}
+.wx-an .an-grid .an-kpi:nth-child(4){animation-delay:150ms}
+.wx-an .an-card{padding:16px;margin-top:12px}
+.wx-an .an-d.up{background:#D1FAE5;color:#047857;padding:2px 8px;border-radius:999px}
+.wx-an .an-d.down{background:#FEE2E2;color:#B91C1C;padding:2px 8px;border-radius:999px}
+.wx-an .an-seg{border-radius:12px}
+.wx-an .an-seg button{min-height:40px;font-weight:600;transition:background .25s var(--ease),color .25s var(--ease),transform .15s var(--ease)}
+.wx-an .an-seg button:active,.wx-an .an-toggle:active{transform:scale(.97)}
+.wx-an .an-toggle{min-height:44px;min-width:44px;border-radius:12px}
+.wx-an button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.wx-an .an-row{font-variant-numeric:tabular-nums;border-color:var(--line)}
+.wx-an .an-skel{position:relative;overflow:hidden}
+@media(max-width:768px){.wx-an .an-cols.two{grid-template-columns:1fr}.wx-an .an-head{align-items:flex-start;gap:8px}}
+@keyframes wxan{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.wx-an *{animation:none!important;transition:none!important}}
