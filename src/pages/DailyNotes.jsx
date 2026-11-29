@@ -1,7 +1,7 @@
 import { getAdminPin } from '../lib/pin.js';
 import { useAdminContext } from "../context/AdminContext";
 import React, { useCallback, useEffect, useState } from 'react';
-import { Plus, Trash2, Edit3, Check, Search } from 'lucide-react';
+import { Plus, Trash2, Edit3, Check, Search, ClipboardList, StickyNote } from 'lucide-react';
 import { getDb, supabase } from '../supabase.js';
 import Card from '../components/Card.jsx';
 import Btn from '../components/Btn.jsx';
@@ -67,7 +67,7 @@ function Tasks() {
   };
 
   if (err) return <Card><div style={{ color: 'var(--danger)', marginBottom: 10 }}>{err}</div><Btn onClick={load}>Retry</Btn></Card>;
-  if (!data) return <Card>Loading…</Card>;
+  if (!data) return <div className="dn-skel" role="status" aria-label="Loading"><i /><i /><i /></div>;
   const items = data.items, done = items.filter((i) => i.is_completed).length;
   const pct = items.length ? Math.round((done / items.length) * 100) : 0;
 
@@ -79,7 +79,7 @@ function Tasks() {
       </div>
       {!day && !hist.length && <div className="muted">No history yet.</div>}
       {!day && hist.map((h) => (
-        <div key={h.date} onClick={() => openDay(h.date)} style={{ display: 'flex', justifyContent: 'space-between', padding: '12px 0', borderBottom: '1px solid var(--border)', cursor: 'pointer' }}>
+        <div key={h.date} className="dn-hrow" onClick={() => openDay(h.date)} style={{ display: 'flex', justifyContent: 'space-between', padding: '12px 0', borderBottom: '1px solid var(--border)', cursor: 'pointer' }}>
           <span>{h.date}</span><b>{h.done}/{h.total} · {Math.round((h.done / h.total) * 100)}%</b>
         </div>
       ))}
@@ -101,8 +101,8 @@ function Tasks() {
           </div>
           <div style={{ fontWeight: 900 }}>{done} of {items.length} completed</div>
         </div>
-        <div style={{ height: 8, background: 'var(--border)', borderRadius: 6, marginTop: 10, overflow: 'hidden' }}>
-          <div style={{ width: pct + '%', height: '100%', background: 'var(--success)', transition: 'width .2s' }} />
+        <div className="dn-prog" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct}>
+          <div className="dn-prog-fill" style={{ transform: 'scaleX(' + pct / 100 + ')' }} />
         </div>
         <div style={{ display: 'flex', gap: 8, marginTop: 12 }}>
           <Btn variant="primary" onClick={() => setForm({ title: '', description: '', priority: 'normal' })}><Plus size={14} /> Add task</Btn>
@@ -127,14 +127,14 @@ function Tasks() {
         </DnSheet>
       )}
 
-      {!items.length && <Card><div className="muted">No tasks yet. Add your first daily task.</div></Card>}
+      {!items.length && <Card><div className="dn-empty"><ClipboardList size={28} aria-hidden="true" /><div className="muted">No tasks yet. Add your first daily task.</div><Btn variant="primary" onClick={() => setForm({ title: '', description: '', priority: 'normal' })}><Plus size={14} /> Add task</Btn></div></Card>}
       {items.map((it) => (
         <Card key={it.task_id} style={{ marginBottom: 8, padding: 12 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
             <input type="checkbox" checked={!!it.is_completed} disabled={busy} onChange={() => toggle(it)} style={{ width: 24, height: 24, flexShrink: 0 }} aria-label={'Complete ' + it.title} />
             <div style={{ flex: 1, minWidth: 0, opacity: it.is_completed ? 0.55 : 1 }}>
               <div style={{ fontWeight: 800, textDecoration: it.is_completed ? 'line-through' : 'none' }}>
-                {it.title} <span style={{ fontSize: 10, color: PR[it.priority], fontWeight: 800 }}>{it.priority.toUpperCase()}</span>
+                {it.title} <span className="dn-pri" style={{ fontSize: 10, color: PR[it.priority], fontWeight: 800 }}>{it.priority.toUpperCase()}</span>
               </div>
               {it.description && <div style={{ fontSize: 12, color: 'var(--text-dim)' }}>{it.description}</div>}
             </div>
@@ -203,8 +203,8 @@ function Notes() {
         <Btn variant="primary" onClick={() => setEd({ title: '', content: '' })}><Plus size={14} /> New</Btn>
       </div>
       {err && <Card><div style={{ color: 'var(--danger)', marginBottom: 8 }}>{err}</div><Btn onClick={load}>Retry</Btn></Card>}
-      {!rows && !err && <Card>Loading…</Card>}
-      {rows && !rows.length && <Card><div className="muted">No notes found.</div></Card>}
+      {!rows && !err && <div className="dn-skel" role="status" aria-label="Loading"><i /><i /><i /></div>}
+      {rows && !rows.length && <Card><div className="dn-empty"><StickyNote size={28} aria-hidden="true" /><div className="muted">No notes found.</div><Btn variant="primary" onClick={() => setEd({ title: '', content: '' })}><Plus size={14} /> New</Btn></div></Card>}
       {rows && rows.map((n) => (
         <Card key={n.id} style={{ marginBottom: 8, padding: 12 }}>
           <div style={{ display: 'flex', gap: 10 }}>
