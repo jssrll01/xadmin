@@ -9,6 +9,7 @@ import { peso, dateTime } from '../lib/format.js';
 import { Check, X } from 'lucide-react';
 import { useToast } from '../components/Toast.jsx';
 import { ConfirmDialog } from '../xa/Kit.jsx';
+import '../styles/wallet-crud.css';
 
 export default function TopUps() {
   const { activeSystem } = useAdminContext();
@@ -28,6 +29,7 @@ export default function TopUps() {
 
   return (
     <>
+    <div className="wx-crud">
     <CrudPage
       title="Top-ups"
       subtitle="Wallet funding"
@@ -79,6 +81,7 @@ export default function TopUps() {
         </>
       )}
     />
+    </div>
     <ConfirmDialog open={!!ask} title={ask && ask.status === 'approved' ? 'Approve this top-up?' : 'Reject this top-up?'}
       message={ask ? (ask.status === 'approved' ? 'The wallet is credited ' + peso(ask.row.amount) + ' right away.' : 'The request is rejected and nothing is credited.') : ''}
       confirmText={ask && ask.status === 'approved' ? 'Approve and credit' : 'Reject'} danger={!!ask && ask.status !== 'approved'}

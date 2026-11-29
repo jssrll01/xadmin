@@ -2,9 +2,11 @@ import React from 'react';
 import CrudPage from '../components/CrudPage.jsx';
 import { fetchWallet, walletCrud } from '../lib/api.js';
 import { peso, dateTime } from '../lib/format.js';
+import '../styles/wallet-crud.css';
 
 export default function Wallet() {
   return (
+    <div className="wx-crud">
     <CrudPage
       title="Wallet transactions"
       subtitle="All wallet movements. Old rows are cleaned up automatically (see Data retention)."
@@ -32,5 +34,6 @@ export default function Wallet() {
       onUpdate={walletCrud.update}
       onDelete={walletCrud.remove}
     />
+    </div>
   );
 }

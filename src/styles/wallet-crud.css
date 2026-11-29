@@ -1,0 +1,35 @@
+.wx-crud{--ac:#10B981;--ac-d:#059669;--line:#E8EAEE;--mu:#6B7280;--tx:#111827;--ease:cubic-bezier(.22,1,.36,1);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;padding:0 16px 120px;color:var(--tx)}
+.wx-crud .page-head{display:flex;flex-direction:column;gap:12px;margin:16px 0}
+.wx-crud .page-head h1{font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1.2;margin:0}
+.wx-crud .page-head p{font-size:13px;color:var(--mu);margin:4px 0 0}
+.wx-crud .ui-actions{width:100%}
+.wx-crud .ui-actions button{width:100%;min-height:48px;border-radius:14px;border:0;background:var(--ac);color:#fff;font-weight:600;font-size:15px;box-shadow:0 4px 12px rgba(16,185,129,.28);transition:transform .15s var(--ease)}
+.wx-crud button:active{transform:scale(.97)}
+.wx-crud .ui-tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.wx-crud .ui-search{flex:1 1 100%;position:relative;display:block}
+.wx-crud .ui-search input{width:100%;min-height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;padding-left:38px}
+.wx-crud .ui-search svg{position:absolute;left:12px;top:14px;color:var(--mu)}
+.wx-crud .ui-sp{display:flex;gap:8px;flex-wrap:wrap}
+.wx-crud .ui-sp button{min-height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;font-weight:600}
+.wx-crud .ui-bulk{position:sticky;bottom:72px;z-index:5;display:flex;gap:8px;align-items:center;padding:10px 12px;border-radius:14px;background:#111827;color:#fff;margin-bottom:12px}
+.wx-crud input:focus-visible,.wx-crud button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.wx-crud .ui-ic{min-width:44px;min-height:44px;border-radius:12px}
+.wx-crud .neu-badge{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:700;text-transform:uppercase}
+.wx-crud .neu-badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.wx-crud .badge-approved{background:#D1FAE5;color:#059669}
+.wx-crud .badge-rejected{background:#FEE2E2;color:#DC2626}
+.wx-crud .badge-pending{background:#FEF3C7;color:#B45309}
+@media(max-width:640px){
+.wx-crud .table-wrap{background:none;border:0;box-shadow:none;padding:0;overflow:visible}
+.wx-crud table.stack,.wx-crud table.stack tbody{display:block;width:100%}
+.wx-crud table.stack thead{display:none}
+.wx-crud table.stack tr{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 4px 12px rgba(16,24,40,.05);padding:12px 14px;margin-bottom:10px;animation:wxcr .4s var(--ease) both}
+.wx-crud table.stack td{display:flex;justify-content:space-between;align-items:center;gap:12px;border:0;padding:4px 0;font-size:13px;text-align:right;word-break:break-word}
+.wx-crud table.stack td[data-label]::before{content:attr(data-label);font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mu);text-align:left;flex:none}
+.wx-crud table.stack td[data-label="Amount"]{order:-2;font-size:20px}
+.wx-crud table.stack td[data-label="Status"]{order:-1}
+.wx-crud table.stack td.chk{order:-3;justify-content:flex-start}
+.wx-crud table.stack td:last-child:not([data-label]){order:9;border-top:1px solid var(--line);margin-top:8px;padding-top:10px;justify-content:flex-end}
+}
+@keyframes wxcr{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.wx-crud *{animation:none!important;transition:none!important}}
