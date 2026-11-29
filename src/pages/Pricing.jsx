@@ -4,6 +4,7 @@ import Btn from '../components/Btn.jsx';
 import AnimatedNumber from '../components/AnimatedNumber.jsx';
 import { useToast } from '../components/Toast.jsx';
 import * as P from '../lib/pricingApi.js';
+import './pc.css';
 
 const peso = (n) => '₱' + Number(n ?? 0).toLocaleString('en-PH', { maximumFractionDigits: 2 });
 const lbl = { fontSize: 11, fontWeight: 700, color: 'var(--text-dim)', textTransform: 'uppercase', marginBottom: 4 };
@@ -127,12 +128,16 @@ export default function Pricing() {
   const tabs = [['overview', 'Overview'], ['discounts', 'Discounts'], ['settings', 'Settings']];
 
   return (
-    <>
+    <div className="pc">
       <div className="page-head"><div><h1>Pricing</h1><p>Discounts and profit protection</p></div></div>
-      <div style={{ display: 'flex', gap: 8, marginBottom: 14, overflowX: 'auto' }}>
-        {tabs.map(([k, l]) => (
-          <Btn key={k} variant={tab === k ? 'primary' : 'default'} onClick={() => setTab(k)}>{l}</Btn>))}
+      <div className="pc-bar">
+        <div className="pc-tabs" role="tablist" data-on={tab}>
+          <span className="pc-ind" aria-hidden="true" />
+          {tabs.map(([k, l]) => (
+            <button key={k} type="button" role="tab" aria-selected={tab === k} className={tab === k ? 'on' : ''} onClick={() => setTab(k)}>{l}</button>))}
+        </div>
       </div>
+      <div className="pc-body" key={tab}>
 
       {tab === 'overview' && (
         <>
@@ -212,5 +217,6 @@ export default function Pricing() {
               {reqCost ? 'Turn off' : 'Turn on'}</Btn>
           </Card>
         </>)}
-    </>);
+      </div>
+    </div>);
 }
