@@ -59,7 +59,7 @@
 }
 
 /* ===== XS GHEAD STYLE ===== */
-.xs-ghead { font-style: italic; font-weight: 800; background-image: linear-gradient(90deg, #2563EB 0%, #93C5FD 45%, rgba(147,197,253,0) 100%); background-repeat: no-repeat; background-position: left bottom; background-size: 100% 2px; }
+.xs-ghead { font-style: italic; font-weight: 800; }
 /* ===== END XS GHEAD STYLE ===== */
 
 /* ===== XS ITEM SIZE ===== */
@@ -72,6 +72,6 @@ html .xs-side:not(.col) .xs-ghead { padding: 14px 10px 8px; font-size: 12px; }
 html .xs-side:not(.col) .xs-ghead svg { width: 16px; height: 16px; }
 /* ===== END XS GHEAD SIZE ===== */
 
-/* ===== XS ACTIVE DOT ===== */
-.xs-item.on span::before { content: '\2022\00a0'; }
-/* ===== END XS ACTIVE DOT ===== */
+/* ===== XS INDENT ===== */
+html .xs-side:not(.col) .xs-item { margin-left: 14px; }
+/* ===== END XS INDENT ===== */

@@ -68,7 +68,7 @@ export default function Sidebar() {
                 {gi > 0 && <div className="xs-gdiv" />}
                 {g.label && (
                   <button type="button" className={'xs-ghead' + (isShut ? ' shut' : '')} onClick={() => toggleGroup(g.id)} aria-expanded={!isShut}>
-                    {hasOn ? '\u2022 ' : ''}{g.label}<ChevronDown size={14} />
+                    {g.label}<ChevronDown size={14} />
                   </button>
                 )}
                 {!isShut && g.items.map(([to, label, Icon]) => (
