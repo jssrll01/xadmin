@@ -105,20 +105,27 @@ export default function DigitalFiles() {
   };
 
   return (
-    <div style={{ padding: 4 }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', marginBottom: 12 }}>
-        <h2 style={{ fontSize: 22, fontWeight: 900, margin: 0 }}>Upload files</h2>
-        <Link to="/xf-sales" className="neu-btn" style={{ marginLeft: 'auto' }}>Purchases</Link>
+    <div className="pf-df">
+      <div className="pf-head">
+        <h2 className="pf-title">Upload files</h2>
+        <Link to="/xf-sales" className="neu-btn pf-sec">Purchases</Link>
         <Btn variant="primary" onClick={openNew}><Plus size={15} /> New</Btn>
       </div>
-      <div className="neu-card" style={{ padding: 8 }}>
+      {rows && rows.length > 0 && (
+        <div className="pf-kpis">
+          <div className="pf-kpi"><span>Files</span><b>{rows.length}</b></div>
+          <div className="pf-kpi"><span>Total sold</span><b>{rows.reduce((a, r) => a + (Number(r.sales) || 0), 0)}</b></div>
+          <div className="pf-kpi"><span>Hidden</span><b>{rows.filter((r) => !r.active).length}</b></div>
+        </div>
+      )}
+      <div className="neu-card pf-list">
         {rows === null && <SkRows rows={4} cols={3} />}
         {rows && rows.length === 0 && <EmptyState title="No digital products yet" hint='Tap "New" to add one.' />}
         {rows && rows.map((r, i) => (
-          <div key={r.id} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '11px 8px', borderTop: i ? '1px solid var(--border)' : 'none' }}>
+          <div key={r.id} className="pf-row" style={{ animationDelay: Math.min(i, 8) * 40 + 'ms' }}>
             <div style={{ flex: 1, minWidth: 0 }}>
-              <div style={{ fontWeight: 800, fontSize: 14, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{r.title}</div>
-              <div style={{ fontSize: 12, color: 'var(--text-dim)' }}>₱{Number(r.price).toLocaleString()} · {r.file_name || 'file'} {size(r.file_size)} · {r.sales} sold</div>
+              <div className="pf-rt">{r.title}</div>
+              <div className="pf-rm">₱{Number(r.price).toLocaleString()} · {r.file_name || 'file'} {size(r.file_size)} · {r.sales} sold</div>
             </div>
             {!r.active && <Badge>hidden</Badge>}
             <button type="button" className="ui-ic" aria-label="Preview image" data-tip="Preview image" onClick={() => setPreview(r)}><ImageIcon size={14} /></button>

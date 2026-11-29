@@ -2,7 +2,8 @@ import { uploadToCloudinary } from '../lib/cloud.js';
 import React, { useState } from 'react';
 import CrudPage from '../components/CrudPage.jsx';
 import DigitalFiles from '../xa/DigitalFiles.jsx';
-import Btn from '../components/Btn.jsx';
+import { Upload, Package } from 'lucide-react';
+import './pf.css';
 import { fetchProductsSorted as fetchProducts, productCrud } from '../lib/api.js';
 import { peso, dateOnly } from '../lib/format.js';
 import { priceRange, totalStock } from '../lib/variants-admin.js';
@@ -61,12 +62,17 @@ function ProductsCatalog() {
 export default function Products() {
   const [tab, setTab] = useState('files');
   return (
-    <div>
-      <div style={{ display: 'flex', gap: 8, marginBottom: 12 }}>
-        <Btn variant={tab === 'files' ? 'primary' : 'default'} onClick={() => setTab('files')}>Upload files</Btn>
-        <Btn variant={tab === 'catalog' ? 'primary' : 'default'} onClick={() => setTab('catalog')}>Catalog</Btn>
+    <div className="pf">
+      <div className="pf-bar">
+        <div className="pf-tabs" role="tablist" data-on={tab}>
+          <span className="pf-ind" aria-hidden="true" />
+          <button type="button" role="tab" aria-selected={tab === 'files'} className={tab === 'files' ? 'on' : ''} onClick={() => setTab('files')}><Upload size={15} /> Upload files</button>
+          <button type="button" role="tab" aria-selected={tab === 'catalog'} className={tab === 'catalog' ? 'on' : ''} onClick={() => setTab('catalog')}><Package size={15} /> Catalog</button>
+        </div>
       </div>
-      {tab === 'files' ? <DigitalFiles /> : <ProductsCatalog />}
+      <div className="pf-body" key={tab}>
+        {tab === 'files' ? <DigitalFiles /> : <ProductsCatalog />}
+      </div>
     </div>
   );
 }
