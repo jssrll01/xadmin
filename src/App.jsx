@@ -14,11 +14,7 @@ import ErrorBoundary from './components/ErrorBoundary.jsx';
 import Layout from './components/Layout.jsx';
 
 import Dashboard from './pages/Dashboard.jsx';
-import YuelinHome from './yuelin/YuelinHome.jsx';
-import YlOps from './yuelin/YlOps.jsx';
-import YlGate from './yuelin/YlGate.jsx';
 import XentraHome from './xentra/XentraHome.jsx';
-import YuelinTable from './yuelin/YuelinTable.jsx';
 import { InsightsBlock, ylPanelsFor } from './analytics/TabInsights.jsx';
 import { useParams } from 'react-router-dom';
 import { useAdminContext } from './context/AdminContext.jsx';
@@ -110,16 +106,10 @@ import BoosterAdmin from './xa/BoosterAdmin.jsx';
 import { BoosterOrdersPage, BoosterServicesPage, BoosterQueuePage } from './xa/BoosterPages.jsx';
 import BoosterTables from './bt/BoosterTables.jsx';
 
-function YlTablePage() {
-  const { table } = useParams();
-  const panels = ylPanelsFor(table);
-  return <>{panels.length > 0 && <InsightsBlock key={table} panels={panels} />}<YuelinTable /></>;
-}
-
 function HomeSwitch() {
   const { activeSystem } = useAdminContext();
   if (activeSystem === 'XENTRA') return <XentraHome />;
-  return activeSystem === 'YUELIN' ? <YlGate><YuelinHome /></YlGate> : <Dashboard />;
+  return <Dashboard />;
 }
 
 const SESSION_KEY = 'xadmin_unlocked';
@@ -305,8 +295,6 @@ export default function App() {
           <Route path="/qr-portal" element={<QrPortal />} />
           <Route path="/content" element={<ContentSettings />} />
           <Route path="/settings"  element={<Settings />} />
-          <Route path="/yl-ops" element={<YlGate><YlOps /></YlGate>} />
-          <Route path="/yl/:table" element={<YlGate><YlTablePage /></YlGate>} />
           <Route path="/booster" element={<BoosterAdmin />} />
           <Route path="/booster/orders" element={<BoosterOrdersPage />} />
           <Route path="/booster/queue" element={<BoosterQueuePage />} />
