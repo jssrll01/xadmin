@@ -1,8 +1,9 @@
 import React, { useMemo, useState } from 'react';
 import { dateTime, peso } from '../lib/format.js';
 import { useToast } from '../components/Toast.jsx';
-import { card, muted, inp, call, num, useLoad, Shell as BaseShell, Stat, Grid } from '../tw/pages.jsx';
+import { card as baseCard, muted, inp, call, num, useLoad, Shell as BaseShell, Stat, Grid } from '../tw/pages.jsx';
 import '../styles/ua-ui.css';
+const card = { ...baseCard, background: 'var(--surface)', border: '1px solid var(--ua-line, #E8EAEE)', borderRadius: 16, boxShadow: '0 1px 2px rgba(15,23,42,.04), 0 4px 12px rgba(15,23,42,.04)', padding: 16, marginBottom: 12 };
 
 const Shell = (p) => <div className="ua-scope"><BaseShell {...p} /></div>;
 const Tbl = ({ cols, rows, empty }) => (!rows.length
@@ -19,6 +20,12 @@ const localIn = (d) => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toI
 const byIdMap = (users) => { const m = {}; users.forEach((u) => { m[u.id] = u; }); return m; };
 const KIND = { ban: 'Ban', suspend: 'Suspend', shadow_mute: 'Shadow-mute' };
 const btn = { padding: '6px 12px', fontSize: 12 };
+const initials = (v) => (String(v || '?').replace(/^@/, '').trim().slice(0, 2).toUpperCase() || '?');
+const hue = (v) => { let h = 0; const t = String(v || ''); for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) % 360; return h; };
+const Avatar = ({ name, size = 32 }) => <span className="ua-av" style={{ width: size, height: size, fontSize: size * 0.4, background: 'hsl(' + hue(name) + ' 70% 92%)', color: 'hsl(' + hue(name) + ' 55% 30%)' }}>{initials(name)}</span>;
+const UserCell = ({ u }) => <span className="ua-user"><Avatar name={nm(u)} /><span className="ua-user-t"><b>{nm(u)}</b></span></span>;
+const TONES = { active: ['#B91C1C', '#FEE2E2'], lifted: ['#475569', '#E2E8F0'], expired: ['#475569', '#E2E8F0'], ban: ['#B91C1C', '#FEE2E2'], suspend: ['#B45309', '#FEF3C7'], shadow_mute: ['#6D28D9', '#EDE9FE'], none: ['#047857', '#D1FAE5'] };
+const Badge = ({ k, children }) => { const t = TONES[k] || ['#334155', '#E2E8F0']; return <span className="ua-badge" style={{ color: t[0], background: t[1] }}>{children}</span>; };
 
 function useUsers() { return useLoad(async () => arr(await call('admin_ua_users'))); }
 function useActive() { return useLoad(async () => arr(await call('admin_ua_restrictions', { p_all: false }))); }
@@ -33,8 +40,8 @@ function Picker({ users, onPick, placeholder = 'Search username, email or id' })
     <div style={{ flex: 1, minWidth: 200 }}>
       <input style={{ ...inp, width: '100%' }} placeholder={placeholder} value={q} onChange={(e) => setQ(e.target.value)} />
       {hits.map((u) => (
-        <div key={u.id} onClick={() => { onPick(u); setQ(''); }} style={{ padding: '6px 8px', cursor: 'pointer', fontSize: 13, borderBottom: '1px solid rgba(0,0,0,.06)' }}>
-          <b>{nm(u)}</b> <span style={muted}>{u.email}</span>
+        <div key={u.id} onClick={() => { onPick(u); setQ(''); }} className="ua-hit">
+          <Avatar name={nm(u)} size={28} /><span className="ua-user-t"><b>{nm(u)}</b><small>{u.email}</small></span>
         </div>
       ))}
     </div>
@@ -96,7 +103,7 @@ export function Restrictions() {
         <div style={{ ...muted, marginTop: 6 }}>Suspensions need an expiry. Bans and mutes with no expiry stay until lifted.</div>
       </div>
       <label style={{ ...muted, display: 'block', marginBottom: 8 }}><input type="checkbox" checked={all} onChange={(e) => setAll(e.target.checked)} /> Show lifted and expired too</label>
-      <Tbl cols={[['User', (r) => (r.username ? '@' + r.username : r.email || String(r.user_id).slice(0, 8))], ['Type', (r) => KIND[r.kind]], ['Reason', (r) => r.reason || '—'], ['Expires', (r) => (r.expires_at ? dateTime(r.expires_at) : 'never')], ['Status', (r) => rStatus(r)], ['Since', (r) => dateTime(r.created_at)], ['', (r) => rStatus(r) === 'active' && <button className="neu-btn" style={btn} onClick={() => lift(r)}>Lift</button>]]} rows={rs.rows || []} empty="No restrictions." />
+      <Tbl cols={[['User', (r) => <UserCell u={{ username: r.username, email: r.email, id: r.user_id }} />], ['Type', (r) => <Badge k={r.kind}>{KIND[r.kind]}</Badge>], ['Reason', (r) => r.reason || '—'], ['Expires', (r) => (r.expires_at ? dateTime(r.expires_at) : 'never')], ['Status', (r) => <Badge k={rStatus(r)}>{rStatus(r)}</Badge>], ['Since', (r) => dateTime(r.created_at)], ['', (r) => rStatus(r) === 'active' && <button className="neu-btn" style={btn} onClick={() => lift(r)}>Lift</button>]]} rows={rs.rows || []} empty="No restrictions." />
     </Shell>
   );
 }
@@ -164,7 +171,7 @@ export function BulkActions() {
       </div>
       {ids.length > 0 && <div className="ua-bar"><b>{ids.length} selected</b><button type="button" disabled={busy} onClick={run}>{busy ? 'Working…' : 'Run'}</button></div>}
       {res && <div style={{ ...card, fontSize: 13 }}><b>Done:</b> {res.ok} succeeded, {res.skipped} skipped (already restricted), {arr(res.failed).length} failed.{arr(res.failed).slice(0, 10).map((f) => <div key={f.user} style={{ color: '#DC2626' }}>{String(f.user).slice(0, 8)}: {f.error}</div>)}</div>}
-      <Tbl cols={[['', (u) => <input type="checkbox" checked={!!sel[u.id]} onChange={(e) => setSel({ ...sel, [u.id]: e.target.checked })} />], ['User', (u) => nm(u)], ['Email', (u) => u.email || '—'], ['Orders', (u) => u.orders], ['Last sign-in', (u) => seen(u)]]} rows={list.slice(0, 200)} empty="No users match." />
+      <Tbl cols={[['', (u) => <input type="checkbox" checked={!!sel[u.id]} onChange={(e) => setSel({ ...sel, [u.id]: e.target.checked })} />], ['User', (u) => <UserCell u={u} />], ['Email', (u) => u.email || '—'], ['Orders', (u) => u.orders], ['Last sign-in', (u) => seen(u)]]} rows={list.slice(0, 200)} empty="No users match." />
       {list.length > 200 && <div style={muted}>Showing the first 200 of {list.length}. “Select first” still picks up to 500.</div>}
     </Shell>
   );
@@ -223,18 +230,18 @@ export function Segments() {
     inactive: users.filter((u) => daysAgo(u.last_sign_in_at) >= num(days)).sort((a, b) => daysAgo(b.last_sign_in_at) - daysAgo(a.last_sign_in_at)),
   }), [users, vipCol, days, min]);
   const list = segs[seg] || [];
-  const tab = (k, l) => <button key={k} className="neu-btn" onClick={() => setSeg(k)} style={{ padding: '8px 14px', fontWeight: 700, opacity: seg === k ? 1 : .6 }}>{l} ({segs[k].length})</button>;
+  const tab = (k, l) => <button key={k} type="button" className={'ua-chip' + (seg === k ? ' on' : '')} onClick={() => setSeg(k)}>{l} <span>{segs[k].length}</span></button>;
   return (
     <Shell title="User segments" sub="VIP, creators, big spenders and inactive users." onRefresh={us.reload} loading={us.loading} err={us.err}>
       <Cap n={users.length} />
-      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 10 }}>{tab('vip', 'VIP')}{tab('creators', 'Creators')}{tab('big', 'Big spenders')}{tab('inactive', 'Inactive')}</div>
+      <div className="ua-chips">{tab('vip', 'VIP')}{tab('creators', 'Creators')}{tab('big', 'Big spenders')}{tab('inactive', 'Inactive')}</div>
       <div style={{ ...card, display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center', fontSize: 13 }}>
         <label>VIP column: <select style={inp} value={vipCol} onChange={(e) => { lsSet('ua_vip_col', e.target.value || '-'); setSaved(e.target.value || '-'); }}><option value="">none</option>{keys.map((k) => <option key={k} value={k}>{k}</option>)}</select></label>
         <label>Big spender at least <input type="number" style={{ ...inp, width: 90 }} value={min} onChange={(e) => setMin(e.target.value)} /></label>
         <label>Inactive for <input type="number" style={{ ...inp, width: 70 }} value={days} onChange={(e) => setDays(e.target.value)} /> days</label>
       </div>
       <div style={muted}>Spend counts orders marked paid, shipped, delivered or completed. Inactive uses last sign-in, which is not the same as last activity. {seg === 'vip' && !vipCol && 'No VIP column was detected on profiles. Pick one above, or tell me where VIP status is stored.'}</div>
-      <Tbl cols={[['User', (u) => nm(u)], ['Email', (u) => u.email || '—'], ['Spent', (u) => peso(u.spent)], ['Orders', (u) => u.orders], ['Balance', (u) => peso(u.balance)], ['Last sign-in', (u) => seen(u)]]} rows={list.slice(0, 200)} empty="Nobody in this segment." />
+      <Tbl cols={[['User', (u) => <UserCell u={u} />], ['Email', (u) => u.email || '—'], ['Spent', (u) => peso(u.spent)], ['Orders', (u) => u.orders], ['Balance', (u) => peso(u.balance)], ['Last sign-in', (u) => seen(u)]]} rows={list.slice(0, 200)} empty="Nobody in this segment." />
       {list.length > 200 && <div style={muted}>Showing the first 200 of {list.length}.</div>}
     </Shell>
   );
@@ -257,7 +264,7 @@ export function LastSeen() {
       <div style={{ ...card, fontSize: 13 }}>“Last sign-in” is when the account last logged in, not when it was last active. Device and IP come from the newest sign-in session only, and the IP may be a carrier or proxy address.</div>
       {d.available === false && <div style={{ ...card, color: '#DC2626', fontSize: 13 }}>Device data unavailable: {d.error}</div>}
       <input style={{ ...inp, width: '100%', marginBottom: 10 }} placeholder="Search" value={q} onChange={(e) => { setQ(e.target.value); setLimit(100); }} />
-      <Tbl cols={[['User', (u) => nm(u)], ['Last sign-in', (u) => seen(u)], ['Session updated', (u) => (dm[u.id] && dm[u.id].at ? dateTime(dm[u.id].at) : '—')], ['Device', (u) => <span title={dm[u.id] ? dm[u.id].ua || '' : ''}>{dm[u.id] ? parseUA(dm[u.id].ua) : '—'}</span>], ['IP', (u) => (dm[u.id] && dm[u.id].ip) || '—'], ['Joined', (u) => (u.created_at ? dateTime(u.created_at) : '—')]]} rows={list.slice(0, limit)} empty="No users." />
+      <Tbl cols={[['User', (u) => <UserCell u={u} />], ['Last sign-in', (u) => seen(u)], ['Session updated', (u) => (dm[u.id] && dm[u.id].at ? dateTime(dm[u.id].at) : '—')], ['Device', (u) => <span title={dm[u.id] ? dm[u.id].ua || '' : ''}>{dm[u.id] ? parseUA(dm[u.id].ua) : '—'}</span>], ['IP', (u) => (dm[u.id] && dm[u.id].ip) || '—'], ['Joined', (u) => (u.created_at ? dateTime(u.created_at) : '—')]]} rows={list.slice(0, limit)} empty="No users." />
       {list.length > limit && <div style={{ textAlign: 'center', marginTop: 10 }}><button className="neu-btn" style={{ padding: '8px 16px' }} onClick={() => setLimit(limit + 100)}>Load more ({list.length - limit} left)</button></div>}
     </Shell>
   );
@@ -290,7 +297,7 @@ export function Watchlist() {
         <button className="neu-btn" onClick={add} style={{ padding: '8px 16px', fontWeight: 700 }}>Add{user ? ' ' + nm(user) : ''}</button>
       </div>
       <div style={{ ...muted, marginBottom: 8 }}>Being on the list changes nothing for the user. It is a note for admins.</div>
-      <Tbl cols={[['User', (w) => nm(map[w.user_id] || { id: w.user_id })], ['Reason', (w) => w.reason || '—'], ['Balance', (w) => (map[w.user_id] ? peso(map[w.user_id].balance) : '—')], ['Orders', (w) => (map[w.user_id] ? map[w.user_id].orders : '—')], ['Last sign-in', (w) => (map[w.user_id] ? seen(map[w.user_id]) : '—')], ['Restrictions', (w) => (restr[w.user_id] || []).join(', ') || 'none'], ['Added', (w) => dateTime(w.added_at)], ['', (w) => <button className="neu-btn" style={btn} onClick={() => remove(w.user_id)}>Remove</button>]]} rows={(wl.rows || []).map((w) => ({ ...w, id: w.user_id }))} empty="Watchlist is empty." />
+      <Tbl cols={[['User', (w) => <UserCell u={map[w.user_id] || { id: w.user_id }} />], ['Reason', (w) => w.reason || '—'], ['Balance', (w) => (map[w.user_id] ? peso(map[w.user_id].balance) : '—')], ['Orders', (w) => (map[w.user_id] ? map[w.user_id].orders : '—')], ['Last sign-in', (w) => (map[w.user_id] ? seen(map[w.user_id]) : '—')], ['Restrictions', (w) => ((restr[w.user_id] || []).length ? (restr[w.user_id] || []).map((x) => <Badge key={x} k={x === 'Ban' ? 'ban' : x === 'Suspend' ? 'suspend' : 'shadow_mute'}>{x}</Badge>) : <Badge k="none">none</Badge>)], ['Added', (w) => dateTime(w.added_at)], ['', (w) => <button className="neu-btn" style={btn} onClick={() => remove(w.user_id)}>Remove</button>]]} rows={(wl.rows || []).map((w) => ({ ...w, id: w.user_id }))} empty="Watchlist is empty." />
     </Shell>
   );
 }
