@@ -25,7 +25,7 @@ export default function Sidebar() {
   useEffect(() => {
     if (activeSystem !== 'XMARKET') return;
     const here = locate(loc.pathname);
-    if (here && shut[here.groupId]) { const n = { ...shut }; delete n[here.groupId]; setShut(n); write('xs_shut', n); }
+    if (here) { const n = {}; XMARKET_GROUPS.forEach((g) => { if (g.id !== here.groupId) n[g.id] = true; }); setShut(n); write('xs_shut', n); }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [loc.pathname, activeSystem]);
 
@@ -33,7 +33,12 @@ export default function Sidebar() {
   const ql = q.trim().toLowerCase();
   const shown = groups.map((g) => ({ ...g, items: ql ? g.items.filter((i) => i[1].toLowerCase().includes(ql)) : g.items })).filter((g) => g.items.length);
 
-  const toggleGroup = (id) => { const n = { ...shut, [id]: !shut[id] }; setShut(n); write('xs_shut', n); };
+  const toggleGroup = (id) => {
+    let n;
+    if (shut[id]) { n = {}; groups.forEach((g) => { if (g.id !== id) n[g.id] = true; }); }
+    else { n = { ...shut, [id]: true }; }
+    setShut(n); write('xs_shut', n);
+  };
   const toggleCollapse = () => { const n = !collapsed; setCollapsed(n); write('xs_collapsed', n); };
   const sw = (sys) => { setActiveSystem(sys); nav('/'); };
 
@@ -57,12 +62,13 @@ export default function Sidebar() {
         <nav className="xs-nav" key={activeSystem}>
           {shown.map((g, gi) => {
             const isShut = !ql && !!shut[g.id];
+            const hasOn = g.items.some(([to]) => (to === '/' ? loc.pathname === '/' : loc.pathname === to || loc.pathname.startsWith(to + '/')));
             return (
               <div key={g.id}>
                 {gi > 0 && <div className="xs-gdiv" />}
                 {g.label && (
                   <button type="button" className={'xs-ghead' + (isShut ? ' shut' : '')} onClick={() => toggleGroup(g.id)} aria-expanded={!isShut}>
-                    {g.label}<ChevronDown size={14} />
+                    {hasOn ? '\u2022 ' : ''}{g.label}<ChevronDown size={14} />
                   </button>
                 )}
                 {!isShut && g.items.map(([to, label, Icon]) => (

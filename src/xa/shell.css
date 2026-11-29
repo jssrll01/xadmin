@@ -71,3 +71,7 @@ html .xs-side:not(.col) .xs-item svg { width: 19px; height: 19px; }
 html .xs-side:not(.col) .xs-ghead { padding: 14px 10px 8px; font-size: 12px; }
 html .xs-side:not(.col) .xs-ghead svg { width: 16px; height: 16px; }
 /* ===== END XS GHEAD SIZE ===== */
+
+/* ===== XS ACTIVE DOT ===== */
+.xs-item.on span::before { content: '\2022\00a0'; }
+/* ===== END XS ACTIVE DOT ===== */
