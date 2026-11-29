@@ -2,6 +2,7 @@ import React from 'react';
 import CrudPage from '../components/CrudPage.jsx';
 import { fetchOrders, fetchOrderItems, orderCrud } from '../lib/api.js';
 import { peso, dateTime } from '../lib/format.js';
+import './od.css';
 
 let ITEMS = {};
 async function fetchOrdersWithItems() {
@@ -14,6 +15,7 @@ async function fetchOrdersWithItems() {
 
 export default function Orders() { // XMARKET_RECEIPT_VIEW_COLUMN
   return (
+    <div className="od">
     <CrudPage
       title="Orders"
       subtitle="Customer orders"
@@ -77,5 +79,6 @@ export default function Orders() { // XMARKET_RECEIPT_VIEW_COLUMN
       onUpdate={orderCrud.update}
       onDelete={orderCrud.remove}
     />
+    </div>
   );
 }
