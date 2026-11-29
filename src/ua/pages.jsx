@@ -1,7 +1,13 @@
 import React, { useMemo, useState } from 'react';
 import { dateTime, peso } from '../lib/format.js';
 import { useToast } from '../components/Toast.jsx';
-import { card, muted, inp, call, num, useLoad, Shell, Stat, Grid, Tbl } from '../tw/pages.jsx';
+import { card, muted, inp, call, num, useLoad, Shell as BaseShell, Stat, Grid } from '../tw/pages.jsx';
+import '../styles/ua-ui.css';
+
+const Shell = (p) => <div className="ua-scope"><BaseShell {...p} /></div>;
+const Tbl = ({ cols, rows, empty }) => (!rows.length
+  ? <div className="ua-empty">{empty || 'Nothing here.'}</div>
+  : <div className="ua-tbl"><table><thead><tr>{cols.map((c, i) => <th key={i}>{c[0]}</th>)}</tr></thead><tbody>{rows.map((r, i) => <tr key={r.id != null ? r.id : i}>{cols.map((c, j) => <td key={j} data-label={c[0]}>{c[1](r)}</td>)}</tr>)}</tbody></table></div>);
 
 const arr = (d) => (Array.isArray(d) ? d : []);
 const nm = (u) => (u ? (u.username ? '@' + u.username : u.email || String(u.id).slice(0, 8)) : '—');
@@ -156,6 +162,7 @@ export function BulkActions() {
         {action === 'grant' && <div style={{ ...muted, marginTop: 6 }}>Credits wallet balance and writes a wallet transaction of type “credit”. Maximum 100,000 per user. Each user is processed on its own, so failures are listed and do not undo the others.</div>}
         {['ban', 'suspend', 'shadow_mute'].includes(action) && <div style={{ ...muted, marginTop: 6 }}>Recorded only. The app must check ua_restricted() to enforce it.</div>}
       </div>
+      {ids.length > 0 && <div className="ua-bar"><b>{ids.length} selected</b><button type="button" disabled={busy} onClick={run}>{busy ? 'Working…' : 'Run'}</button></div>}
       {res && <div style={{ ...card, fontSize: 13 }}><b>Done:</b> {res.ok} succeeded, {res.skipped} skipped (already restricted), {arr(res.failed).length} failed.{arr(res.failed).slice(0, 10).map((f) => <div key={f.user} style={{ color: '#DC2626' }}>{String(f.user).slice(0, 8)}: {f.error}</div>)}</div>}
       <Tbl cols={[['', (u) => <input type="checkbox" checked={!!sel[u.id]} onChange={(e) => setSel({ ...sel, [u.id]: e.target.checked })} />], ['User', (u) => nm(u)], ['Email', (u) => u.email || '—'], ['Orders', (u) => u.orders], ['Last sign-in', (u) => seen(u)]]} rows={list.slice(0, 200)} empty="No users match." />
       {list.length > 200 && <div style={muted}>Showing the first 200 of {list.length}. “Select first” still picks up to 500.</div>}
