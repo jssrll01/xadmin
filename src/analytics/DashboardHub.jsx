@@ -46,7 +46,6 @@ export default function DashboardHub() {
         <>
           <div className="an-head"><div className="an-h">{cur[1]} analytics</div><RangeSeg days={days} onChange={setDays} /></div>
           {cur[0] === 'traffic' ? <Traffic days={days} /> : cur[2].map((k) => <Panel key={cur[0] + k} cfg={P[k]} days={days} />)}
-          {cur[0] === 'loyalty' && <p className="an-note"><HeartHandshake size={13} style={{ verticalAlign: -2 }} /> Points, missions and check-in analytics for the YUELIN app are in the YUELIN section.</p>}
         </>
       )}
     </div>
