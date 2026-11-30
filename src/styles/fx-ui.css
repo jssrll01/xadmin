@@ -1,0 +1,20 @@
+.fx-ui{--ac:#4F46E5;--ac-d:#4338CA;--primary:#4F46E5}
+.fx-ui .page-head h1{font-size:24px;font-weight:700;letter-spacing:-.02em;margin:0}
+.fx-ui .tw-item{padding:16px!important;margin-bottom:12px}
+.fx-ui .fx-form label{display:block;margin-bottom:14px!important;font-size:13px!important}
+.fx-ui .fx-form label>b{display:block}
+.fx-ui input:not([type=checkbox]):not([type=radio]),.fx-ui textarea,.fx-ui select{width:100%;box-sizing:border-box;min-height:44px;border-radius:12px!important;border:1px solid var(--line)!important;background:#fff!important;padding:0 14px;font-family:inherit;font-size:14px}
+.fx-ui textarea{padding:12px 14px;min-height:80px}
+.fx-ui .neu-btn-success{background:var(--ac)!important;color:#fff!important;border:0!important;min-height:44px;border-radius:12px!important;width:100%;box-shadow:0 4px 12px rgba(79,70,229,.25)}
+.fx-ui .neu-btn,.fx-ui .btn-primary{min-height:44px;border-radius:12px}
+.fx-ui .neu-badge{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:700;text-transform:uppercase}
+.fx-ui .badge-approved{background:#D1FAE5;color:#059669}
+.fx-ui .badge-rejected{background:#FEE2E2;color:#DC2626}
+.fx-ui .ui-lbl{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mu);margin-bottom:6px}
+.fx-ui input[type=checkbox]{-webkit-appearance:none;appearance:none;position:relative;flex:none;width:46px;height:26px;border-radius:999px;background:#CBD5E1;cursor:pointer;vertical-align:middle;margin:0 8px 0 0;transition:background .25s var(--ease)}
+.fx-ui input[type=checkbox]::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.25);transition:transform .25s var(--ease)}
+.fx-ui input[type=checkbox]:checked{background:var(--ac)}
+.fx-ui input[type=checkbox]:checked::after{transform:translateX(20px)}
+.fx-ui input[type=radio]{width:22px;height:22px;accent-color:var(--ac)}
+.fx-ui input[type=checkbox]:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.fx-ui input[type=checkbox],.fx-ui input[type=checkbox]::after{transition:none}}

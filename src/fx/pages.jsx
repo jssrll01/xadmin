@@ -3,6 +3,7 @@ import Modal from '../components/Modal.jsx';
 import { useToast } from '../components/Toast.jsx';
 import { peso, dateTime } from '../lib/format.js';
 import { card, muted, inp, call, useLoad, Shell, Stat, Grid, Tbl } from '../tw/pages.jsx';
+import '../styles/fx-ui.css';
 
 const arr = (d) => (Array.isArray(d) ? d : []);
 const sm = { padding: '6px 12px', fontSize: 12 };
@@ -33,7 +34,7 @@ function CfgForm({ name, title, cfg, fields, onSaved, warn }) {
     } catch (e) { show?.(e.message || String(e), 'error'); }
   };
   return (
-    <div style={card}>
+    <div className="tw-item fx-form" style={card}>
       <b style={{ fontSize: 14 }}>{title}</b>
       <div style={{ marginTop: 10 }}>
         {fields.map((f) => (

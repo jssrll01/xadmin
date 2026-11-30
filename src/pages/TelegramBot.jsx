@@ -3,6 +3,7 @@ import { supabase } from '../supabase.js';
 import { getAdminPin } from '../lib/pin.js';
 import { useToast } from '../components/Toast.jsx';
 import { card, muted, inp } from '../tw/pages.jsx';
+import '../styles/fx-ui.css';
 
 const FLAGS = [['product', 'New products'], ['flash', 'Flash sales'], ['price_drop', 'Price drops'], ['promo', 'Promo codes'], ['voucher', 'Store vouchers'], ['bundle', 'Bundles']];
 const rpc = async (fn, args) => {
@@ -55,12 +56,12 @@ export default function TelegramBot() {
   const state = (l) => (l.note ? 'failed: ' + l.note : l.status_code === null || l.status_code === undefined ? 'sending...' : l.status_code === 200 ? 'sent' : 'failed (' + l.status_code + ') ' + (l.resp || ''));
 
   return (
-    <div style={{ padding: 16, maxWidth: 720 }}>
+    <div className="tw-ui fx-ui" style={{ padding: 16, maxWidth: 720 }}>
       <h2 style={{ margin: '0 0 4px' }}>Telegram Bot</h2>
       <div style={{ ...muted, marginBottom: 12 }}>Posts new products, flash sales, price drops, promo codes, vouchers and bundles to your Telegram group or channel.</div>
       {err && <div style={{ ...card, color: '#DC2626' }}>{err}</div>}
 
-      <div style={card}>
+      <div className="tw-item" style={card}>
         <b>Connection</b>
         <div style={{ ...muted, marginTop: 4 }}>{d ? (d.token_set ? 'Bot token saved (ends ' + d.token_hint + ').' : 'No bot token saved yet.') : 'Loading...'}</div>
         <label style={lab}>Bot token {d && d.token_set ? '(leave empty to keep the saved one)' : ''}</label>
@@ -73,7 +74,7 @@ export default function TelegramBot() {
         <input style={inp} value={invite} onChange={(e) => setInvite(e.target.value)} placeholder="https://t.me/+AbCdEf... (empty hides the button)" />
       </div>
 
-      <div style={card}>
+      <div className="tw-item" style={card}>
         <b>What to post</b>
         <div style={{ marginTop: 8, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
           {FLAGS.map(([k, l]) => (
@@ -88,7 +89,7 @@ export default function TelegramBot() {
         </div>
       </div>
 
-      <div style={card}>
+      <div className="tw-item" style={card}>
         <b>Send an announcement</b>
         <label style={lab}>Message</label>
         <textarea style={{ ...inp, minHeight: 80 }} value={ann.text} onChange={(e) => setAnn({ ...ann, text: e.target.value })} placeholder="Payday sale starts tonight!" />
@@ -99,7 +100,7 @@ export default function TelegramBot() {
         <button className="neu-btn neu-btn-success" disabled={busy !== ''} onClick={send} style={{ padding: '8px 18px', fontWeight: 700, marginTop: 12 }}>{busy === 'send' ? 'Sending...' : 'Send to group'}</button>
       </div>
 
-      <div style={card}>
+      <div className="tw-item" style={card}>
         <b>Recent messages</b>
         {d && (d.log || []).length === 0 && <div style={{ ...muted, marginTop: 6 }}>Nothing sent yet.</div>}
         {d && (d.log || []).map((l, i) => (

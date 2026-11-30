@@ -6,6 +6,7 @@ import PageHeader from '../xa/ui/PageHeader.jsx';
 import { ErrorState, SkRows } from '../xa/Kit.jsx';
 import { adm } from '../xa/db.js';
 import { card, muted } from '../tw/pages.jsx';
+import '../styles/fx-ui.css';
 
 const META = {
   fomo: { title: 'FOMO notifications', desc: 'Default wording for the "trending" notification. Use {name} for the product name. Send it from the panel below.',
@@ -89,7 +90,7 @@ export default function FeatureControls() {
   };
 
   return (
-    <>
+    <div className="tw-ui fx-ui" style={{ padding: 16 }}>
       <PageHeader title="Feature controls" subtitle="Turn shopper features on or off and change their settings. Changes show on the next page load."
         actions={<Btn onClick={load}><RefreshCw size={14} /> Reload</Btn>} />
       {err && <ErrorState message={err} onRetry={load} />}
@@ -97,7 +98,7 @@ export default function FeatureControls() {
       {d && ORDER.map((k) => {
         const m = META[k]; const f = flag(k); const dr = drafts[k] || {};
         return (
-          <div key={k} style={{ ...card, marginBottom: 12 }}>
+          <div key={k} className="tw-item" style={{ ...card, marginBottom: 12 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
               <b style={{ fontSize: 14, flex: 1, minWidth: 160 }}>{m.title}</b>
               <span className={'neu-badge ' + (f.enabled ? 'badge-approved' : 'badge-rejected')}>{f.enabled ? 'On' : 'Off'}</span>
@@ -133,7 +134,7 @@ export default function FeatureControls() {
         );
       })}
       {d && (
-        <div style={card}>
+        <div className="tw-item" style={card}>
           <b style={{ fontSize: 14 }}>Send a "trending" notification</b>
           <div style={{ ...muted, fontSize: 12.5, marginTop: 6 }}>Pick a product, then send. It appears on users' Notifications page. "Viewers" means people who opened the product page; each person gets it at most once a day.</div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(190px,1fr))', gap: 12, marginTop: 12 }}>
@@ -154,6 +155,6 @@ export default function FeatureControls() {
           <div style={{ marginTop: 12 }}><Btn variant="primary" onClick={send} loading={busy === 'fomo'} disabled={!!busy || !pick}><Send size={14} /> Send notification</Btn></div>
         </div>
       )}
-    </>
+    </div>
   );
 }
