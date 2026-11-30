@@ -24,7 +24,13 @@ export default function Sidebar() {
   useEffect(() => { const h = () => setMobile((o) => !o); window.addEventListener('xs:menu', h); return () => window.removeEventListener('xs:menu', h); }, []);
   useEffect(() => { setMobile(false); }, [loc.pathname, activeSystem]);
   useEffect(() => {
-    if (activeSystem !== 'XMARKET') return;
+    if (activeSystem !== 'XMARKET') {
+      const list = activeSystem === 'XENTRA' ? XENTRA_GROUPS : ZYNQUI_GROUPS;
+      const on = (to) => (to === '/' ? loc.pathname === '/' : loc.pathname === to || loc.pathname.startsWith(to + '/'));
+      const g0 = list.find((g) => g.items.some(([to]) => on(to))) || list[0];
+      if (g0) { const n = {}; list.forEach((g) => { if (g.id !== g0.id) n[g.id] = true; }); setShut(n); write('xs_shut', n); }
+      return;
+    }
     const here = locate(loc.pathname);
     if (here) { const n = {}; XMARKET_GROUPS.forEach((g) => { if (g.id !== here.groupId) n[g.id] = true; }); setShut(n); write('xs_shut', n); }
     // eslint-disable-next-line react-hooks/exhaustive-deps
