@@ -1,0 +1,36 @@
+.mu-ui,.mu-users{--ac:#4F46E5;--line:#E8EAEE;--mu:#6B7280;--ease:cubic-bezier(.22,1,.36,1);font-variant-numeric:tabular-nums}
+.mu-ui{padding:16px 16px 120px!important}
+.mu-ui .neu-btn,.mu-ui button.neu-btn{min-height:44px;border-radius:12px;font-weight:600;transition:transform .15s var(--ease)}
+.mu-ui .neu-btn:active,.mu-users button:active{transform:scale(.97)}
+.mu-ui .neu-btn-primary{background:var(--ac)!important;color:#fff!important;border:0!important;box-shadow:0 4px 12px rgba(79,70,229,.25)}
+.mu-ui input:not([type=checkbox]),.mu-ui select,.mu-users .neu-input-sm{min-height:44px;border-radius:12px!important;border:1px solid var(--line)!important;background:#fff!important}
+.mu-ui button:focus-visible,.mu-ui input:focus-visible,.mu-users button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.mu-ui .neu-card,.mu-md .neu-card{background:#fff!important;border:1px solid var(--line)!important;border-radius:16px!important;box-shadow:0 1px 2px rgba(16,24,40,.04),0 4px 12px rgba(16,24,40,.05)!important}
+.mu-md button[style*="outline: 2px"]{outline-color:var(--ac)!important}
+.mu-users .ui-actions button{background:var(--ac);box-shadow:0 4px 12px rgba(79,70,229,.25)}
+.mu-users .neu-input-sm{min-width:110px;padding:0 10px}
+.mu-users .neu-badge::before,.mu-ui .neu-badge::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;margin-right:6px}
+.mu-users .badge-active{background:#D1FAE5;color:#059669}
+.mu-users .badge-frozen{background:#FEF3C7;color:#B45309}
+.mu-users .badge-banned{background:#FEE2E2;color:#DC2626}
+@media(max-width:640px){
+.mu-users table.stack td[data-label="User"]{order:-2;justify-content:flex-start;text-align:left}
+.mu-users table.stack td[data-label="User"]::before{display:none}
+.mu-users table.stack td[data-label="Status"]{order:-1}
+.mu-vip>div:nth-child(2){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.mu-vip table{min-width:0!important;display:block}
+.mu-vip thead{display:none}
+.mu-vip tbody{display:block}
+.mu-vip tr{display:flex!important;flex-direction:column;background:#fff;border:1px solid var(--line)!important;border-radius:16px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 4px 12px rgba(16,24,40,.05);padding:10px 14px;margin-bottom:10px;animation:muin .4s var(--ease) both}
+.mu-vip td{display:flex!important;justify-content:space-between;align-items:center;gap:12px;padding:5px 0!important;text-align:right}
+.mu-vip td:not(:first-child):not(:last-child)::before{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mu);text-align:left;flex:none}
+.mu-vip td:nth-child(2)::before{content:"Status"}
+.mu-vip td:nth-child(3)::before{content:"Started"}
+.mu-vip td:nth-child(4)::before{content:"Expires"}
+.mu-vip td:nth-child(5)::before{content:"Paid"}
+.mu-vip td:first-child{text-align:left}
+.mu-vip td:last-child:not(:first-child){justify-content:flex-end;gap:8px;border-top:1px solid var(--line);margin-top:6px;padding-top:10px!important}
+.mu-vip td[colspan]{justify-content:center}
+}
+@keyframes muin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.mu-ui *,.mu-users *{animation:none!important;transition:none!important}}

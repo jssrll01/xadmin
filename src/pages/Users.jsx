@@ -9,6 +9,8 @@ import { fetchUsers, userCrud } from '../lib/api.js';
 import { peso, dateOnly, initials } from '../lib/format.js';
 import { getAdminPin } from '../lib/pin.js';
 import { supabase } from '../supabase.js';
+import '../styles/wallet-crud.css';
+import '../styles/members-ui.css';
 
 const TITLES = { wallet: 'Adjust wallet', points: 'Set loyalty points', photo: 'Profile photo' };
 const who = (r) => r.email || r.username || String(r.id || '').slice(0, 8);
@@ -73,6 +75,7 @@ export default function Users() {
 
   return (
     <>
+      <div className="wx-crud mu-users">
       <CrudPage
         title="Users"
         subtitle="All profiles"
@@ -128,6 +131,7 @@ export default function Users() {
         )}
       />
 
+      </div>
       <Modal open={!!dlg} onClose={close} title={dlg ? TITLES[dlg.kind] + ' · ' + who(dlg.row) : ''}>
         {dlg && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>

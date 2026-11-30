@@ -6,6 +6,7 @@ import Btn from '../components/Btn.jsx';
 import Modal from '../components/Modal.jsx';
 import { useToast } from '../components/Toast.jsx';
 import { xrpc } from '../lib/xrpc.js';
+import '../styles/members-ui.css';
 
 const inp = { width: '100%', border: 'none', outline: 'none', borderRadius: 12, padding: '10px 12px', fontSize: 13, background: 'var(--surface)', color: 'inherit', boxShadow: 'none', border: '1px solid var(--border)' };
 const lbl = { fontSize: 11, fontWeight: 800, opacity: 0.65, margin: '10px 0 4px', display: 'block' };
@@ -65,7 +66,7 @@ export default function XmVip() {
   const remove = (r) => { if (window.confirm('Delete this membership record permanently?')) run('admin_vip_delete', { p_id: r.id }, 'Record deleted'); };
 
   return (
-    <div style={{ padding: 16 }}>
+    <div className="mu-ui mu-vip" style={{ padding: 16 }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap', marginBottom: 14 }}>
         <div>
           <div style={{ fontSize: 22, fontWeight: 900, display: 'flex', alignItems: 'center', gap: 8 }}><Crown size={22} /> VIP Members</div>

@@ -3,6 +3,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import useAutoClear from '../xa/useAutoClear.js';
 import { supabase } from '../supabase.js';
 import { dateTime } from '../lib/format.js';
+import '../styles/members-ui.css';
 
 const call = async (fn, args = {}) => {
   const { data, error } = await supabase.rpc(fn, { p_code: getAdminPin(), ...args });
@@ -40,7 +41,7 @@ export default function MembersData() {
   };
 
   return (
-    <div style={{ padding: 16 }}>
+    <div className="mu-ui mu-md" style={{ padding: 16 }}>
       <style>{'@keyframes xsk{0%,100%{opacity:.4}50%{opacity:1}}'}</style>
       <h2 style={{ fontSize: 22, fontWeight: 800, margin: '0 0 12px' }}>Members Data</h2>
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 12 }}>
