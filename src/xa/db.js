@@ -1,9 +1,9 @@
 import { getAdminPin } from '../lib/pin.js';
-import { xmSupabase, xeSupabase, getDbSystem } from '../supabase.js';
+import { xmSupabase, xeSupabase, getDb, getDbSystem } from '../supabase.js';
 
 // Always the XMARKET database; PIN is read at call time (never at build time).
 export async function adm(fn, args = {}) {
-  const { data, error } = await (getDbSystem() === 'XENTRA' ? xeSupabase : xmSupabase).rpc(fn, { p_code: getAdminPin(), ...args });
+  const { data, error } = await getDb(getDbSystem()).rpc(fn, { p_code: getAdminPin(), ...args });
   if (error) throw new Error(error.message || 'Request failed');
   return data;
 }
