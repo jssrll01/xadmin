@@ -42,3 +42,10 @@
 .bx-ui>[style*="position: fixed"]>div{max-width:none!important;width:100%!important;border-radius:20px 20px 0 0!important;max-height:85vh!important;padding-bottom:calc(16px + env(safe-area-inset-bottom))!important;animation:bx-sheet .35s var(--ease) both}
 }
 @media (prefers-reduced-motion:reduce){.bx-ui *,.bx-ui{animation:none!important;transition:none!important}}
+/* bx-batch-c */
+.bx-ui .neu-card{background:#fff!important;border:1px solid var(--border)!important;border-radius:16px!important;box-shadow:0 1px 2px rgba(17,24,39,.04),0 4px 12px rgba(17,24,39,.04)!important}
+.bx-ui .neu-card-inset{background:#F6F7F9!important;border:1px solid var(--border)!important;border-radius:12px!important;box-shadow:none!important}
+.bx-ui .neu-btn-primary{min-height:44px;background:var(--bx)!important;color:#fff!important;border:0!important;border-radius:12px!important;font-weight:600;box-shadow:none!important;transition:transform .15s var(--ease)}
+.bx-ui .neu-btn-primary:active{transform:scale(.97)}
+.bx-ui .neu-badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:700}
+.bx-ui .muted{color:var(--text-dim)}

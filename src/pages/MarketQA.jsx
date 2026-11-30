@@ -1,4 +1,5 @@
 import { getAdminPin } from '../lib/pin.js';
+import '../styles/bx-ui.css';
 import React, { useCallback, useEffect, useState } from 'react';
 import { supabase } from '../supabase.js';
 
@@ -36,9 +37,9 @@ export default function MarketQA() {
   const saveItem = () => run('admin_market_save', { p_id: form.id || null, p_data: { ...form, price: String(form.price), stock: String(form.stock ?? ''), sort: Number(form.sort) || 0, vip_days: String(form.vip_days ?? '') } });
 
   return (
-    <div style={{ padding: 16 }}>
+    <div className="bx-ui" style={{ padding: 16 }}>
       <h2 style={{ fontSize: 22, fontWeight: 800, margin: '0 0 12px' }}>Market &amp; Q&amp;A</h2>
-      <div style={{ display: 'flex', gap: 8, marginBottom: 12, flexWrap: 'wrap' }}>
+      <div className="bx-tabs" style={{ display: 'flex', gap: 8, marginBottom: 12, flexWrap: 'wrap' }}>
         {[['qa', 'Product Q&A'], ['items', 'Shop items'], ['sales', 'Purchases'], ['gifts', 'Gift orders']].map(([id, l]) => (
           <button key={id} className="neu-btn" onClick={() => setTab(id)} style={{ padding: '8px 14px', fontWeight: 700, opacity: tab === id ? 1 : .6 }}>{l}</button>
         ))}

@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import '../styles/bx-ui.css';
 import useAutoClear from '../xa/useAutoClear.js';
 import { Search, Filter, X, ChevronDown, ChevronUp, Edit3, Trash2, Save, Mail, Phone, Link2, User, FileWarning } from 'lucide-react';
 import { fetchReports, reportCrud } from '../lib/api.js';
@@ -77,7 +78,7 @@ export default function Reports() {
   };
 
   return (
-    <div className="page-enter" style={{ padding: 16 }}>
+    <div className="bx-ui page-enter" style={{ padding: 16 }}>
       <h2 style={{ fontSize: 22, fontWeight: 800, marginBottom: 4 }}>Reports</h2>
       <p className="muted" style={{ fontSize: 13, marginBottom: 16 }}>User reports &amp; tickets · search &amp; filter</p>
 

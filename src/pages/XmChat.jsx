@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
+import '../styles/bx-ui.css';
 import { MessageSquare, Search, Send, Edit2, Trash2, RefreshCw, Eraser } from 'lucide-react';
 import Card from '../components/Card.jsx';
 import Btn from '../components/Btn.jsx';
@@ -53,7 +54,7 @@ export default function XmChat() {
   };
 
   return (
-    <div style={{ padding: 16 }}>
+    <div className="bx-ui" style={{ padding: 16 }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap', marginBottom: 14 }}>
         <div>
           <div style={{ fontSize: 22, fontWeight: 900, display: 'flex', alignItems: 'center', gap: 8 }}><MessageSquare size={22} /> Global Chat</div>
