@@ -1,4 +1,5 @@
 import { getAdminPin } from '../lib/pin.js';
+import '../styles/bx-ui.css';
 import React, { useCallback, useEffect, useState } from 'react';
 import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from 'recharts';
 import { supabase } from '../supabase.js';
@@ -16,7 +17,7 @@ const COLORS = { pending: '#F59E0B', approved: '#10B981', rejected: '#DC2626', s
 const card = { background: 'var(--surface)', borderRadius: 16, padding: 14, boxShadow: 'none', border: '1px solid var(--border)' };
 const th = { textAlign: 'left', padding: '8px 10px', fontSize: 11, textTransform: 'uppercase', color: 'var(--text-dim)', whiteSpace: 'nowrap' };
 const td = { padding: '8px 10px', fontSize: 13, borderTop: '1px solid rgba(0,0,0,.06)', verticalAlign: 'top' };
-const Pill = ({ s }) => <span style={{ color: '#fff', background: COLORS[s] || '#64748b', borderRadius: 20, padding: '2px 10px', fontSize: 11, fontWeight: 800, textTransform: 'uppercase' }}>{s}</span>;
+const Pill = ({ s }) => <span className="bx-badge" style={{ '--c': COLORS[s] || '#64748b' }}>{s}</span>;
 const Stat = ({ label, value, sub }) => (
   <div style={card}>
     <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-dim)', textTransform: 'uppercase' }}>{label}</div>
@@ -115,7 +116,7 @@ export default function CreatorMgmt() {
         <tbody>
           {loading && [0, 1, 2, 3, 4].map(i => <tr key={'sk'+i}><td style={td} colSpan={9}><div style={{ height: 16, borderRadius: 8, background: 'rgba(148,163,184,.3)', animation: 'xsk 1.2s ease-in-out infinite' }} /></td></tr>)}
           {!loading && data.length === 0 && <tr><td style={{ ...td, textAlign: 'center', color: 'var(--text-dim)' }} colSpan={cols.length + 1}>No records.</td></tr>}
-          {!loading && data.map((r, i) => <tr key={r.id || r.user_id || i}>{cols.map(c => <td key={c[0]} style={td}>{c[1](r)}</td>)}{extra && <td style={td}>{extra(r)}</td>}</tr>)}
+          {!loading && data.map((r, i) => <tr key={r.id || r.user_id || i}>{cols.map(c => <td key={c[0]} data-label={c[0]} style={td}>{c[1](r)}</td>)}{extra && <td data-label="Actions" style={td}>{extra(r)}</td>}</tr>)}
         </tbody>
       </table>
     </div>
@@ -127,10 +128,10 @@ export default function CreatorMgmt() {
   const taskCols = [['Title', r => <b>{r.title}</b>], ['Description', r => r.description], ['Type', r => r.kind], ['Reward', r => r.kind === 'referral' ? 'Commission' : peso(r.reward)], ['Active', r => r.active ? 'Yes' : 'No']];
 
   return (
-    <div style={{ padding: 16 }}>
+    <div className="bx-ui" style={{ padding: 16 }}>
       <h2 style={{ fontSize: 22, fontWeight: 800, margin: '0 0 12px' }}>Creator Management</h2>
       <style>{'@keyframes xsk{0%,100%{opacity:.4}50%{opacity:1}}'}</style>
-      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 12 }}>
+      <div className="bx-tabs" style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 12 }}>
         {TABS.map(([id, label]) => (
           <button key={id} className="neu-btn" onClick={() => setTab(id)} style={{ padding: '8px 14px', fontWeight: 700, fontSize: 13, opacity: tab === id ? 1 : .6, outline: tab === id ? '2px solid #2563EB' : 'none' }}>{label}</button>
         ))}

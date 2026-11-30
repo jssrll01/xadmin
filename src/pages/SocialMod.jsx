@@ -1,4 +1,5 @@
 import { getAdminPin } from '../lib/pin.js';
+import '../styles/bx-ui.css';
 import React, { useCallback, useEffect, useState } from 'react';
 import useAutoClear from '../xa/useAutoClear.js';
 import { supabase } from '../supabase.js';
@@ -65,10 +66,10 @@ export default function SocialMod() {
   };
 
   return (
-    <div style={{ padding: 16 }}>
+    <div className="bx-ui" style={{ padding: 16 }}>
       <style>{'@keyframes xsk{0%,100%{opacity:.4}50%{opacity:1}}'}</style>
       <h2 style={{ fontSize: 22, fontWeight: 800, margin: '0 0 12px' }}>Socials Management</h2>
-      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 12 }}>
+      <div className="bx-tabs" style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 12 }}>
         {[['posts', 'Posts'], ['creators', 'Creators']].map(([id, l]) => (
           <button key={id} className="neu-btn" onClick={() => setTab(id)} style={{ padding: '8px 14px', fontWeight: 700, opacity: tab === id ? 1 : .6, outline: tab === id ? '2px solid #2563EB' : 'none' }}>{l}</button>
         ))}

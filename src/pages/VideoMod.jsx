@@ -1,4 +1,5 @@
 import { getAdminPin } from '../lib/pin.js';
+import '../styles/bx-ui.css';
 import React, { useCallback, useEffect, useState } from 'react';
 import { supabase } from '../supabase.js';
 import TagEditor from '../components/TagEditor.jsx';
@@ -49,9 +50,9 @@ export default function VideoMod() {
   };
 
   return (
-    <div style={{ padding: 16 }}>
+    <div className="bx-ui" style={{ padding: 16 }}>
       <h2 style={{ fontSize: 22, fontWeight: 800, margin: '0 0 12px' }}>Socials Videos</h2>
-      <div style={{ display: 'flex', gap: 8, marginBottom: 12 }}>
+      <div className="bx-tabs" style={{ display: 'flex', gap: 8, marginBottom: 12 }}>
         {[['active', 'Live'], ['removed', 'Removed']].map(([id, l]) => (
           <button key={id} className="neu-btn" onClick={() => setStatus(id)} style={{ padding: '8px 14px', fontWeight: 700, opacity: status === id ? 1 : .6 }}>{l}</button>
         ))}
